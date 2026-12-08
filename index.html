@@ -456,6 +456,19 @@
   #tw-art{width:100%; height:100%; display:block;}
   .tw-scene{transform-origin:150px 300px; transform:translateY(-74px) scale(.55);}
 
+  /* Cry Me a River — a deep purple face in wavy orange hair, eyes closed; tears run down her cheeks and
+     fall into the river at the bottom, rings spreading where they land, and
+     now and then a shape surfaces in the current. Dark-bottomed. SMIL drives
+     the drops; with reduced motion the script pauses it on one frame. */
+  .door-river{background:radial-gradient(110% 80% at 50% 26%, #1d6a74 0%, #134652 50%, #0a2830 100%);}
+  .door-river .door-body{background:linear-gradient(180deg, rgba(8,36,44,0) 0%, rgba(8,36,44,.88) 46%, #08242c 100%);}
+  .door-river .door-tag{color:#ffb27a;}
+  .door-river .door-title{color:var(--white);}
+  .door-river .door-desc{color:rgba(255,255,255,.8);}
+  .door-river .door-badge{background:rgba(255,255,255,.85);}
+  #cr-art{width:100%; height:100%; display:block;}
+  .cr-scene{transform-origin:150px 200px; transform:translate(78px,-36px) scale(.6);}
+
   /* ------------------------------------------------------ "a new door soon" */
   .door-soon{
     position:relative; height:210px; background:var(--rose-50);
@@ -691,6 +704,7 @@
   .is-ready .doors > *:nth-child(11){animation-delay:770ms;}
   .is-ready .doors > *:nth-child(12){animation-delay:835ms;}
   .is-ready .doors > *:nth-child(13){animation-delay:900ms;}
+  .is-ready .doors > *:nth-child(14){animation-delay:965ms;}
 
   @media (prefers-reduced-motion:reduce){
     .pl-light,.pl-star,.pl-mote,.pl-rule span{animation:none !important;}
@@ -709,6 +723,7 @@
     #mm-art *{animation:none !important;}
     .mm-mark{stroke-dashoffset:0;}
     /* Room to Play: the script draws one still frame, the last ball at the top of its rise. */
+    /* Cry Me a River: the script pauses the drops mid-fall. */
   }
 
   /* ==================================================== opening a door
@@ -799,7 +814,8 @@
     .door-play:hover::after{box-shadow:inset 0 0 0 2px rgba(171,18,94,.4), inset 0 34px 44px -30px rgba(110,14,61,.45);}
     .door-water:hover::after,
     .door-ripple:hover::after,
-    .door-care:hover::after{box-shadow:inset 0 0 0 2px rgba(255,186,211,.6), inset 0 46px 52px -26px rgba(35,3,18,.9);}
+    .door-care:hover::after,
+    .door-river:hover::after{box-shadow:inset 0 0 0 2px rgba(255,186,211,.6), inset 0 46px 52px -26px rgba(35,3,18,.9);}
 
     .door-frame{
       display:block; position:absolute; top:18px; left:18px; right:18px; bottom:96px;
@@ -807,7 +823,8 @@
     }
     .door-water .door-frame,
     .door-ripple .door-frame,
-    .door-care .door-frame{border-color:rgba(255,186,211,.22);}
+    .door-care .door-frame,
+    .door-river .door-frame{border-color:rgba(255,186,211,.22);}
     .door-card .door-frame{border-color:rgba(171,18,94,.16);}
     .door-palm .door-frame{border-color:rgba(255,255,255,.34);}
 
@@ -868,6 +885,7 @@
     .care-spark.k6{display:block; left:118px; top:310px; width:5px; height:5px; animation-duration:3.5s; animation-delay:-.9s; background:var(--pink);}
 
     .tw-scene{transform:translateY(30px) scale(1.25);}
+    .cr-scene{transform:translateY(-22px) scale(1.02);}
 
     .door-soon{
       flex:none; width:300px; height:446px;
@@ -916,7 +934,7 @@
     <span>Experience Portal</span>
   </a>
   <div class="topbar-meta">
-    <span class="found js-found desktop-only">0 of 11 opened</span>
+    <span class="found js-found desktop-only">0 of 12 opened</span>
     <button class="get-app" id="getApp" type="button" hidden>
       <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="1.5" width="8" height="13" rx="2"/><path d="M8 5v5M5.8 7.8 8 10l2.2-2.2"/></svg>
       <span class="get-app-long">Get the </span>app
@@ -950,7 +968,7 @@
       <h1>Experience<br> <em>Portal</em></h1>
       <p>Every little interactive experience I build, gathered in one place for the <a href="https://aigoddesses.community" target="_blank" rel="noopener noreferrer">AI Goddesses</a> community. Open a door and play — most take a few minutes.</p>
       <div class="hero-progress mobile-only">
-        <span class="found js-found">0 of 11 opened</span>
+        <span class="found js-found">0 of 12 opened</span>
         <span class="rule"></span>
         <span class="more">More arriving</span>
       </div>
@@ -1263,6 +1281,82 @@
           </div>
           <span class="door-title">Room to Play</span>
           <span class="door-desc">Too many balls in the air. Let some drop.</span>
+        </div>
+      </a>
+
+      <a class="door door-river" data-key="river" href="cry-me-a-river/">
+        <span class="door-frame"></span>
+        <div class="door-art">
+          <svg id="cr-art" viewBox="0 0 300 446" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A woman with deep purple skin and wavy orange hair cries with her eyes closed; big tears fall into a teal river, where a heart drifts in the current">
+            <defs>
+              <linearGradient id="cr-skin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#62309a"/><stop offset="1" stop-color="#421d6e"/></linearGradient>
+              <linearGradient id="cr-warm" x1="0" y1="0" x2="1" y2="0"><stop offset=".66" stop-color="#ff8a4c" stop-opacity="0"/><stop offset="1" stop-color="#ff8a4c" stop-opacity=".3"/></linearGradient>
+              <linearGradient id="cr-hair" gradientUnits="userSpaceOnUse" x1="0" y1="30" x2="0" y2="470"><stop offset="0" stop-color="#ffa24e"/><stop offset="1" stop-color="#d9552a"/></linearGradient>
+              <linearGradient id="cr-hairback" gradientUnits="userSpaceOnUse" x1="0" y1="30" x2="0" y2="470"><stop offset="0" stop-color="#e8782f"/><stop offset="1" stop-color="#b8431f"/></linearGradient>
+              <linearGradient id="cr-fade" gradientUnits="userSpaceOnUse" x1="0" y1="380" x2="0" y2="490"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+              <linearGradient id="cr-neckfade" gradientUnits="userSpaceOnUse" x1="0" y1="404" x2="0" y2="470"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+              <mask id="cr-mHair" maskUnits="userSpaceOnUse" x="-100" y="0" width="600" height="520"><rect x="-100" width="600" height="520" fill="url(#cr-fade)"/></mask>
+              <mask id="cr-mNeck" maskUnits="userSpaceOnUse" x="0" y="0" width="400" height="520"><rect width="400" height="520" fill="url(#cr-neckfade)"/></mask>
+              <clipPath id="cr-cFace"><path d="M200,92 C272,92 318,150 318,236 C318,318 284,384 240,406 C226,413 214,416 200,416 C186,416 174,413 160,406 C116,384 82,318 82,236 C82,150 128,92 200,92 Z"/></clipPath>
+              <radialGradient id="cr-halo"><stop offset="0" stop-color="#3aa3a6" stop-opacity=".55"/><stop offset=".86" stop-color="#2b8a91" stop-opacity=".42"/><stop offset="1" stop-color="#2b8a91" stop-opacity="0"/></radialGradient>
+              <linearGradient id="cr-water" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#17606c"/><stop offset="1" stop-color="#06202a"/></linearGradient>
+            </defs>
+            <g class="cr-scene">
+              <g transform="translate(26 21.2) scale(.62)">
+                <circle cx="200" cy="236" r="232" fill="url(#cr-halo)"/>
+                <path mask="url(#cr-mHair)" fill="url(#cr-hairback)" d="M200,30 C290,26 352,88 356,176 C360,226 384,256 370,300 C356,342 390,364 378,406 C368,442 396,468 372,500 L28,500 C4,468 32,442 22,406 C10,364 44,342 30,300 C16,256 40,226 44,176 C48,88 110,34 200,30 Z"/>
+                <path mask="url(#cr-mNeck)" fill="#3e1c66" d="M168,392 C171,430 167,462 160,500 L240,500 C233,462 229,430 232,392 Z"/>
+                <path fill="url(#cr-skin)" d="M200,92 C272,92 318,150 318,236 C318,318 284,384 240,406 C226,413 214,416 200,416 C186,416 174,413 160,406 C116,384 82,318 82,236 C82,150 128,92 200,92 Z"/>
+                <rect width="400" height="520" fill="url(#cr-warm)" clip-path="url(#cr-cFace)"/>
+                <ellipse cx="128" cy="302" rx="30" ry="14" fill="#e0458f" opacity=".3"/>
+                <ellipse cx="272" cy="302" rx="30" ry="14" fill="#e0458f" opacity=".3"/>
+                <path fill="none" stroke="#f08a45" stroke-width="4.8" stroke-linecap="round" d="M114,214 C130,205 152,199 177,195 M286,214 C270,205 248,199 223,195"/>
+                <g fill="none" stroke="#170828" stroke-linecap="round">
+                  <path stroke-width="3.6" d="M120,243 Q148,255 176,240 M280,243 Q252,255 224,240"/>
+                  <path stroke-width="2.4" d="M128,248 l-2.5,6 M138,251 l-1.8,6 M148,252 l-1,6 M272,248 l2.5,6 M262,251 l1.8,6 M252,252 l1,6"/>
+                </g>
+                <path d="M203,250 C199,278 192,298 189,311 C195,318 206,318 213,312" fill="none" stroke="#9a6fd4" stroke-width="2.6" stroke-linecap="round" opacity=".8"/>
+                <path fill="#e8553f" d="M170,356 C182,346 193,345 200,350 C207,345 218,346 230,356 C216,358 184,358 170,356 Z"/>
+                <path fill="#f46a4c" d="M171,357 C184,374 216,374 229,357 C214,360 186,360 171,357 Z"/>
+                <path fill="url(#cr-hair)" d="M204,92 C160,90 112,114 96,170 C86,206 100,236 90,270 C80,306 102,336 94,372 C88,402 98,424 112,446 C80,434 58,402 64,368 C70,334 50,304 58,268 C66,230 54,198 64,164 C80,110 140,80 204,84 Z"/>
+                <path fill="url(#cr-hair)" d="M196,92 C240,90 288,114 304,170 C314,206 300,236 310,270 C320,306 298,336 306,372 C312,402 302,424 288,446 C320,434 342,402 336,368 C330,334 350,304 342,268 C334,230 346,198 336,164 C320,110 260,80 196,84 Z"/>
+              </g>
+              <path fill="none" stroke="#a8e6f2" stroke-opacity=".3" stroke-width="7" stroke-linecap="round" d="M124.6,174.3 C121,190 116,220 116,240 C116,255 119,262 119,267.3 M175.4,174.3 C179,190 184,220 184,240 C184,255 181,262 181,267.3"/>
+              <rect x="-800" y="318" width="2000" height="300" fill="url(#cr-water)"/>
+              <path d="M-800,318 H1200" stroke="#ffe2c4" stroke-opacity=".5" stroke-width="1"/>
+              <g stroke="#bfeff4" stroke-opacity=".3" stroke-width="1" stroke-linecap="round">
+                <path d="M40,332 h22 M200,338 h30 M90,350 h16 M240,356 h24 M20,366 h28 M150,372 h20"/>
+              </g>
+              <path fill="none" stroke="#ffa050" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="6 5" opacity="0"
+                    d="M150,346 C136,334 116,336 118,344 C120,352 140,356 150,364 C160,356 180,352 182,344 C184,336 164,334 150,346 Z">
+                <animate attributeName="opacity" values="0;0;.85;.85;0" keyTimes="0;.35;.55;.8;1" dur="9s" repeatCount="indefinite"/>
+                <animate attributeName="stroke-dashoffset" values="0;-110" dur="9s" repeatCount="indefinite"/>
+                <animateTransform attributeName="transform" type="translate" values="-24 0;24 0" dur="9s" repeatCount="indefinite"/>
+              </path>
+              <ellipse cx="117" cy="318" rx="1" ry=".3" fill="none" stroke="#e6fbff" stroke-width="1"><animate attributeName="rx" values="1;22;22" keyTimes="0;.5;1" dur="3.4s" begin="0s" repeatCount="indefinite"/><animate attributeName="ry" values=".3;5.3;5.3" keyTimes="0;.5;1" dur="3.4s" begin="0s" repeatCount="indefinite"/><animate attributeName="opacity" values=".85;0;0" keyTimes="0;.5;1" dur="3.4s" begin="0s" repeatCount="indefinite"/></ellipse>
+              <ellipse cx="183" cy="318" rx="1" ry=".3" fill="none" stroke="#e6fbff" stroke-width="1"><animate attributeName="rx" values="1;18;18" keyTimes="0;.5;1" dur="4.1s" begin="-1.3s" repeatCount="indefinite"/><animate attributeName="ry" values=".3;4.3;4.3" keyTimes="0;.5;1" dur="4.1s" begin="-1.3s" repeatCount="indefinite"/><animate attributeName="opacity" values=".85;0;0" keyTimes="0;.5;1" dur="4.1s" begin="-1.3s" repeatCount="indefinite"/></ellipse>
+              <g opacity="0"><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.12;.97;1" dur="3.4s" begin="0s" repeatCount="indefinite"/>
+                <animateMotion path="M124.6,174.3 C121,190 116,220 116,240 C116,255 119,262 119,267.3 L117,318" dur="3.4s" begin="0s" repeatCount="indefinite" calcMode="spline" keyPoints="0;1" keyTimes="0;1" keySplines=".55 0 .95 .55"/>
+                <path d="M0,-11 C3,-7 6,-3 6,1 A6,6 0 0 1 -6,1 C-6,-3 -3,-7 0,-11 Z" fill="#bfeef7" fill-opacity=".85" stroke="#2a8796" stroke-opacity=".6" stroke-width=".8"/>
+                <ellipse cx="-2.3" cy="-1.2" rx="1.1" ry="2.2" fill="#fff"/></g>
+              <g opacity="0"><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.12;.97;1" dur="4.1s" begin="-1.3s" repeatCount="indefinite"/>
+                <animateMotion path="M175.4,174.3 C179,190 184,220 184,240 C184,255 181,262 181,267.3 L183,318" dur="4.1s" begin="-1.3s" repeatCount="indefinite" calcMode="spline" keyPoints="0;1" keyTimes="0;1" keySplines=".55 0 .95 .55"/>
+                <path d="M0,-11 C3,-7 6,-3 6,1 A6,6 0 0 1 -6,1 C-6,-3 -3,-7 0,-11 Z" fill="#bfeef7" fill-opacity=".85" stroke="#2a8796" stroke-opacity=".6" stroke-width=".8"/>
+                <ellipse cx="-2.3" cy="-1.2" rx="1.1" ry="2.2" fill="#fff"/></g>
+              <g opacity="0"><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.12;.97;1" dur="3.4s" begin="-1.7s" repeatCount="indefinite"/>
+                <animateMotion path="M124.6,174.3 C121,190 116,220 116,240 C116,255 119,262 119,267.3 L117,318" dur="3.4s" begin="-1.7s" repeatCount="indefinite" calcMode="spline" keyPoints="0;1" keyTimes="0;1" keySplines=".55 0 .95 .55"/>
+                <path d="M0,-11 C3,-7 6,-3 6,1 A6,6 0 0 1 -6,1 C-6,-3 -3,-7 0,-11 Z" fill="#bfeef7" fill-opacity=".85" stroke="#2a8796" stroke-opacity=".6" stroke-width=".8"/>
+                <ellipse cx="-2.3" cy="-1.2" rx="1.1" ry="2.2" fill="#fff"/></g>
+            </g>
+          </svg>
+        </div>
+        <div class="door-body">
+          <div class="door-tag-row">
+            <span class="door-tag">Release · 3 min</span>
+            <span class="door-badge">Opened</span>
+          </div>
+          <span class="door-title">Cry Me a River</span>
+          <span class="door-desc">She cries so you don't have to hold it in alone.</span>
         </div>
       </a>
 
@@ -1587,9 +1681,17 @@ document.getElementById('mm-art').innerHTML=`
 })();
 </script>
 <script>
+/* Cry Me a River door: SMIL moves the tears; with reduced motion, hold one frame with drops on the cheeks. */
+(function(){
+  var art=document.getElementById('cr-art');
+  if(!art || !art.pauseAnimations) return;
+  if(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches){ art.setCurrentTime(1.4); art.pauseAnimations(); }
+})();
+</script>
+<script>
 (function () {
   var STORAGE_KEY = 'aig-portal-seen';
-  var KEYS = ['balloons', 'water', 'glass', 'card', 'ripple', 'home', 'palm', 'shore', 'care', 'mandala', 'play'];
+  var KEYS = ['balloons', 'water', 'glass', 'card', 'ripple', 'home', 'palm', 'shore', 'care', 'mandala', 'play', 'river'];
   var doorsEl = document.getElementById('doors');
   var foundEls = document.querySelectorAll('.js-found');
 
@@ -1644,7 +1746,7 @@ document.getElementById('mm-art').innerHTML=`
   var DEST_BG = {
     balloons:'#E8EFF2', water:'#050d14', glass:'#03040A', card:'#07302F',
     ripple:'#FBF4EC',   home:'#1a1410',  palm:'#2f7fae', shore:'#1B3A42',
-    care:'#2b1642', mandala:'#E5DCD0', play:'#BFD9F3'
+    care:'#2b1642', mandala:'#E5DCD0', play:'#BFD9F3', river:'#0f3a44'
   };
   var DUR = 560;
   var fx = null, timer = null;

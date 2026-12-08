@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Cry Me a River</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0f3a44">
+<style>
+  /* one world: a dusk the colour of a bruise healing. a face, a river, and what moves between them. */
+  :root{
+    color-scheme:dark;
+    --ink:#efe6ff;
+    --dim:rgba(232,224,255,.7);
+    --faint:rgba(232,224,255,.44);
+    --apricot:#ffb27a;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+    --sans:"Avenir Next",Avenir,"Segoe UI",system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;}
+  html,body{height:100%;margin:0;}
+  body{
+    background:radial-gradient(95% 75% at 50% 36%, #1d6a74 0%, #134652 52%, #0a2830 100%);
+    background-color:#0f3a44;
+    color:var(--ink);font-family:var(--serif);overflow:hidden;
+    -webkit-user-select:none;user-select:none;
+    -webkit-tap-highlight-color:transparent;
+    touch-action:none;overscroll-behavior:none;
+  }
+  #face,#fx{position:fixed;inset:0;width:100%;height:100%;display:block;}
+  #fx{pointer-events:none;}
+  button{font-family:var(--sans);cursor:pointer;color:inherit;}
+
+  /* full screens */
+  .veil{
+    position:fixed;inset:0;z-index:6;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;padding-block:6vh 14vh;
+    padding-left:max(28px,env(safe-area-inset-left,0px));
+    padding-right:max(28px,env(safe-area-inset-right,0px));
+    background:radial-gradient(80% 70% at 50% 45%, rgba(8,34,42,.6) 0%, rgba(6,26,32,.86) 100%);
+    opacity:0;pointer-events:none;visibility:hidden;
+    transition:opacity 1.6s ease, visibility 0s linear 1.6s;
+  }
+  .veil.on{opacity:1;pointer-events:auto;visibility:visible;transition:opacity 1.2s ease, visibility 0s;}
+  .eyebrow{
+    font-family:var(--sans);font-size:10px;font-weight:600;letter-spacing:.4em;text-transform:lowercase;
+    color:var(--faint);margin-bottom:2.2em;
+  }
+  h1{
+    font-weight:400;font-size:clamp(40px,11vw,74px);line-height:1.02;
+    letter-spacing:-.02em;margin:0 0 .5em;text-wrap:balance;
+    text-shadow:0 0 30px rgba(6,26,32,.8);
+  }
+  h1 em{font-style:italic;color:var(--apricot);}
+  .thesis{
+    font-size:clamp(16px,4.3vw,19px);line-height:1.75;max-width:31ch;margin:0 auto;
+    color:var(--dim);font-style:italic;text-wrap:pretty;
+  }
+  .pill{
+    margin-top:2.4em;
+    font-size:12px;font-weight:600;letter-spacing:.22em;text-transform:lowercase;
+    color:#2a0f3f;background:var(--apricot);
+    border:none;border-radius:999px;padding:1.05em 2.3em 1em;
+    box-shadow:0 10px 30px -10px rgba(255,178,122,.55);
+    transition:transform .25s,box-shadow .35s;
+  }
+  .pill:hover,.pill:focus-visible{outline:none;box-shadow:0 0 0 6px rgba(244,173,127,.18),0 10px 30px -10px rgba(244,173,127,.55);}
+  .pill:active{transform:scale(.96);}
+  .fine{margin-top:1.6em;font-family:var(--sans);font-size:9.5px;font-weight:600;letter-spacing:.24em;color:var(--faint);}
+
+  /* credit: the parent is pointer-events:none so it never blocks a tap; the links take them */
+  .credit{
+    position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 2.6vh);
+    text-align:center;pointer-events:none;
+    font-family:var(--sans);font-size:9.5px;letter-spacing:.22em;color:var(--faint);
+  }
+  .credit a{
+    pointer-events:auto;color:inherit;text-decoration:none;
+    border-bottom:1px solid rgba(232,224,255,.28);padding-bottom:2px;
+    transition:color .35s,border-color .35s;
+  }
+  .credit a:hover,.credit a:focus-visible{color:var(--ink);border-bottom-color:var(--ink);outline:none;}
+
+  /* while crying: a quiet corner credit, the same pair as the opening screen */
+  .feyfoot{
+    position:fixed;left:max(14px,env(safe-area-inset-left,0px));
+    bottom:calc(env(safe-area-inset-bottom,0px) + 12px);
+    z-index:5;display:flex;gap:1.8em;
+    opacity:0;visibility:hidden;transition:opacity 1.4s ease, visibility 0s linear 1.4s;
+  }
+  .feyfoot.on{opacity:1;visibility:visible;transition:opacity 1.4s ease 2s, visibility 0s;}
+  .feyfoot a{
+    font-family:var(--sans);font-size:9.5px;letter-spacing:.22em;text-transform:lowercase;
+    color:var(--dim);text-decoration:none;opacity:.6;transition:opacity .6s,color .6s;
+  }
+  .feyfoot a:hover,.feyfoot a:focus-visible{opacity:1;color:var(--ink);outline:none;}
+
+  #soundBtn{
+    position:fixed;z-index:7;
+    top:calc(env(safe-area-inset-top,0px) + 10px);right:max(8px,env(safe-area-inset-right,0px));
+    background:none;border:none;padding:.9em 1em;
+    font-size:10px;font-weight:600;letter-spacing:.26em;text-transform:lowercase;color:var(--faint);
+    opacity:0;visibility:hidden;transition:opacity 1s, visibility 0s linear 1s, color .3s;
+  }
+  #soundBtn.on{opacity:1;visibility:visible;transition:opacity 1s ease 2.4s, visibility 0s, color .3s;}
+  #soundBtn:hover,#soundBtn:focus-visible{color:var(--ink);outline:none;}
+
+  #hint{
+    position:fixed;left:0;right:0;z-index:4;text-align:center;pointer-events:none;
+    top:calc(env(safe-area-inset-top,0px) + 22px);
+    font-family:var(--sans);font-size:10px;font-weight:600;letter-spacing:.3em;text-transform:lowercase;
+    color:var(--faint);opacity:0;transition:opacity 2.4s ease;
+  }
+  #hint.on{opacity:1;}
+  @media (max-width:600px){ #hint{top:calc(env(safe-area-inset-top,0px) + 58px);} }
+
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;}
+</style>
+
+<svg id="face" aria-hidden="true">
+  <defs>
+    <linearGradient id="gSkin" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#62309a"/>
+      <stop offset=".6" stop-color="#522684"/>
+      <stop offset="1" stop-color="#421d6e"/>
+    </linearGradient>
+    <!-- the glow of her hair on the right cheek, a cool shadow on the left -->
+    <linearGradient id="gWarm" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#1f0b3a" stop-opacity=".45"/>
+      <stop offset=".36" stop-color="#1f0b3a" stop-opacity="0"/>
+      <stop offset=".68" stop-color="#ff8a4c" stop-opacity="0"/>
+      <stop offset="1" stop-color="#ff8a4c" stop-opacity=".32"/>
+    </linearGradient>
+    <linearGradient id="gHair" gradientUnits="userSpaceOnUse" x1="0" y1="30" x2="0" y2="470">
+      <stop offset="0" stop-color="#ffa24e"/>
+      <stop offset=".55" stop-color="#f27a35"/>
+      <stop offset="1" stop-color="#d9552a"/>
+    </linearGradient>
+    <linearGradient id="gHairBack" gradientUnits="userSpaceOnUse" x1="0" y1="30" x2="0" y2="470">
+      <stop offset="0" stop-color="#e8782f"/>
+      <stop offset="1" stop-color="#b8431f"/>
+    </linearGradient>
+    <linearGradient id="fadeHair" gradientUnits="userSpaceOnUse" x1="0" y1="380" x2="0" y2="490">
+      <stop offset="0" stop-color="#fff" stop-opacity="1"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="fadeNeck" gradientUnits="userSpaceOnUse" x1="0" y1="404" x2="0" y2="470">
+      <stop offset="0" stop-color="#fff" stop-opacity="1"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <mask id="mHair" maskUnits="userSpaceOnUse" x="-100" y="0" width="600" height="520"><rect x="-100" width="600" height="520" fill="url(#fadeHair)"/></mask>
+    <mask id="mNeck" maskUnits="userSpaceOnUse" x="0" y="0" width="400" height="520"><rect width="400" height="520" fill="url(#fadeNeck)"/></mask>
+    <radialGradient id="gBlush">
+      <stop offset="0" stop-color="#e0458f" stop-opacity=".5"/>
+      <stop offset="1" stop-color="#e0458f" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="gHalo">
+      <stop offset="0" stop-color="#3aa3a6" stop-opacity=".55"/>
+      <stop offset=".86" stop-color="#2b8a91" stop-opacity=".42"/>
+      <stop offset="1" stop-color="#2b8a91" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="cFace"><path id="faceClip"/></clipPath>
+    <clipPath id="cEyeL"><path id="eyeLclip"/></clipPath>
+    <clipPath id="cEyeR"><path id="eyeRclip"/></clipPath>
+  </defs>
+  <g id="faceG">
+    <!-- a disc behind her, like a halo in an old painting -->
+    <circle cx="200" cy="236" r="232" fill="url(#gHalo)"/>
+    <!-- wavy hair behind, falling past the shoulders and into the dark -->
+    <g mask="url(#mHair)">
+      <path fill="url(#gHairBack)" d="M200,30 C290,26 352,88 356,176 C360,226 384,256 370,300 C356,342 390,364 378,406 C368,442 396,468 372,500 L28,500 C4,468 32,442 22,406 C10,364 44,342 30,300 C16,256 40,226 44,176 C48,88 110,34 200,30 Z"/>
+      <g fill="none" stroke-linecap="round">
+        <path stroke="#ffbd78" stroke-opacity=".5" stroke-width="3" d="M70,200 C58,240 78,262 66,300 C54,338 80,362 70,400 C62,430 76,452 70,480"/>
+        <path stroke="#ffbd78" stroke-opacity=".5" stroke-width="3" d="M330,200 C342,240 322,262 334,300 C346,338 320,362 330,400 C338,430 324,452 330,480"/>
+        <path stroke="#a8381a" stroke-opacity=".55" stroke-width="2.4" d="M46,250 C34,286 56,312 44,350 C34,384 56,410 46,446"/>
+        <path stroke="#a8381a" stroke-opacity=".55" stroke-width="2.4" d="M354,250 C366,286 344,312 356,350 C366,384 344,410 354,446"/>
+      </g>
+    </g>
+    <!-- neck -->
+    <path mask="url(#mNeck)" fill="#3e1c66" d="M168,392 C171,430 167,462 160,500 L240,500 C233,462 229,430 232,392 Z"/>
+    <!-- face -->
+    <path id="facePath" fill="url(#gSkin)"/>
+    <g clip-path="url(#cFace)">
+      <rect width="400" height="520" fill="url(#gWarm)"/>
+    </g>
+    <ellipse cx="128" cy="302" rx="32" ry="16" fill="url(#gBlush)"/>
+    <ellipse cx="272" cy="302" rx="32" ry="16" fill="url(#gBlush)"/>
+    <!-- brows, orange like her hair, lifted at the inner ends -->
+    <path d="M114,214 C130,205 152,199 177,195" fill="none" stroke="#f08a45" stroke-width="4.6" stroke-linecap="round"/>
+    <path d="M286,214 C270,205 248,199 223,195" fill="none" stroke="#f08a45" stroke-width="4.6" stroke-linecap="round"/>
+    <!-- eyes -->
+    <g id="eyeL">
+      <path class="crease" fill="none" stroke="#8d62c8" stroke-width="1.6" stroke-linecap="round"/>
+      <path class="white" fill="#f3eaff"/>
+      <g clip-path="url(#cEyeL)">
+        <circle class="iris" r="11.5" fill="#2b6f78"/>
+        <circle class="pupil" r="5" fill="#0c1d24"/>
+        <circle class="glint" r="2.6" fill="#fff"/>
+      </g>
+      <path class="lid" fill="none" stroke="#170828" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+      <g class="lashes" fill="none" stroke="#170828" stroke-width="2.2" stroke-linecap="round"></g>
+    </g>
+    <g id="eyeR">
+      <path class="crease" fill="none" stroke="#8d62c8" stroke-width="1.6" stroke-linecap="round"/>
+      <path class="white" fill="#f3eaff"/>
+      <g clip-path="url(#cEyeR)">
+        <circle class="iris" r="11.5" fill="#2b6f78"/>
+        <circle class="pupil" r="5" fill="#0c1d24"/>
+        <circle class="glint" r="2.6" fill="#fff"/>
+      </g>
+      <path class="lid" fill="none" stroke="#170828" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+      <g class="lashes" fill="none" stroke="#170828" stroke-width="2.2" stroke-linecap="round"></g>
+    </g>
+    <!-- nose -->
+    <path d="M203,250 C199,278 192,298 189,311 C195,318 206,318 213,312" fill="none" stroke="#9a6fd4" stroke-width="2.4" stroke-linecap="round" opacity=".8"/>
+    <!-- mouth, the corners a little down -->
+    <path fill="#e8553f" d="M170,356 C182,346 193,345 200,350 C207,345 218,346 230,356 C216,358 184,358 170,356 Z"/>
+    <path fill="#f46a4c" d="M171,357 C184,374 216,374 229,357 C214,360 186,360 171,357 Z"/>
+    <path fill="#ffe3d4" opacity=".35" d="M190,364 C196,367 204,367 210,364 C204,365 196,365 190,364 Z"/>
+    <!-- wavy locks in front, parted in the middle, framing her face -->
+    <path fill="url(#gHair)" d="M204,92 C160,90 112,114 96,170 C86,206 100,236 90,270 C80,306 102,336 94,372 C88,402 98,424 112,446 C80,434 58,402 64,368 C70,334 50,304 58,268 C66,230 54,198 64,164 C80,110 140,80 204,84 Z"/>
+    <path fill="url(#gHair)" d="M196,92 C240,90 288,114 304,170 C314,206 300,236 310,270 C320,306 298,336 306,372 C312,402 302,424 288,446 C320,434 342,402 336,368 C330,334 350,304 342,268 C334,230 346,198 336,164 C320,110 260,80 196,84 Z"/>
+    <g fill="none" stroke-linecap="round">
+      <path stroke="#ffd09a" stroke-opacity=".55" stroke-width="2.4" d="M150,100 C112,118 86,150 80,196"/>
+      <path stroke="#ffd09a" stroke-opacity=".55" stroke-width="2.4" d="M250,100 C288,118 314,150 320,196"/>
+      <path stroke="#ffd09a" stroke-opacity=".45" stroke-width="2" d="M82,300 C74,330 90,352 84,384 C80,404 88,420 96,432"/>
+      <path stroke="#ffd09a" stroke-opacity=".45" stroke-width="2" d="M318,300 C326,330 310,352 316,384 C320,404 312,420 304,432"/>
+      <path stroke="#c24d22" stroke-opacity=".5" stroke-width="1.8" d="M76,190 C70,226 82,250 74,284 C66,318 84,346 78,382"/>
+      <path stroke="#c24d22" stroke-opacity=".5" stroke-width="1.8" d="M324,190 C330,226 318,250 326,284 C334,318 316,346 322,382"/>
+    </g>
+  </g>
+</svg>
+<canvas id="fx"></canvas>
+
+<p class="sr" id="live" aria-live="polite"></p>
+
+<button id="soundBtn" type="button" aria-pressed="true">sound · on</button>
+<div id="hint">touch anywhere to let a tear fall</div>
+
+<section class="veil on" id="intro" aria-labelledby="introTitle">
+  <div class="eyebrow">an experience of release</div>
+  <h1 id="introTitle">Cry me a <em>river</em></h1>
+  <p class="thesis">Tears are not a problem to fix.<br>They are water that wants to move.</p>
+  <button class="pill" id="begin" type="button">come closer</button>
+  <div class="fine">sound on &middot; nothing is saved</div>
+  <div class="credit"><a href="../">&larr; Portal</a>&nbsp;&nbsp;&middot;&nbsp;&nbsp;Made with love by <a href="https://www.instagram.com/aiwithfey" target="_blank" rel="noopener noreferrer">AI with Fey</a></div>
+</section>
+
+<div class="feyfoot" id="foot">
+  <a href="../">&larr; portal</a>
+  <a href="https://www.instagram.com/aiwithfey" target="_blank" rel="noopener noreferrer">by AI with Fey</a>
+</div>
+
+<script>
+(() => {
+"use strict";
+const $ = id => document.getElementById(id);
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const cv = $('fx'), ctx = cv.getContext('2d'), svg = $('face'), faceG = $('faceG');
+const rand = (a,b) => a + Math.random()*(b-a);
+const clamp = (v,a,b) => v<a?a:v>b?b:v;
+const smooth = k => { k = clamp(k,0,1); return k*k*(3-2*k); };
+const TAU = Math.PI*2;
+
+/* ---------------------------------------------------------------- the face
+   Drawn once in its own 400×520 space, then placed on screen. Everything the
+   canvas draws on the face (tears) goes through the same placement. */
+const FACE = 'M200,92 C272,92 318,150 318,236 C318,318 284,384 240,406 C226,413 214,416 200,416 C186,416 174,413 160,406 C116,384 82,318 82,236 C82,150 128,92 200,92 Z';
+$('facePath').setAttribute('d', FACE);
+$('faceClip').setAttribute('d', FACE);
+
+const EYES = [
+  {el:$('eyeL'), clip:$('eyeLclip'), x:148, y:240, side:-1},
+  {el:$('eyeR'), clip:$('eyeRclip'), x:252, y:240, side: 1}
+];
+const W_EYE = 28;
+// a tear's way down: from the lash line, along the cheek, off the jaw
+const TRACK_L = [[159,247],[155,268],[150,292],[146,322],[145,352],[147,378],[150,397]];
+const TRACK_R = TRACK_L.map(p => [400-p[0], p[1]]);
+
+function lowerArc(e, t){
+  // the lower lid, outer corner a touch lower: a sad eye
+  const ox = e.x + e.side*W_EYE, ix = e.x - e.side*W_EYE;
+  const p0=[ox,e.y+3], c=[e.x,e.y+15], p2=[ix,e.y];
+  const u=1-t;
+  return [u*u*p0[0]+2*u*t*c[0]+t*t*p2[0], u*u*p0[1]+2*u*t*c[1]+t*t*p2[1]];
+}
+EYES.forEach(e => {
+  const lashes = e.el.querySelector('.lashes');
+  let d = '';
+  [0.16,0.34,0.52,0.7].forEach((t,i) => {
+    const p = lowerArc(e, t);
+    const out = e.side*(2.6 - i*0.7);
+    d += `M${p[0].toFixed(1)},${(p[1]+1).toFixed(1)} l${out.toFixed(1)},6 `;
+  });
+  lashes.innerHTML = `<path d="${d}"/>`;
+});
+function setEyes(o){
+  o = clamp(o,0,1);
+  EYES.forEach(e => {
+    const ox = e.x + e.side*W_EYE, ix = e.x - e.side*W_EYE;
+    const cu = e.y - 25*o + 15*(1-o);
+    const upper = `M${ox},${e.y+3} Q${e.x},${cu.toFixed(2)} ${ix},${e.y}`;
+    const shape = `${upper} Q${e.x},${e.y+15} ${ox},${e.y+3} Z`;
+    e.el.querySelector('.white').setAttribute('d', shape);
+    e.clip.setAttribute('d', shape);
+    e.el.querySelector('.lid').setAttribute('d', upper);
+    const cr = e.y - 15 - 4*o;
+    e.el.querySelector('.crease').setAttribute('d', `M${ox-e.side*2},${e.y-9} Q${e.x},${(cr-10).toFixed(1)} ${ix+e.side*4},${e.y-10}`);
+    e.el.querySelector('.crease').setAttribute('opacity', (0.15 + 0.55*o).toFixed(2));
+    const ix2 = e.x - e.side*2, iy = e.y + 3;
+    e.el.querySelector('.iris').setAttribute('cx', ix2); e.el.querySelector('.iris').setAttribute('cy', iy);
+    e.el.querySelector('.pupil').setAttribute('cx', ix2); e.el.querySelector('.pupil').setAttribute('cy', iy);
+    e.el.querySelector('.glint').setAttribute('cx', ix2+3.5); e.el.querySelector('.glint').setAttribute('cy', iy-4);
+    e.el.querySelector('.lashes').setAttribute('opacity', clamp(1 - o/0.28, 0, 1).toFixed(2));
+  });
+}
+
+/* ---------------------------------------------------------------- layout */
+let W=0, H=0, DPR=1, S=1, OX=0, OY=0, chinY=0, riverY=0, textY=0, fontPx=40;
+const tracks = [];   // screen-space polylines for the two tear paths
+function toScreen(p){ return [OX + p[0]*S, OY + p[1]*S]; }
+function catmull(pts, n){
+  const out = [];
+  for(let i=0;i<pts.length-1;i++){
+    const p0=pts[Math.max(0,i-1)], p1=pts[i], p2=pts[i+1], p3=pts[Math.min(pts.length-1,i+2)];
+    for(let k=0;k<n;k++){
+      const t=k/n, t2=t*t, t3=t2*t;
+      out.push([0,1].map(j => 0.5*((2*p1[j]) + (-p0[j]+p2[j])*t + (2*p0[j]-5*p1[j]+4*p2[j]-p3[j])*t2 + (-p0[j]+3*p1[j]-3*p2[j]+p3[j])*t3)));
+    }
+  }
+  out.push(pts[pts.length-1]);
+  return out;
+}
+function buildTrack(local){
+  const pts = catmull(local.map(toScreen), 8);
+  const cum = [0];
+  for(let i=1;i<pts.length;i++) cum.push(cum[i-1] + Math.hypot(pts[i][0]-pts[i-1][0], pts[i][1]-pts[i-1][1]));
+  return {pts, cum, len:cum[cum.length-1], shine:0};
+}
+function trackAt(tr, s){
+  s = clamp(s, 0, tr.len);
+  let i = 1; while(i < tr.cum.length-1 && tr.cum[i] < s) i++;
+  const a = tr.pts[i-1], b = tr.pts[i], seg = (tr.cum[i]-tr.cum[i-1]) || 1, k = (s - tr.cum[i-1])/seg;
+  return [a[0]+(b[0]-a[0])*k, a[1]+(b[1]-a[1])*k, Math.atan2(b[1]-a[1], b[0]-a[0])];
+}
+
+function layout(){
+  DPR = Math.min(devicePixelRatio||1, 2);
+  W = innerWidth; H = innerHeight;
+  cv.width = Math.round(W*DPR); cv.height = Math.round(H*DPR);
+  ctx.setTransform(DPR,0,0,DPR,0,0);
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  // up close: the crown of her hair runs off the top, the chin sits at about 60% of the height
+  S = Math.min(H*0.6/(416-66), W/255);
+  OX = W/2 - 200*S;
+  OY = H*0.6 - 416*S;
+  faceG.setAttribute('transform', `translate(${OX.toFixed(2)} ${OY.toFixed(2)}) scale(${S.toFixed(4)})`);
+  chinY = OY + 416*S;
+  riverY = Math.max(H*0.8, chinY + 96);
+  if(riverY > H - 50) riverY = H - 50;
+  fontPx = clamp(Math.min(W*0.105, (riverY-chinY)*0.4, 60), 22, 60);
+  textY = chinY + (riverY - chinY)*0.6;
+  tracks.length = 0;
+  tracks.push(buildTrack(TRACK_L), buildTrack(TRACK_R));
+  buildStreaks();
+  measureText();
+}
+
+/* ---------------------------------------------------------------- the river */
+function surf(x, t){
+  return riverY + 2.4*Math.sin(x*0.012 + t*0.8) + 1.4*Math.sin(x*0.034 - t*1.3);
+}
+const streaks = [];
+function buildStreaks(){
+  streaks.length = 0;
+  const n = Math.round(46 + W/22);
+  for(let i=0;i<n;i++) streaks.push(newStreak(rand(-60, W+60)));
+}
+function newStreak(x){
+  const d = Math.random();
+  return {x, d, len:rand(12,46)*(0.6+d*0.8), spd:(10+28*d)*(0.6+W/2000), warm:Math.random()<0.3, a:rand(0.12,0.34), ph:rand(0,TAU)};
+}
+const ripples = [], splashes = [];
+function ripple(x, y, k){
+  ripples.push({x, y, t:0, life:2.6+k, max:(34+46*k)*Math.max(0.8, S)});
+  ripples.push({x, y, t:-0.22, life:2.2+k, max:(18+28*k)*Math.max(0.8, S)});
+}
+function splash(x, y, k){
+  const n = 3 + Math.round(5*k);
+  for(let i=0;i<n;i++) splashes.push({x, y, vx:rand(-40,40)*S, vy:-rand(70,170)*S*(0.6+k*0.5), r:rand(1.4,3)*S, y0:y});
+}
+
+/* symbols that surface in the current, now and then: drawn as a stream of
+   light flowing along a shape, gathering out of the water and dissolving back */
+function arc(fn, a, b, n){ const o=[]; for(let i=0;i<=n;i++) o.push(fn(a+(b-a)*i/n)); return o; }
+const SYMS = {
+  heart: () => [arc(t => [Math.pow(Math.sin(t),3), -(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t))/16 - 0.1], 0, TAU, 90)],
+  spiral: () => [arc(t => { const r = t/(5.5*Math.PI); return [r*Math.cos(t), r*Math.sin(t)]; }, 0, 5.5*Math.PI, 160)],
+  eye: () => [
+    arc(x => [x, -0.55*(1-x*x)], -1, 1, 50).concat(arc(x => [x, 0.55*(1-x*x)], 1, -1, 50)),
+    arc(t => [0.3*Math.cos(t), 0.3*Math.sin(t)], 0, TAU, 40)
+  ],
+  moon: () => [arc(t => [Math.cos(t), Math.sin(t)], 0.94, TAU-0.94, 70).concat(arc(t => [0.45+0.82*Math.cos(t), 0.82*Math.sin(t)], TAU-1.4, 1.4, 50))],
+  star: () => { const o=[]; for(let i=0;i<=10;i++){ const a=-Math.PI/2+i*Math.PI/5, r=i%2?0.42:1; o.push([r*Math.cos(a), r*Math.sin(a)]); } return [o]; },
+  infinity: () => [arc(t => { const d=1+Math.sin(t)*Math.sin(t); return [Math.cos(t)/d, 1.3*Math.sin(t)*Math.cos(t)/d]; }, 0, TAU, 100)],
+  fish: () => [
+    arc(x => [x, -0.42*Math.sin(Math.PI*(x+0.6)/1.5)], 0.9, -0.6, 40)
+      .concat([[-1,-0.42],[-0.92,0],[-1,0.42],[-0.6,0]])
+      .concat(arc(x => [x, 0.42*Math.sin(Math.PI*(x+0.6)/1.5)], -0.6, 0.9, 40)),
+    arc(t => [0.5+0.06*Math.cos(t), -0.1+0.06*Math.sin(t)], 0, TAU, 12)
+  ],
+  bird: () => [arc(x => { const ax=Math.abs(x); return [x, -0.5*Math.sin(Math.PI*ax)*(1-ax*0.3) + 0.15*ax - 0.05]; }, -1, 1, 70)],
+  flower: () => [arc(t => { const r=Math.cos(5*t); return [r*Math.cos(t), r*Math.sin(t)]; }, 0, Math.PI, 160)],
+  sun: () => { const o=[arc(t => [0.42*Math.cos(t), 0.42*Math.sin(t)], 0, TAU, 50)]; for(let i=0;i<8;i++){ const a=i*TAU/8; o.push([[0.58*Math.cos(a),0.58*Math.sin(a)],[0.98*Math.cos(a),0.98*Math.sin(a)]]); } return o; },
+  tear: () => [arc(t => [0.8*Math.sin(t)*Math.sin(t/2), -Math.cos(t)*0.95], 0, TAU, 80)],
+  serpent: () => [arc(x => [x, 0.34*Math.sin(3*Math.PI*x)], -1, 1, 90)]
+};
+const SYM_NAMES = Object.keys(SYMS);
+const SYM_COLS = [[255,160,80],[255,226,190],[200,150,255],[150,240,235]];
+let symbols = [], symQueue = [], nextSym = 0;
+function pickSym(){
+  if(!symQueue.length){ symQueue = SYM_NAMES.slice().sort(() => Math.random()-0.5); }
+  return symQueue.pop();
+}
+function makeSymbol(){
+  const lines = SYMS[pickSym()]().map(pts => {
+    const cum=[0];
+    for(let i=1;i<pts.length;i++) cum.push(cum[i-1] + Math.hypot(pts[i][0]-pts[i-1][0], pts[i][1]-pts[i-1][1]));
+    const a = pts[0], z = pts[pts.length-1];
+    return {pts, cum, len:cum[cum.length-1], open:Math.hypot(a[0]-z[0], a[1]-z[1]) > 0.05};
+  });
+  const total = lines.reduce((s,l)=>s+l.len,0);
+  const parts = [];
+  const N = reduced ? 80 : 120;
+  lines.forEach((l, li) => {
+    const n = Math.max(3, Math.round(N*l.len/total));
+    for(let i=0;i<n;i++) parts.push({li, u:Math.random()*l.len, spd:rand(0.16,0.36), sx:rand(-1,1), sy:rand(-1,1), w:rand(0.6,1.4)});
+  });
+  const depth = H - riverY;
+  const sz = clamp(Math.min(W*0.15, depth*0.95), 34, 112);
+  return {lines, parts, t:0, life:reduced?10:13, sz, sq:0.4,
+          cx:rand(W*0.22, W*0.62), cy:riverY + depth*rand(0.42,0.58),
+          drift:reduced?0:W*0.012, col:SYM_COLS[(Math.random()*SYM_COLS.length)|0], spin:rand(-0.15,0.15)};
+}
+function linePoint(l, u){
+  u = ((u % l.len) + l.len) % l.len;
+  let i=1; while(i<l.cum.length-1 && l.cum[i]<u) i++;
+  const a=l.pts[i-1], b=l.pts[i], seg=(l.cum[i]-l.cum[i-1])||1, k=(u-l.cum[i-1])/seg;
+  return [a[0]+(b[0]-a[0])*k, a[1]+(b[1]-a[1])*k];
+}
+
+/* ---------------------------------------------------------------- tears */
+const tears = [];
+const nextTear = [0.3, 1.4];
+function spawnTear(eye){
+  const tr = tracks[eye];
+  tears.push({eye, mode:'bead', b:0, s:0, v:rand(14,26)*S, r:rand(10,13.5)*S, x:0, y:0, vx:0, vy:0,
+              pause:Math.random()<0.45 ? rand(0.3,0.75)*tr.len : -1, hold:rand(0.6,1.2)});
+}
+function freeTear(x, y, own){
+  tears.push({eye:-1, mode:'fall', b:1, s:0, v:0, r:(own?rand(11,15):rand(6,8))*Math.max(0.8,S), x, y, vx:0, vy:own?20:0, own});
+}
+
+/* ---------------------------------------------------------------- the words */
+const WORDS = 'Cry with me';
+let glyphs = [], dripPts = [], textAlpha = 0;
+const drips = [];
+function fontStr(){ return `italic 400 ${fontPx}px ${getComputedStyle(document.body).getPropertyValue('--serif')}`; }
+function measureText(){
+  ctx.font = fontStr();
+  const total = ctx.measureText(WORDS).width;
+  const x0 = W/2 - total/2;
+  glyphs = [];
+  for(let i=0;i<WORDS.length;i++){
+    glyphs.push({ch:WORDS[i], x:x0 + ctx.measureText(WORDS.slice(0,i)).width});
+  }
+  // where can a drop hang? sample the lowest edge of every letter
+  const pad = Math.ceil(fontPx*0.5), w = Math.ceil(total + pad*2), h = Math.ceil(fontPx*1.6);
+  const oc = document.createElement('canvas'); oc.width = w; oc.height = h;
+  const o = oc.getContext('2d');
+  o.font = fontStr(); o.textBaseline = 'alphabetic'; o.fillStyle = '#fff';
+  const base = Math.round(fontPx*1.05);
+  o.fillText(WORDS, pad, base);
+  const data = o.getImageData(0,0,w,h).data;
+  const low = new Array(w).fill(-1);
+  for(let x=0;x<w;x++){ for(let y=h-1;y>=0;y--){ if(data[(y*w+x)*4+3] > 120){ low[x]=y; break; } } }
+  dripPts = [];
+  for(let x=3;x<w-3;x++){
+    if(low[x] < 0) continue;
+    let isLow = true;
+    for(let k=-3;k<=3;k++){ if(k && low[x+k] > low[x]) { isLow=false; break; } }
+    if(isLow && (!dripPts.length || x - dripPts[dripPts.length-1].lx > fontPx*0.18)){
+      dripPts.push({lx:x, x:x0 - pad + x, y:textY - base + low[x] + 0.5, wet:0});
+    }
+  }
+}
+function drawWords(t){
+  if(textAlpha <= 0) return;
+  ctx.save();
+  ctx.font = fontStr(); ctx.textBaseline = 'alphabetic';
+  ctx.shadowColor = 'rgba(255,130,60,.6)'; ctx.shadowBlur = fontPx*0.45;
+  glyphs.forEach((g,i) => {
+    const a = clamp((textAlpha*(WORDS.length+5) - i)/5, 0, 1);
+    if(a <= 0) return;
+    const sway = reduced ? 0 : Math.sin(t*0.7 + i*0.6)*fontPx*0.012;
+    ctx.globalAlpha = a;
+    ctx.fillStyle = '#ffd4a8';
+    ctx.fillText(g.ch, g.x, textY + sway + (1-a)*fontPx*0.12);
+  });
+  ctx.restore();
+  // a little wet weight under each letter where drops have hung
+  ctx.save();
+  ctx.fillStyle = '#ffd4a8';
+  dripPts.forEach(p => {
+    if(p.wet < 0.02) return;
+    ctx.globalAlpha = Math.min(1, textAlpha*1.4)*clamp(p.wet,0,1);
+    const r = fontPx*0.022*(0.6+p.wet*0.5), dy = fontPx*0.035*p.wet;
+    ctx.beginPath(); ctx.ellipse(p.x, p.y + dy*0.5, r, r + dy*0.6, 0, 0, TAU); ctx.fill();
+  });
+  ctx.restore();
+}
+
+/* ---------------------------------------------------------------- sound (generated, nothing loaded) */
+const snd = {on:true, ac:null, master:null, nextGurgle:0};
+function audioInit(){
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if(!AC) return;
+  const ac = snd.ac = new AC();
+  snd.master = ac.createGain(); snd.master.gain.value = 0; snd.master.connect(ac.destination);
+  // the river's body: brown noise through a low-pass, breathing slowly
+  const len = ac.sampleRate*4, buf = ac.createBuffer(2, len, ac.sampleRate);
+  for(let c=0;c<2;c++){
+    const d = buf.getChannelData(c); let lp=0;
+    for(let i=0;i<len;i++){ lp = lp*0.985 + (Math.random()*2-1)*0.015; d[i] = lp*9; }
+    // fade the loop seam
+    for(let i=0;i<2000;i++){ const k=i/2000; d[i]*=k; d[len-1-i]*=k; }
+  }
+  const body = ac.createBufferSource(); body.buffer = buf; body.loop = true;
+  const lp = ac.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value = 650;
+  const bg = ac.createGain(); bg.gain.value = 0.5;
+  body.connect(lp).connect(bg).connect(snd.master);
+  const lfo = ac.createOscillator(); lfo.frequency.value = 0.07;
+  const lfoG = ac.createGain(); lfoG.gain.value = 0.14;
+  lfo.connect(lfoG).connect(bg.gain); lfo.start();
+  // the bright murmur on the surface
+  const wlen = ac.sampleRate*2, wbuf = ac.createBuffer(1, wlen, ac.sampleRate), wd = wbuf.getChannelData(0);
+  for(let i=0;i<wlen;i++) wd[i] = Math.random()*2-1;
+  const hiss = ac.createBufferSource(); hiss.buffer = wbuf; hiss.loop = true;
+  const bp = ac.createBiquadFilter(); bp.type='bandpass'; bp.frequency.value = 1700; bp.Q.value = 0.7;
+  const hg = ac.createGain(); hg.gain.value = 0.018;
+  hiss.connect(bp).connect(hg).connect(snd.master);
+  const lfo2 = ac.createOscillator(); lfo2.frequency.value = 0.19;
+  const l2g = ac.createGain(); l2g.gain.value = 0.009;
+  lfo2.connect(l2g).connect(hg.gain); lfo2.start();
+  body.start(); hiss.start();
+  const cLen = Math.floor(ac.sampleRate*0.05), cBuf = ac.createBuffer(1, cLen, ac.sampleRate), cd = cBuf.getChannelData(0);
+  for(let i=0;i<cLen;i++) cd[i] = (Math.random()*2-1)*Math.pow(1-i/cLen,2);
+  snd.click = cBuf;
+  snd.nextGurgle = ac.currentTime + 1;
+}
+function soundOn(on){
+  snd.on = on;
+  $('soundBtn').textContent = 'sound · ' + (on ? 'on' : 'off');
+  $('soundBtn').setAttribute('aria-pressed', on);
+  if(!snd.ac) return;
+  const now = snd.ac.currentTime;
+  if(on && snd.ac.state === 'suspended') snd.ac.resume();
+  snd.master.gain.cancelScheduledValues(now);
+  snd.master.gain.setValueAtTime(snd.master.gain.value, now);
+  snd.master.gain.linearRampToValueAtTime(on ? 1 : 0, now + (on ? 2.5 : 0.6));
+}
+/* a drop into water is two sounds: the tick of the impact, then the bubble's rising plink */
+function plink(x, loud, high){
+  if(!snd.ac || !snd.on) return;
+  const ac = snd.ac, now = ac.currentTime;
+  let out = snd.master;
+  if(ac.createStereoPanner){ const p = ac.createStereoPanner(); p.pan.value = clamp((x/W)*1.6-0.8, -0.8, 0.8); p.connect(snd.master); out = p; }
+  const n = ac.createBufferSource(); n.buffer = snd.click;
+  const bp = ac.createBiquadFilter(); bp.type='bandpass'; bp.frequency.value = rand(2200,4800); bp.Q.value = 1.1;
+  const ng = ac.createGain();
+  ng.gain.setValueAtTime(0.02*loud, now); ng.gain.exponentialRampToValueAtTime(0.0001, now+0.03);
+  n.connect(bp).connect(ng).connect(out);
+  const o = ac.createOscillator(); o.type='sine';
+  const f0 = (high ? rand(700,1300) : rand(330,720));
+  o.frequency.setValueAtTime(f0, now+0.004);
+  o.frequency.exponentialRampToValueAtTime(f0*rand(1.4,2.1), now+rand(0.06,0.14));
+  const og = ac.createGain();
+  og.gain.setValueAtTime(0.0001, now);
+  og.gain.exponentialRampToValueAtTime(0.05*loud, now+0.006);
+  og.gain.exponentialRampToValueAtTime(0.0001, now+rand(0.1,0.2));
+  o.connect(og).connect(out);
+  n.start(now); o.start(now); o.stop(now+0.3);
+}
+function gurgle(){
+  if(!snd.ac || !snd.on) return;
+  const ac = snd.ac;
+  if(ac.currentTime < snd.nextGurgle) return;
+  snd.nextGurgle = ac.currentTime + rand(0.18, 1.1);
+  plink(rand(0,W), rand(0.12,0.32), Math.random()<0.4);
+}
+
+/* ---------------------------------------------------------------- the story */
+let phase = 'intro', tBegin = 0, hintShown = false, hintGone = false;
+let blinkAt = 2.5, blinkT = -1;
+const CLOSE = [[0,1],[1.6,1],[3.5,0.26],[4.4,0.42],[6.6,0]];  // a heavy first close, a last look, then rest
+function opennessAt(t){
+  if(reduced) return t < 1.2 ? 1 : t < 2.6 ? 1 - smooth((t-1.2)/1.4) : 0;
+  for(let i=1;i<CLOSE.length;i++){
+    if(t <= CLOSE[i][0]){
+      const a=CLOSE[i-1], b=CLOSE[i];
+      return a[1] + (b[1]-a[1])*smooth((t-a[0])/(b[0]-a[0]));
+    }
+  }
+  return 0;
+}
+const EYES_SHUT = 6.6, WORDS_AT = 7.4, SYM_AT = 11;
+
+$('begin').addEventListener('click', () => {
+  if(phase !== 'intro') return;
+  audioInit();
+  if(snd.ac && snd.ac.state === 'suspended') snd.ac.resume();
+  soundOn(true);
+  phase = 'live'; tBegin = clock;
+  $('intro').classList.remove('on');
+  $('soundBtn').classList.add('on');
+  $('foot').classList.add('on');
+  nextSym = clock + SYM_AT;
+  setTimeout(() => { $('live').textContent = 'Her eyes close. She keeps crying, and the words appear: Cry with me.'; }, 7000);
+});
+$('soundBtn').addEventListener('click', () => {
+  if(!snd.ac){ audioInit(); }
+  soundOn(!snd.on);
+});
+document.addEventListener('visibilitychange', () => {
+  if(!snd.ac) return;
+  if(document.hidden) snd.ac.suspend(); else if(snd.on) snd.ac.resume();
+});
+window.addEventListener('pointerdown', ev => {
+  if(phase !== 'live') return;
+  if(ev.target.closest && ev.target.closest('button,a')) return;
+  const x = ev.clientX, y = ev.clientY;
+  if(y >= surf(x, clock) - 4){ ripple(x, y, 0.8); splash(x, y, 0.4); plink(x, 0.8, false); }
+  else freeTear(x, y, true);
+  if(hintShown && !hintGone){ hintGone = true; $('hint').classList.remove('on'); }
+});
+addEventListener('resize', layout);
+
+/* ---------------------------------------------------------------- the loop */
+let clock = 0, last = performance.now();
+function frame(now){
+  const dt = Math.min(0.05, (now - last)/1000); last = now; clock += dt;
+  const t = clock, tl = phase === 'live' ? t - tBegin : -1;
+
+  // eyes: open with a blink now and then before she lets go; then closed for good
+  let o = 1;
+  if(phase === 'intro'){
+    if(blinkT < 0 && t > blinkAt){ blinkT = 0; }
+    if(blinkT >= 0){ blinkT += dt; o = 1 - Math.sin(Math.PI*clamp(blinkT/0.28,0,1)); if(blinkT > 0.28){ blinkT = -1; blinkAt = t + rand(3.5,6.5); } }
+  } else o = opennessAt(tl);
+  setEyes(o);
+
+  // tears keep coming
+  for(let e=0;e<2;e++){
+    if(t > nextTear[e]){
+      spawnTear(e);
+      nextTear[e] = t + (reduced ? rand(2.6,4) : rand(1.5,3));
+    }
+  }
+  // the words, after her eyes have closed
+  if(tl > WORDS_AT) textAlpha = clamp((tl - WORDS_AT)/3.2, 0, 1);
+  if(tl > WORDS_AT + 3 && dripPts.length && Math.random() < dt/(reduced?2.4:0.9)){
+    const p = dripPts[(Math.random()*dripPts.length)|0];
+    if(!drips.some(d => d.p === p)) drips.push({p, g:0, rate:rand(0.45,0.9)});
+  }
+  if(!hintShown && tl > WORDS_AT + 6){ hintShown = true; $('hint').classList.add('on'); setTimeout(() => { if(!hintGone){ hintGone = true; $('hint').classList.remove('on'); } }, 9000); }
+  if(phase === 'live' && t > nextSym){ symbols.push(makeSymbol()); nextSym = t + rand(9, 16); }
+  if(phase === 'live') gurgle();
+
+  ctx.clearRect(0,0,W,H);
+  drawRiver(t, dt);
+  drawSymbols(t, dt);
+  drawRipples(dt);
+  drawWords(t);
+  drawDrips(dt);
+  drawTracks(dt);
+  drawTears(t, dt);
+  drawSplashes(dt);
+  requestAnimationFrame(frame);
+}
+
+function drawRiver(t, dt){
+  // body
+  ctx.beginPath(); ctx.moveTo(0, H);
+  for(let x=0;x<=W+8;x+=8) ctx.lineTo(x, surf(x,t));
+  ctx.lineTo(W, H); ctx.closePath();
+  const g = ctx.createLinearGradient(0, riverY-4, 0, H);
+  g.addColorStop(0, '#17606c'); g.addColorStop(0.35, '#0f4350'); g.addColorStop(1, '#06202a');
+  ctx.fillStyle = g; ctx.fill();
+  // her glow, broken up in the water
+  ctx.save(); ctx.globalCompositeOperation = 'lighter';
+  const depth = H - riverY, cx = W/2;
+  for(let y=riverY+5, i=0; y < riverY + depth*0.8; y += 4.5, i++){
+    const k = (y - riverY)/(depth*0.8);
+    const half = (110*S)*(1 - k*0.55)*(0.75 + 0.25*Math.sin(i*1.7 + t*0.9));
+    const off = Math.sin(i*0.55 + t*1.6)*6*S*(0.4+k);
+    ctx.globalAlpha = 0.16*(1-k);
+    ctx.strokeStyle = i%3 === 0 ? '#8a52c8' : '#ff9a4a';
+    ctx.lineWidth = 1.6;
+    ctx.beginPath(); ctx.moveTo(cx - half + off, y); ctx.lineTo(cx + half*0.85 + off, y); ctx.stroke();
+  }
+  // current
+  ctx.lineCap = 'round';
+  streaks.forEach(s => {
+    s.x += s.spd*dt*(reduced?0.4:1);
+    if(s.x - s.len > W + 20){ Object.assign(s, newStreak(-rand(20,120))); }
+    const y = riverY + 7 + s.d*(depth - 12) + Math.sin(t*0.6 + s.ph)*1.5;
+    const gr = ctx.createLinearGradient(s.x - s.len, 0, s.x, 0);
+    const c = s.warm ? '255,180,120' : '190,240,245';
+    gr.addColorStop(0, `rgba(${c},0)`); gr.addColorStop(0.7, `rgba(${c},${s.a})`); gr.addColorStop(1, `rgba(${c},0)`);
+    ctx.globalAlpha = 1; ctx.strokeStyle = gr; ctx.lineWidth = 0.8 + s.d*1.1;
+    ctx.beginPath(); ctx.moveTo(s.x - s.len, y); ctx.lineTo(s.x, y); ctx.stroke();
+  });
+  ctx.restore();
+  // the surface line
+  ctx.beginPath();
+  for(let x=0;x<=W+8;x+=8){ const y = surf(x,t); x ? ctx.lineTo(x,y) : ctx.moveTo(x,y); }
+  const sg = ctx.createLinearGradient(0,0,W,0);
+  sg.addColorStop(0,'rgba(255,226,196,.06)'); sg.addColorStop(0.5,'rgba(255,226,196,.6)'); sg.addColorStop(1,'rgba(255,226,196,.06)');
+  ctx.strokeStyle = sg; ctx.lineWidth = 1.3; ctx.stroke();
+}
+
+function drawSymbols(t, dt){
+  if(!symbols.length) return;
+  ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.lineCap = 'round';
+  symbols = symbols.filter(s => s.t < s.life);
+  symbols.forEach(s => {
+    s.t += dt; s.cx += s.drift*dt;
+    const inK = smooth(s.t/3), outK = smooth((s.life - s.t)/3.5), env = Math.min(inK, outK);
+    const loose = (1 - env);                         // gathering out of the current, dissolving back into it
+    const ang = s.spin*Math.sin(s.t*0.3);
+    const ca = Math.cos(ang), sa = Math.sin(ang);
+    const place = (p, part) => {
+      const wob = reduced ? 0 : Math.sin(p[1]*3 + s.t*1.7)*0.06;
+      let x = p[0] + wob + part.sx*loose*0.9, y = p[1] + part.sy*loose*0.5;
+      const rx = x*ca - y*sa, ry = x*sa + y*ca;
+      return [s.cx + rx*s.sz - loose*s.sz*0.6, s.cy + ry*s.sz*s.sq + Math.sin(s.t*0.8 + rx*2)*2];
+    };
+    const [r,g,b] = s.col;
+    s.parts.forEach(pt => {
+      const l = s.lines[pt.li];
+      pt.u += pt.spd*dt*(reduced?0.5:1);
+      const trail = 0.16 + loose*0.3;
+      if(l.open && (((pt.u % l.len) + l.len) % l.len) < trail) return;   // an open stroke flows off its end and starts again; never draw the jump
+      const a = place(linePoint(l, pt.u), pt), m = place(linePoint(l, pt.u - trail*0.5), pt), z = place(linePoint(l, pt.u - trail), pt);
+      ctx.strokeStyle = `rgba(${r},${g},${b},${(0.26*env*pt.w).toFixed(3)})`;
+      ctx.lineWidth = 1.3*pt.w;
+      ctx.beginPath(); ctx.moveTo(z[0],z[1]); ctx.quadraticCurveTo(m[0],m[1],a[0],a[1]); ctx.stroke();
+    });
+  });
+  ctx.restore();
+}
+
+function drawRipples(dt){
+  ctx.save(); ctx.lineWidth = 1.2;
+  for(let i=ripples.length-1;i>=0;i--){
+    const r = ripples[i]; r.t += dt;
+    if(r.t > r.life){ ripples.splice(i,1); continue; }
+    if(r.t < 0) continue;
+    const k = r.t/r.life, rad = r.max*(1 - Math.pow(1-k, 2.2));
+    ctx.strokeStyle = `rgba(230,250,255,${(0.6*(1-k)).toFixed(3)})`;
+    ctx.beginPath(); ctx.ellipse(r.x, r.y + 2, Math.max(0.5,rad), Math.max(0.3,rad*0.22), 0, 0, TAU); ctx.stroke();
+  }
+  ctx.restore();
+}
+
+function drawDrips(dt){
+  dripPts.forEach(p => { p.wet = Math.max(0, p.wet - dt*0.12); });
+  for(let i=drips.length-1;i>=0;i--){
+    const d = drips[i], p = d.p;
+    d.g += dt*d.rate;
+    p.wet = Math.min(1, p.wet + dt*0.3);
+    const k = smooth(d.g), r = fontPx*0.05*(0.3 + 0.7*k), hang = fontPx*0.1*k*k;
+    ctx.save(); ctx.globalAlpha = textAlpha; ctx.fillStyle = '#ffd4a8';
+    ctx.beginPath();
+    ctx.moveTo(p.x - r*0.55, p.y);
+    ctx.quadraticCurveTo(p.x - r*0.2, p.y + hang*0.6, p.x - r, p.y + hang + r*0.2);
+    ctx.arc(p.x, p.y + hang + r*0.2, r, Math.PI, 0, true);
+    ctx.quadraticCurveTo(p.x + r*0.2, p.y + hang*0.6, p.x + r*0.55, p.y);
+    ctx.closePath(); ctx.fill();
+    ctx.restore();
+    if(d.g >= 1){
+      drips.splice(i,1);
+      tears.push({eye:-1, mode:'fall', word:true, b:1, s:0, v:0, r:r*0.95, x:p.x, y:p.y + hang + r*0.2, vx:0, vy:10});
+    }
+  }
+}
+
+function drawTracks(dt){
+  ctx.save(); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  tracks.forEach(tr => {
+    tr.shine = Math.max(0, tr.shine - dt*0.08);
+    const path = () => { ctx.beginPath(); tr.pts.forEach((p,i) => i ? ctx.lineTo(p[0],p[1]) : ctx.moveTo(p[0],p[1])); };
+    ctx.globalAlpha = 0.16 + tr.shine*0.2;
+    ctx.strokeStyle = '#a8e6f2'; ctx.lineWidth = 13*S; path(); ctx.stroke();
+    ctx.globalAlpha = 0.25 + tr.shine*0.3;
+    ctx.strokeStyle = '#effcff'; ctx.lineWidth = 1.6*S; ctx.translate(-3.5*S, 0); path(); ctx.stroke(); ctx.translate(3.5*S, 0);
+  });
+  ctx.restore();
+}
+
+function tearShape(r, L){
+  ctx.beginPath();
+  ctx.moveTo(0, -L);
+  ctx.bezierCurveTo(r*0.55, -L*0.45, r, -r*0.2, r, 0);
+  ctx.arc(0, 0, r, 0, Math.PI);
+  ctx.bezierCurveTo(-r, -r*0.2, -r*0.55, -L*0.45, 0, -L);
+}
+/* a big glassy tear: clear water with a cool rim, light caught at the top, a bright lens below */
+function drawDrop(x, y, r, stretch, ang, own){
+  ctx.save();
+  ctx.translate(x, y); ctx.rotate(ang - Math.PI/2);
+  const L = r*(1.35 + stretch);
+  ctx.shadowColor = own ? 'rgba(255,200,150,.7)' : 'rgba(150,240,255,.6)'; ctx.shadowBlur = r*1.6;
+  const g = ctx.createRadialGradient(0, r*0.25, r*0.1, 0, 0, r*1.3);
+  if(own){ g.addColorStop(0,'rgba(255,246,232,.95)'); g.addColorStop(0.6,'rgba(255,206,160,.75)'); g.addColorStop(1,'rgba(255,170,110,.9)'); }
+  else   { g.addColorStop(0,'rgba(236,252,255,.9)');  g.addColorStop(0.6,'rgba(170,232,244,.62)'); g.addColorStop(1,'rgba(120,205,226,.92)'); }
+  ctx.fillStyle = g; tearShape(r, L); ctx.fill();
+  ctx.shadowBlur = 0;
+  ctx.lineWidth = Math.max(1, r*0.12); ctx.strokeStyle = own ? 'rgba(200,110,60,.55)' : 'rgba(40,120,150,.5)'; ctx.stroke();
+  // highlights
+  ctx.fillStyle = 'rgba(255,255,255,.95)';
+  ctx.beginPath(); ctx.ellipse(-r*0.38, -r*0.25, r*0.17, r*0.36, 0.35, 0, TAU); ctx.fill();
+  ctx.fillStyle = 'rgba(255,255,255,.55)';
+  ctx.beginPath(); ctx.ellipse(r*0.28, r*0.5, r*0.3, r*0.13, -0.3, 0, TAU); ctx.fill();
+  ctx.restore();
+}
+
+function drawTears(t, dt){
+  const G = H*2.2;
+  for(let i=tears.length-1;i>=0;i--){
+    const d = tears[i];
+    if(d.mode === 'bead'){
+      d.b += dt/d.hold;
+      const p = trackAt(tracks[d.eye], 0);
+      drawDrop(p[0], p[1] + d.r*0.6*d.b, d.r*Math.max(0.15,d.b), 0.1, Math.PI/2, false);
+      if(d.b >= 1) d.mode = 'slide';
+      continue;
+    }
+    if(d.mode === 'slide'){
+      const tr = tracks[d.eye];
+      // tears hesitate on the cheek, then let go
+      if(d.pause > 0 && d.s > d.pause){ d.v *= Math.pow(0.04, dt); if(d.v < 3*S){ d.pause = -1; d.v = 6*S; } }
+      else d.v = Math.min(d.v + 40*S*dt, 105*S);
+      d.s += d.v*dt;
+      tr.shine = Math.min(1, tr.shine + dt*0.9);
+      const p = trackAt(tr, d.s);
+      drawDrop(p[0], p[1], d.r, clamp(d.v/(60*S),0,1)*0.9, p[2], false);
+      if(d.s >= tr.len){
+        d.mode = 'fall'; d.x = p[0]; d.y = p[1];
+        d.vx = (d.eye ? 1 : -1)*rand(2,8)*S; d.vy = d.v*0.6;
+      }
+      continue;
+    }
+    // falling
+    d.vy += G*dt; d.x += d.vx*dt; d.y += d.vy*dt;
+    const sy = surf(d.x, t);
+    if(d.y >= sy){
+      const k = d.word ? 0.45 : d.own ? 1 : 0.8;
+      ripple(d.x, sy, k); splash(d.x, sy, k);
+      plink(d.x, d.word ? 0.45 : d.own ? 1 : 0.8, !!d.word);
+      tears.splice(i,1);
+      continue;
+    }
+    drawDrop(d.x, d.y, d.r, clamp(d.vy/(H*0.9),0,1)*1.6, Math.atan2(d.vy, d.vx), d.own || d.word);
+  }
+}
+
+function drawSplashes(dt){
+  const G = H*1.6;
+  ctx.save(); ctx.fillStyle = '#dff8ff';
+  for(let i=splashes.length-1;i>=0;i--){
+    const p = splashes[i];
+    p.vy += G*dt; p.x += p.vx*dt; p.y += p.vy*dt;
+    if(p.y > p.y0 + 1 && p.vy > 0){ splashes.splice(i,1); continue; }
+    ctx.globalAlpha = 0.75;
+    ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, TAU); ctx.fill();
+  }
+  ctx.restore();
+}
+
+layout();
+setEyes(1);
+requestAnimationFrame(now => { last = now; requestAnimationFrame(frame); });
+})();
+</script>
+</html>
