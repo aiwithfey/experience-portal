@@ -2,7 +2,7 @@
 <html lang="en">
 <meta charset="utf-8">
 <title>Cry Me a River</title>
-<meta name="claude:search" content="An interactive art piece: a woman with deep purple skin and wavy orange hair, drawn in sharp flat shapes against a teal halo, closes her big cartoon eyes and keeps crying. Glassy tears fall from the inner corners of her eyes into a river below, where the words Cry with me drip and shapes of light surface in the current. Touch to let a tear of your own fall; generated water sounds play throughout.">
+<meta name="claude:search" content="An interactive art piece: a woman with deep purple skin and wavy orange hair, drawn in sharp flat shapes against a teal halo, closes her big cartoon eyes and keeps crying. Glassy tears fall from the inner corners of her eyes into a river below, where the words Cry with me drip and shapes of light surface in the current. Touch to let a tear of your own fall; generated water sounds play throughout. After a minute, a button floats on the river: I released what I needed. She breathes in deeply, stops crying, opens her eyes, smiles, and says: Thank you for crying with me. The drop sounds are real CC0 recordings.">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#0f3a44">
 <style>
@@ -114,6 +114,39 @@
   #hint.on{opacity:1;}
   @media (max-width:600px){ #hint{top:calc(env(safe-area-inset-top,0px) + 58px);} }
 
+  /* after a minute, an offer floats on the river */
+  #released{
+    position:fixed;z-index:5;left:50%;transform:translate(-50%,-50%) translateY(10px);
+    background:rgba(255,212,168,.1);border:1px solid rgba(255,212,168,.55);border-radius:999px;
+    padding:.95em 1.9em .9em;color:#ffe3c6;
+    font-family:var(--serif);font-style:italic;font-size:clamp(15px,4.2vw,18px);letter-spacing:.01em;white-space:nowrap;
+    -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+    box-shadow:0 0 30px -6px rgba(255,170,110,.35);
+    opacity:0;visibility:hidden;transition:opacity 2.4s ease, transform 2.4s ease, visibility 0s linear 2.4s, background .4s;
+  }
+  #released.on{opacity:1;visibility:visible;transform:translate(-50%,-50%);transition:opacity 2.4s ease, transform 2.4s ease, visibility 0s, background .4s;}
+  #released.on:not(.gone){animation:float 5s ease-in-out 2.4s infinite;}
+  @keyframes float{0%,100%{transform:translate(-50%,-50%);}50%{transform:translate(-50%,calc(-50% - 5px));}}
+  #released:hover,#released:focus-visible{background:rgba(255,212,168,.2);outline:none;}
+  #released.gone{opacity:0;visibility:hidden;transition:opacity .9s ease, visibility 0s linear .9s;}
+  /* her words, at the end */
+  #bubble{
+    position:fixed;z-index:5;max-width:280px;
+    background:#fff4ea;color:#2a0f3f;border-radius:26px;padding:16px 22px 15px;
+    box-shadow:0 18px 40px -16px rgba(6,26,32,.7);
+    opacity:0;transform:scale(.6);transform-origin:var(--ox,50%) var(--oy,0%);
+    transition:opacity .5s ease, transform .7s cubic-bezier(.2,1.5,.4,1);pointer-events:none;
+  }
+  #bubble.on{opacity:1;transform:none;}
+  #bubble p{margin:0;font-family:var(--serif);font-style:italic;font-size:clamp(18px,4.8vw,22px);line-height:1.3;text-align:center;text-wrap:balance;}
+  #again{
+    position:fixed;z-index:5;left:50%;transform:translateX(-50%);
+    background:none;border:none;padding:1em 1.4em;
+    font-size:10px;font-weight:600;letter-spacing:.3em;text-transform:lowercase;color:var(--dim);
+    opacity:0;visibility:hidden;transition:opacity 1.6s ease, visibility 0s linear 1.6s, color .3s;
+  }
+  #again.on{opacity:1;visibility:visible;transition:opacity 1.6s ease, visibility 0s, color .3s;}
+  #again:hover,#again:focus-visible{color:var(--ink);outline:none;}
   .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;}
 </style>
 
@@ -146,11 +179,13 @@
     <path fill="#5a2a8f" d="M200,88 C276,88 320,146 320,226 C320,290 300,340 262,380 L200,428 L138,380 C100,340 80,290 80,226 C80,146 124,88 200,88 Z"/>
     <path fill="#3b1866" opacity=".6" d="M200,428 L138,380 C100,340 80,290 80,226 C80,184 92,152 110,128 L156,312 Z"/>
     <path fill="#ff8a4c" opacity=".2" d="M320,226 C320,290 300,340 262,380 L246,304 Z"/>
-    <circle cx="116" cy="304" r="17" fill="#e0458f" opacity=".45"/>
-    <circle cx="284" cy="304" r="17" fill="#e0458f" opacity=".45"/>
+    <g id="blush"><circle cx="116" cy="304" r="17" fill="#e0458f" opacity=".45"/>
+    <circle cx="284" cy="304" r="17" fill="#e0458f" opacity=".45"/></g>
     <!-- brows: calm, simply arched -->
+    <g id="brows">
     <path fill="#f6913f" d="M96,188 Q138,156 186,176 Q138,166 96,188 Z"/>
     <path fill="#f6913f" d="M304,188 Q262,156 214,176 Q262,166 304,188 Z"/>
+    </g>
     <g id="eyeL">
       <path class="white" fill="#f6f0ff"/>
       <g clip-path="url(#cEyeL)">
@@ -179,14 +214,24 @@
     <path fill="#3b1866" opacity=".7" d="M206,250 L190,322 L206,322 Z"/>
     <path fill="none" stroke="#a37ae0" stroke-width="2.6" stroke-linejoin="miter" stroke-linecap="square" d="M206,250 L190,322 L212,322"/>
     <!-- mouth: level, at rest -->
+    <g id="mouthRest">
     <path fill="#e8553f" d="M166,360 L186,348 L200,355 L214,348 L234,360 L200,363 Z"/>
     <path fill="#f46a4c" d="M168,361 L200,365 L232,361 Q218,384 200,384 Q182,384 168,361 Z"/>
     <path fill="#ffd6c4" opacity=".5" d="M190,372 L210,372 L204,375 L196,375 Z"/>
+    </g>
+    <!-- at the end: a smile, the corners lifted, still all straight lines and clean curves -->
+    <g id="mouthSmile" opacity="0">
+      <path fill="#e8553f" d="M162,345 L185,347 L200,353 L215,347 L238,345 Q221,360 200,361 Q179,360 162,345 Z"/>
+      <path fill="#f46a4c" d="M164,347 Q181,361 200,362 Q219,361 236,347 Q225,379 200,380 Q175,379 164,347 Z"/>
+      <path fill="#ffd6c4" opacity=".5" d="M190,370 L210,370 L204,373 L196,373 Z"/>
+      <path fill="none" stroke="#3b1866" stroke-width="2" stroke-linecap="round" opacity=".7" d="M157,341 L162,346 M243,341 L238,346"/>
+    </g>
     <!-- wavy locks in front, parted in the middle, framing her face -->
     <path fill="#f27a35" d="M204,92 C156,90 106,112 92,170 C84,206 94,236 86,270 C78,306 98,336 92,372 C86,402 98,424 112,446 C80,434 58,402 64,368 C70,334 50,304 58,268 C66,230 54,198 64,164 C80,110 140,80 204,84 Z"/>
     <path fill="#f27a35" d="M196,92 C244,90 294,112 308,170 C316,206 306,236 314,270 C322,306 302,336 308,372 C314,402 302,424 288,446 C320,434 342,402 336,368 C330,334 350,304 342,268 C334,230 346,198 336,164 C320,110 260,80 196,84 Z"/>
     <g fill="#ffb36b" opacity=".85"><path d="M70.0,200.0 L69.0,202.3 L67.9,205.4 L66.6,209.1 L65.2,213.3 L63.8,217.8 L62.5,222.4 L61.3,227.1 L60.3,231.7 L59.7,236.1 L59.4,240.2 L59.8,244.0 L60.7,247.6 L62.0,251.0 L63.6,254.1 L65.2,257.1 L66.7,259.9 L68.1,262.6 L69.1,265.2 L69.7,267.7 L69.9,270.2 L69.7,272.9 L69.1,275.8 L68.2,278.9 L67.1,282.2 L65.8,285.6 L64.4,289.1 L63.0,292.7 L61.6,296.4 L60.3,300.1 L59.3,303.8 L58.4,307.3 L57.4,310.8 L56.4,314.4 L55.4,318.0 L54.5,321.7 L53.7,325.4 L53.1,329.2 L52.8,333.1 L52.8,336.9 L53.2,340.8 L54.2,344.8 L55.9,348.4 L58.0,351.7 L60.2,354.7 L62.5,357.5 L64.6,360.2 L66.5,362.8 L68.1,365.3 L69.2,367.9 L69.9,370.5 L70.1,373.4 L69.9,376.6 L69.3,380.0 L68.4,383.7 L67.4,387.6 L66.2,391.7 L65.1,396.0 L64.2,400.5 L63.6,405.1 L63.4,409.9 L63.7,415.0 L64.2,420.6 L65.0,426.6 L66.0,432.7 L67.0,438.7 L68.1,444.6 L69.2,450.0 L70.2,454.8 L71.2,458.9 L72.0,462.0 L72.0,462.0 L72.0,458.8 L71.7,454.6 L71.2,449.7 L70.6,444.2 L70.0,438.3 L69.4,432.2 L68.9,426.1 L68.6,420.3 L68.4,414.9 L68.6,410.1 L69.1,405.8 L70.0,401.7 L71.1,397.6 L72.5,393.6 L73.9,389.7 L75.3,385.7 L76.5,381.8 L77.5,377.8 L78.1,373.7 L78.1,369.5 L77.3,365.4 L75.9,361.6 L74.0,358.1 L71.9,354.9 L69.8,351.9 L67.7,349.1 L65.9,346.4 L64.4,343.9 L63.4,341.5 L62.8,339.2 L62.6,336.5 L62.7,333.6 L63.0,330.5 L63.5,327.3 L64.2,323.9 L65.1,320.5 L66.0,317.0 L67.0,313.4 L67.9,309.7 L68.7,306.2 L69.6,302.9 L70.6,299.5 L71.8,296.0 L73.1,292.4 L74.4,288.8 L75.7,285.1 L76.8,281.3 L77.6,277.5 L78.1,273.7 L78.1,269.8 L77.5,266.0 L76.3,262.5 L74.7,259.3 L72.9,256.3 L71.1,253.5 L69.2,250.8 L67.6,248.2 L66.2,245.5 L65.2,242.8 L64.6,239.8 L64.4,236.4 L64.6,232.3 L65.1,227.8 L65.8,223.2 L66.7,218.5 L67.6,213.9 L68.5,209.6 L69.3,205.8 L69.8,202.5 L70.0,200.0 Z"/><path d="M330.0,200.0 L330.2,202.5 L330.7,205.8 L331.5,209.6 L332.4,213.9 L333.3,218.5 L334.2,223.2 L334.9,227.8 L335.4,232.3 L335.6,236.4 L335.4,239.8 L334.8,242.8 L333.8,245.5 L332.4,248.2 L330.8,250.8 L328.9,253.5 L327.1,256.3 L325.3,259.3 L323.7,262.5 L322.5,266.0 L321.9,269.8 L321.9,273.7 L322.4,277.5 L323.2,281.3 L324.3,285.1 L325.6,288.8 L326.9,292.4 L328.2,296.0 L329.4,299.5 L330.4,302.9 L331.3,306.2 L332.1,309.7 L333.0,313.4 L334.0,317.0 L334.9,320.5 L335.8,323.9 L336.5,327.3 L337.0,330.5 L337.3,333.6 L337.4,336.5 L337.2,339.2 L336.6,341.5 L335.6,343.9 L334.1,346.4 L332.3,349.1 L330.2,351.9 L328.1,354.9 L326.0,358.1 L324.1,361.6 L322.7,365.4 L321.9,369.5 L321.9,373.7 L322.5,377.8 L323.5,381.8 L324.7,385.7 L326.1,389.7 L327.5,393.6 L328.9,397.6 L330.0,401.7 L330.9,405.8 L331.4,410.1 L331.6,414.9 L331.4,420.3 L331.1,426.1 L330.6,432.2 L330.0,438.3 L329.4,444.2 L328.8,449.7 L328.3,454.6 L328.0,458.8 L328.0,462.0 L328.0,462.0 L328.8,458.9 L329.8,454.8 L330.8,450.0 L331.9,444.6 L333.0,438.7 L334.0,432.7 L335.0,426.6 L335.8,420.6 L336.3,415.0 L336.6,409.9 L336.4,405.1 L335.8,400.5 L334.9,396.0 L333.8,391.7 L332.6,387.6 L331.6,383.7 L330.7,380.0 L330.1,376.6 L329.9,373.4 L330.1,370.5 L330.8,367.9 L331.9,365.3 L333.5,362.8 L335.4,360.2 L337.5,357.5 L339.8,354.7 L342.0,351.7 L344.1,348.4 L345.8,344.8 L346.8,340.8 L347.2,336.9 L347.2,333.1 L346.9,329.2 L346.3,325.4 L345.5,321.7 L344.6,318.0 L343.6,314.4 L342.6,310.8 L341.6,307.3 L340.7,303.8 L339.7,300.1 L338.4,296.4 L337.0,292.7 L335.6,289.1 L334.2,285.6 L332.9,282.2 L331.8,278.9 L330.9,275.8 L330.3,272.9 L330.1,270.2 L330.3,267.7 L330.9,265.2 L331.9,262.6 L333.3,259.9 L334.8,257.1 L336.4,254.1 L338.0,251.0 L339.3,247.6 L340.2,244.0 L340.6,240.2 L340.3,236.1 L339.7,231.7 L338.7,227.1 L337.5,222.4 L336.2,217.8 L334.8,213.3 L333.4,209.1 L332.1,205.4 L331.0,202.3 L330.0,200.0 Z"/><path d="M150.0,98.0 L147.4,98.5 L144.1,99.3 L140.2,100.5 L135.9,101.9 L131.3,103.5 L126.6,105.4 L121.9,107.5 L117.3,109.8 L113.1,112.3 L109.4,115.0 L106.1,117.8 L103.1,120.9 L100.4,124.1 L97.8,127.5 L95.4,131.0 L93.3,134.7 L91.3,138.4 L89.5,142.4 L87.8,146.4 L86.3,150.6 L84.9,155.2 L83.6,160.3 L82.6,165.6 L81.8,171.2 L81.1,176.7 L80.5,182.0 L80.2,186.9 L79.9,191.3 L79.8,195.1 L80.0,198.0 L80.0,198.0 L81.3,195.3 L82.4,191.8 L83.6,187.5 L84.9,182.7 L86.2,177.6 L87.5,172.3 L89.0,167.1 L90.5,162.1 L92.1,157.5 L93.7,153.4 L95.5,149.7 L97.3,146.1 L99.1,142.5 L101.1,139.1 L103.1,135.8 L105.1,132.6 L107.3,129.5 L109.6,126.6 L112.1,123.7 L114.6,121.0 L117.6,118.4 L121.0,115.8 L125.0,113.2 L129.2,110.7 L133.5,108.2 L137.7,105.9 L141.6,103.7 L145.1,101.7 L148.0,99.8 L150.0,98.0 Z"/><path d="M250.0,98.0 L252.0,99.8 L254.9,101.7 L258.4,103.7 L262.3,105.9 L266.5,108.2 L270.8,110.7 L275.0,113.2 L279.0,115.8 L282.4,118.4 L285.4,121.0 L287.9,123.7 L290.4,126.6 L292.7,129.5 L294.9,132.6 L296.9,135.8 L298.9,139.1 L300.9,142.5 L302.7,146.1 L304.5,149.7 L306.3,153.4 L307.9,157.5 L309.5,162.1 L311.0,167.1 L312.5,172.3 L313.8,177.6 L315.1,182.7 L316.4,187.5 L317.6,191.8 L318.7,195.3 L320.0,198.0 L320.0,198.0 L320.2,195.1 L320.1,191.3 L319.8,186.9 L319.5,182.0 L318.9,176.7 L318.2,171.2 L317.4,165.6 L316.4,160.3 L315.1,155.2 L313.7,150.6 L312.2,146.4 L310.5,142.4 L308.7,138.4 L306.7,134.7 L304.6,131.0 L302.2,127.5 L299.6,124.1 L296.9,120.9 L293.9,117.8 L290.6,115.0 L286.9,112.3 L282.7,109.8 L278.1,107.5 L273.4,105.4 L268.7,103.5 L264.1,101.9 L259.8,100.5 L255.9,99.3 L252.6,98.5 L250.0,98.0 Z"/><path d="M82.0,300.0 L81.1,301.7 L80.0,303.9 L78.9,306.6 L77.7,309.6 L76.5,312.9 L75.3,316.4 L74.3,319.9 L73.5,323.5 L73.1,327.0 L73.0,330.3 L73.4,333.6 L74.4,336.7 L75.7,339.6 L77.2,342.4 L78.7,345.0 L80.2,347.5 L81.6,349.9 L82.7,352.2 L83.6,354.4 L84.0,356.6 L84.2,358.7 L84.0,361.0 L83.6,363.4 L83.1,366.0 L82.4,368.8 L81.7,371.8 L81.1,375.0 L80.7,378.6 L80.6,382.3 L81.0,386.3 L81.8,390.6 L83.0,395.5 L84.5,400.7 L86.2,406.0 L88.0,411.4 L89.8,416.6 L91.6,421.4 L93.2,425.7 L94.7,429.3 L96.0,432.0 L96.0,432.0 L95.7,429.0 L95.0,425.2 L94.0,420.7 L92.8,415.7 L91.5,410.4 L90.3,404.9 L89.1,399.5 L88.1,394.3 L87.4,389.7 L87.0,385.7 L87.0,382.3 L87.4,379.3 L88.0,376.4 L88.8,373.5 L89.6,370.7 L90.5,367.9 L91.3,365.0 L91.9,362.0 L92.2,358.8 L92.0,355.4 L91.2,352.1 L89.9,349.0 L88.4,346.1 L86.7,343.5 L85.0,341.0 L83.4,338.6 L81.9,336.3 L80.6,334.1 L79.6,331.9 L79.0,329.7 L78.7,327.1 L78.7,324.1 L79.0,320.8 L79.5,317.3 L80.0,313.8 L80.7,310.5 L81.3,307.3 L81.8,304.4 L82.1,301.9 L82.0,300.0 Z"/><path d="M318.0,300.0 L317.9,301.9 L318.2,304.4 L318.7,307.3 L319.3,310.5 L320.0,313.8 L320.5,317.3 L321.0,320.8 L321.3,324.1 L321.3,327.1 L321.0,329.7 L320.4,331.9 L319.4,334.1 L318.1,336.3 L316.6,338.6 L315.0,341.0 L313.3,343.5 L311.6,346.1 L310.1,349.0 L308.8,352.1 L308.0,355.4 L307.8,358.8 L308.1,362.0 L308.7,365.0 L309.5,367.9 L310.4,370.7 L311.2,373.5 L312.0,376.4 L312.6,379.3 L313.0,382.3 L313.0,385.7 L312.6,389.7 L311.9,394.3 L310.9,399.5 L309.7,404.9 L308.5,410.4 L307.2,415.7 L306.0,420.7 L305.0,425.2 L304.3,429.0 L304.0,432.0 L304.0,432.0 L305.3,429.3 L306.8,425.7 L308.4,421.4 L310.2,416.6 L312.0,411.4 L313.8,406.0 L315.5,400.7 L317.0,395.5 L318.2,390.6 L319.0,386.3 L319.4,382.3 L319.3,378.6 L318.9,375.0 L318.3,371.8 L317.6,368.8 L316.9,366.0 L316.4,363.4 L316.0,361.0 L315.8,358.7 L316.0,356.6 L316.4,354.4 L317.3,352.2 L318.4,349.9 L319.8,347.5 L321.3,345.0 L322.8,342.4 L324.3,339.6 L325.6,336.7 L326.6,333.6 L327.0,330.3 L326.9,327.0 L326.5,323.5 L325.7,319.9 L324.7,316.4 L323.5,312.9 L322.3,309.6 L321.1,306.6 L320.0,303.9 L318.9,301.7 L318.0,300.0 Z"/></g>
   </g>
+  <path id="tail" fill="#fff4ea" opacity="0"/>
 </svg>
 <canvas id="fx"></canvas>
 
@@ -194,6 +239,9 @@
 
 <button id="soundBtn" type="button" aria-pressed="true">sound · on</button>
 <div id="hint">touch anywhere to let a tear fall</div>
+<button id="released" type="button">I released what I needed</button>
+<div id="bubble" role="status"><p>Thank you for crying with me.</p></div>
+<button id="again" type="button">cry again</button>
 
 <section class="veil on" id="intro" aria-labelledby="introTitle">
   <div class="eyebrow">an experience of release</div>
@@ -304,6 +352,11 @@ function trackAt(tr, s){
   return [a[0]+(b[0]-a[0])*k, a[1]+(b[1]-a[1])*k, Math.atan2(b[1]-a[1], b[0]-a[0])];
 }
 
+let breath = 0;   // 0..1, how full of air she is
+function placeFace(){
+  const k = 1 + 0.035*breath, lift = -7*breath;
+  faceG.setAttribute('transform', `translate(${OX.toFixed(2)} ${OY.toFixed(2)}) scale(${S.toFixed(4)}) translate(200 ${(300+lift).toFixed(2)}) scale(${k.toFixed(4)}) translate(-200 -300)`);
+}
 function layout(){
   DPR = Math.min(devicePixelRatio||1, 2);
   W = innerWidth; H = innerHeight;
@@ -314,7 +367,7 @@ function layout(){
   S = Math.min(H*0.6/(428-66), W/255);
   OX = W/2 - 200*S;
   OY = H*0.6 - 428*S;
-  faceG.setAttribute('transform', `translate(${OX.toFixed(2)} ${OY.toFixed(2)}) scale(${S.toFixed(4)})`);
+  placeFace();
   chinY = OY + 428*S;
   riverY = Math.max(H*0.8, chinY + 96);
   if(riverY > H - 50) riverY = H - 50;
@@ -324,6 +377,7 @@ function layout(){
   tracks.push(buildTrack(TRACK_L), buildTrack(TRACK_R));
   buildStreaks();
   measureText();
+  placeEnding();
 }
 
 /* ---------------------------------------------------------------- the river */
@@ -414,10 +468,11 @@ function linePoint(l, u){
 /* ---------------------------------------------------------------- tears */
 const tears = [];
 const nextTear = [0.4, 2.6];
+const BLEND = 70;   // how far (in face units) a tear falls straight before following the cheek
 function spawnTear(eye){
   const tr = tracks[eye];
-  tears.push({eye, mode:'bead', b:0, st:0, s:0, v:rand(3,6)*S, r:rand(10,13)*S, x:0, y:0, vx:0, vy:0,
-              pause:Math.random()<0.5 ? rand(0.3,0.75)*tr.len : -1, hold:rand(1.6,2.6), swell:rand(0.8,1.2)});
+  tears.push({eye, mode:'bead', b:0, st:0, s:0, s0:0, v:rand(2,4)*S, r:rand(10,13)*S, x:0, y:0, vx:0, vy:0,
+              pause:Math.random()<0.5 ? rand(0.4,0.75)*tr.len : -1, hold:rand(1.6,2.6), swell:rand(0.8,1.2)});
 }
 function freeTear(x, y, own){
   tears.push({eye:-1, mode:'fall', b:1, s:0, v:0, r:(own?rand(11,15):rand(6,8))*Math.max(0.8,S), x, y, vx:0, vy:own?20:0, own});
@@ -482,13 +537,18 @@ function drawWords(t){
   ctx.restore();
 }
 
-/* ---------------------------------------------------------------- sound (generated, nothing loaded) */
-const snd = {on:true, ac:null, master:null, nextGurgle:0};
+/* ---------------------------------------------------------------- sound (recorded drops, embedded below) */
+const snd = {on:true, ac:null, master:null, plop:null, drips:null};
 function audioInit(){
   const AC = window.AudioContext || window.webkitAudioContext;
   if(!AC) return;
   const ac = snd.ac = new AC();
-  snd.master = ac.createGain(); snd.master.gain.value = 0; snd.master.connect(ac.destination);
+  snd.master = ac.createGain(); snd.master.gain.value = 0;
+  if(ac.createDynamicsCompressor){
+    const lim = ac.createDynamicsCompressor();
+    lim.threshold.value = -10; lim.knee.value = 8; lim.ratio.value = 6; lim.attack.value = 0.004; lim.release.value = 0.25;
+    snd.master.connect(lim).connect(ac.destination);
+  } else snd.master.connect(ac.destination);
   // a little room around each drop: a soft, short tail
   if(ac.createConvolver){
     const len = Math.floor(ac.sampleRate*2.4), ir = ac.createBuffer(2, len, ac.sampleRate);
@@ -499,6 +559,7 @@ function audioInit(){
     const dark = ac.createBiquadFilter(); dark.type='lowpass'; dark.frequency.value = 1400;
     snd.dry.connect(verb); verb.connect(dark).connect(wet).connect(snd.master);
   } else snd.dry = snd.master;
+  loadSamples();
 }
 function soundOn(on){
   snd.on = on;
@@ -511,37 +572,40 @@ function soundOn(on){
   snd.master.gain.setValueAtTime(snd.master.gain.value, now);
   snd.master.gain.linearRampToValueAtTime(on ? 1 : 0, now + (on ? 0.4 : 0.4));
 }
-/* a drop into water is two sounds: the tick of the impact, then the bubble's rising plink */
-/* a drop meeting still water, heard close and quiet: a soft, round "plop" low
-   in pitch, a gentle lift as the bubble closes, and the room ringing after it.
-   No click, nothing bright. Bigger drops are lower. */
-function plink(x, loud, high){
+/* Real recordings, not synthesis: a drip and a soft plop into water, from
+   "SFX Kit by Wyzowl" (@fastmotion/sfx), released under CC0 1.0.
+   They are played slowed down, so they sit low and calm, with a little room after them. */
+const SAMPLES = {
+  plop: 'data:audio/mpeg;base64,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',
+  drip: ['data:audio/mpeg;base64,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', 'data:audio/mpeg;base64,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B7JV9CIYZ6GgOMiGEAUWFGmHu2MBgg8XKgyupk+YuQRQTlxiTkpSVNnXRYQhB5wMMxMpMDetg1gEQsacmL+i7ejUAwAIRJTm4VUs2Ps6qhckRIANGr+lhUvNDBpVnPG0LLAqxs6dF3L53X+j6//q/8r//cnQhG5ybjQEB9HySD88XsNsQbary0lDiKhqK5gvg8oDEGXnqTjSirh2k4soE//7UsRWgAnciQgNMHRA4Ani6JGkKIqKhgKmRjc0Ks1N4qzULdbNQszFRTizMVFOLdbOLM1inFmaxTizNdVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//tSxHEDyaRa2iewwcAAADSAAAAEVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVU=']
+};
+function b64buf(uri){ const s = atob(uri.split(',')[1]), a = new Uint8Array(s.length); for(let i=0;i<s.length;i++) a[i] = s.charCodeAt(i); return a.buffer; }
+function loadSamples(){
+  const ac = snd.ac, dec = uri => new Promise(res => {
+    try{ const r = ac.decodeAudioData(b64buf(uri), res, () => res(null)); if(r && r.then) r.then(res, () => res(null)); }catch(e){ res(null); }
+  });
+  dec(SAMPLES.plop).then(b => snd.plop = b);
+  Promise.all(SAMPLES.drip.map(dec)).then(bs => snd.drips = bs.filter(Boolean));
+}
+function play(buf, at, rate, gain, out){
+  if(!buf) return;
+  const src = snd.ac.createBufferSource(); src.buffer = buf; src.playbackRate.value = rate;
+  const g = snd.ac.createGain(); g.gain.value = gain;
+  src.connect(g).connect(out); src.start(at);
+}
+/* a drop landing: the plop of it entering the water, then the low ring of the bubble.
+   Bigger drops are slower and lower; the small drops from the words are just a quiet drip. */
+function plink(x, loud, small){
   if(!snd.ac || !snd.on) return;
-  const ac = snd.ac, now = ac.currentTime + 0.005;
+  const ac = snd.ac, now = ac.currentTime + 0.01;
   let out = snd.dry;
   if(ac.createStereoPanner){ const p = ac.createStereoPanner(); p.pan.value = clamp((x/W)*1.2-0.6, -0.6, 0.6); p.connect(snd.dry); out = p; }
-  const soft = ac.createBiquadFilter(); soft.type='lowpass'; soft.frequency.value = 900; soft.Q.value = 0.4;
+  const soft = ac.createBiquadFilter(); soft.type='lowpass'; soft.frequency.value = small ? 1800 : 2200; soft.Q.value = 0.3;
   soft.connect(out);
-  // the body of the drop
-  const o = ac.createOscillator(); o.type='sine';
-  const f0 = high ? rand(300,380) : rand(170,240) / (0.75 + loud*0.3);
-  o.frequency.setValueAtTime(f0, now);
-  o.frequency.exponentialRampToValueAtTime(f0*rand(1.25,1.45), now + rand(0.07,0.11));
-  const og = ac.createGain();
-  og.gain.setValueAtTime(0.0001, now);
-  og.gain.exponentialRampToValueAtTime(0.22*loud, now + 0.012);
-  og.gain.exponentialRampToValueAtTime(0.0001, now + rand(0.28,0.42));
-  o.connect(og).connect(soft);
-  // a faint overtone, so it sounds like water and not a pure tone
-  const o2 = ac.createOscillator(); o2.type='sine';
-  o2.frequency.setValueAtTime(f0*2.02, now);
-  o2.frequency.exponentialRampToValueAtTime(f0*2.02*1.3, now + 0.09);
-  const g2 = ac.createGain();
-  g2.gain.setValueAtTime(0.0001, now);
-  g2.gain.exponentialRampToValueAtTime(0.035*loud, now + 0.01);
-  g2.gain.exponentialRampToValueAtTime(0.0001, now + 0.16);
-  o2.connect(g2).connect(soft);
-  o.start(now); o.stop(now + 0.5); o2.start(now); o2.stop(now + 0.2);
+  const drip = snd.drips && snd.drips.length ? snd.drips[Math.floor(Math.random()*snd.drips.length)] : null;
+  if(small){ play(drip, now, rand(0.6,0.72), 0.6*loud, soft); return; }
+  play(snd.plop, now, rand(0.72,0.86) / (0.85 + loud*0.15), 0.95*loud, soft);
+  play(drip, now + rand(0.02,0.05), rand(0.48,0.58), 0.75*loud, soft);
 }
 
 /* ---------------------------------------------------------------- the story */
@@ -558,7 +622,40 @@ function opennessAt(t){
   }
   return 0;
 }
-const EYES_SHUT = 6.6, WORDS_AT = 7.4, SYM_AT = 11;
+const EYES_SHUT = 6.6, WORDS_AT = 7.4, SYM_AT = 11, OFFER_AT = 60;
+/* the ending: she breathes in, breathes out, the tears stop, she opens her eyes and smiles */
+let tRel = -1, offered = false, bubbleShown = false;
+const CALM = 0.6;   // how far her eyes open at the end: relaxed, not wide
+const IN = 1.8, OUT = 2.2, OPEN_AT = IN + OUT*0.55, OPEN_FOR = 1.6, SMILE_AT = OPEN_AT + 0.6, SAY_AT = SMILE_AT + 1.2;
+function breathAt(t){
+  if(t < 0) return 0;
+  if(t < IN) return Math.sin(Math.PI/2*smooth(t/IN));
+  return 1 - smooth((t - IN)/OUT);
+}
+function placeEnding(){
+  // the offer floats on the river
+  const rb = $('released'); rb.style.top = (riverY + (H - riverY)*0.42).toFixed(0) + 'px';
+  // the bubble: beside her mouth when there's room, otherwise under her chin
+  const bub = $('bubble'), tail = $('tail');
+  const mouth = toScreen([240, 346]), lip = toScreen([206, 388]);
+  bub.style.maxWidth = Math.min(280, W - 32) + 'px';
+  const bw = bub.offsetWidth || 240, bh = bub.offsetHeight || 64;
+  const room = W - (mouth[0] + 70*S);
+  let x, y, tp;
+  if(room >= Math.min(bw, 280) + 16){
+    x = mouth[0] + 62*S; y = mouth[1] - 40*S - bh;
+    tp = `M${mouth[0]+8*S},${mouth[1]-4*S} L${x+18},${y+bh-26} L${x+52},${y+bh-12} Z`;
+    bub.style.setProperty('--ox','0%'); bub.style.setProperty('--oy','100%');
+  } else {
+    x = W/2 - bw/2; y = Math.max(chinY + 22*S, lip[1] + 70);
+    if(y + bh > riverY - 6) y = riverY - 6 - bh;
+    tp = `M${lip[0]+2},${lip[1]+3} L${W/2-6},${y+20} L${W/2+30},${y+20} Z`;
+    bub.style.setProperty('--ox','50%'); bub.style.setProperty('--oy','0%');
+  }
+  bub.style.left = x.toFixed(0) + 'px'; bub.style.top = y.toFixed(0) + 'px';
+  tail.setAttribute('d', tp);
+  const ag = $('again'); ag.style.top = Math.min(H - 64, riverY + (H - riverY)*0.42 - 20).toFixed(0) + 'px';
+}
 
 $('begin').addEventListener('click', () => {
   if(phase !== 'intro') return;
@@ -572,6 +669,14 @@ $('begin').addEventListener('click', () => {
   nextSym = clock + SYM_AT;
   setTimeout(() => { $('live').textContent = 'Her eyes close. She keeps crying, and the words appear: Cry with me.'; }, 7000);
 });
+$('released').addEventListener('click', () => {
+  if(phase !== 'live') return;
+  phase = 'release'; tRel = clock;
+  $('released').classList.add('gone');
+  $('hint').classList.remove('on'); hintGone = true;
+  $('live').textContent = 'She breathes in deeply, and out. Her tears stop. She opens her eyes and smiles.';
+});
+$('again').addEventListener('click', () => location.reload());
 $('soundBtn').addEventListener('click', () => {
   if(!snd.ac){ audioInit(); }
   soundOn(!snd.on);
@@ -581,7 +686,7 @@ document.addEventListener('visibilitychange', () => {
   if(document.hidden) snd.ac.suspend(); else if(snd.on) snd.ac.resume();
 });
 window.addEventListener('pointerdown', ev => {
-  if(phase !== 'live') return;
+  if(phase !== 'live' && phase !== 'release') return;
   if(ev.target.closest && ev.target.closest('button,a')) return;
   const x = ev.clientX, y = ev.clientY;
   if(y >= surf(x, clock) + 6){ ripple(x, y, 0.8); splash(x, y, 0.4); plink(x, 0.8, false); }
@@ -601,23 +706,46 @@ function frame(now){
   if(phase === 'intro'){
     if(blinkT < 0 && t > blinkAt){ blinkT = 0; }
     if(blinkT >= 0){ blinkT += dt; o = 1 - Math.sin(Math.PI*clamp(blinkT/0.28,0,1)); if(blinkT > 0.28){ blinkT = -1; blinkAt = t + rand(3.5,6.5); } }
+  } else if(phase === 'release'){
+    const tr = t - tRel;
+    o = smooth((tr - OPEN_AT)/OPEN_FOR);
+    // once open, an easy, slow blink now and then
+    if(o >= 1){
+      if(blinkT < 0 && t > blinkAt){ blinkT = 0; }
+      if(blinkT >= 0){ blinkT += dt; o = 1 - Math.sin(Math.PI*clamp(blinkT/0.45,0,1)); if(blinkT > 0.45){ blinkT = -1; blinkAt = t + rand(4.5,8); } }
+    } else blinkAt = t + rand(3,5);
+    o *= CALM;
+    breath = reduced ? 0 : breathAt(tr);
+    placeFace();
+    const sm = smooth((tr - SMILE_AT)/1.1);
+    $('mouthSmile').setAttribute('opacity', sm.toFixed(3));
+    $('mouthRest').setAttribute('opacity', (1 - sm).toFixed(3));
+    $('brows').setAttribute('transform', `translate(0 ${(-5*sm).toFixed(2)})`);
+    $('blush').setAttribute('opacity', (1 + 0.6*sm).toFixed(2));
+    textAlpha = Math.max(0, textAlpha - dt/1.6);
+    if(!bubbleShown && tr > SAY_AT){
+      bubbleShown = true; placeEnding();
+      $('bubble').classList.add('on'); $('tail').setAttribute('opacity','1');
+      setTimeout(() => $('again').classList.add('on'), 4000);
+    }
   } else o = opennessAt(tl);
   setEyes(o);
 
   // tears keep coming
   for(let e=0;e<2;e++){
-    if(t > nextTear[e]){
+    if(phase !== 'release' && t > nextTear[e]){
       spawnTear(e);
       nextTear[e] = t + (reduced ? rand(5,7) : rand(3.4,5.8));
     }
   }
   // the words, after her eyes have closed
-  if(tl > WORDS_AT) textAlpha = clamp((tl - WORDS_AT)/3.2, 0, 1);
-  if(tl > WORDS_AT + 3 && dripPts.length && Math.random() < dt/(reduced?2.4:0.9)){
+  if(phase === 'live' && tl > WORDS_AT) textAlpha = clamp((tl - WORDS_AT)/3.2, 0, 1);
+  if(phase === 'live' && tl > WORDS_AT + 3 && dripPts.length && Math.random() < dt/(reduced?2.4:0.9)){
     const p = dripPts[(Math.random()*dripPts.length)|0];
     if(!drips.some(d => d.p === p)) drips.push({p, g:0, rate:rand(0.45,0.9)});
   }
   if(!hintShown && tl > WORDS_AT + 6){ hintShown = true; $('hint').classList.add('on'); setTimeout(() => { if(!hintGone){ hintGone = true; $('hint').classList.remove('on'); } }, 9000); }
+  if(phase === 'live' && !offered && tl > OFFER_AT){ offered = true; placeEnding(); $('released').classList.add('on'); }
   if(phase === 'live' && t > nextSym){ symbols.push(makeSymbol()); nextSym = t + rand(9, 16); }
 
   ctx.clearRect(0,0,W,H);
@@ -744,13 +872,16 @@ function drawDrips(dt){
 }
 
 function drawTracks(dt){
+  // once she has let go, her cheeks dry
+  const wet = tRel < 0 ? 1 : 1 - smooth((clock - tRel - 1.5)/5);
+  if(wet <= 0) return;
   ctx.save(); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
   tracks.forEach(tr => {
     tr.shine = Math.max(0, tr.shine - dt*0.08);
     const path = () => { ctx.beginPath(); tr.pts.forEach((p,i) => i ? ctx.lineTo(p[0],p[1]) : ctx.moveTo(p[0],p[1])); };
-    ctx.globalAlpha = 0.06 + tr.shine*0.14;
+    ctx.globalAlpha = (0.06 + tr.shine*0.14)*wet;
     ctx.strokeStyle = '#bfefff'; ctx.lineWidth = 4*S; path(); ctx.stroke();
-    ctx.globalAlpha = 0.12 + tr.shine*0.22;
+    ctx.globalAlpha = (0.12 + tr.shine*0.22)*wet;
     ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 1.1*S; ctx.translate(-1.2*S, 0); path(); ctx.stroke(); ctx.translate(1.2*S, 0);
   });
   ctx.restore();
@@ -801,19 +932,28 @@ function drawTears(t, dt){
         d.st += dt/d.swell;
         const st = -0.35 + 1.15*smooth(d.st), L = d.r*(1.35 + st);
         drawDrop(c[0], c[1] + L, d.r, st, Math.PI/2, false);
-        if(d.st >= 1){ d.mode = 'slide'; d.s = L; }
+        if(d.st >= 1){ d.mode = 'slide'; d.s = L; d.s0 = L; }
       }
       continue;
     }
     if(d.mode === 'slide'){
       const tr = tracks[d.eye];
       // it lets go slowly, sometimes rests on the cheek, then runs on
-      if(d.pause > 0 && d.s > d.pause){ d.v *= Math.pow(0.05, dt); if(d.v < 2*S){ d.pause = -1; d.v = 4*S; } }
+      if(d.pause > 0 && d.s > Math.max(d.pause, d.s0 + BLEND*S)){ d.v *= Math.pow(0.05, dt); if(d.v < 2*S){ d.pause = -1; d.v = 4*S; } }
       else d.v = Math.min(d.v + 11*S*dt, 46*S);
       d.s += d.v*dt;
       tr.shine = Math.min(1, tr.shine + dt*0.6);
-      const p = trackAt(tr, d.s);
-      drawDrop(p[0], p[1], d.r, 0.8 + clamp(d.v/(46*S),0,1)*0.4, p[2], false);
+      let p = trackAt(tr, d.s);
+      // for the first stretch it keeps falling the way it left the eye (straight down),
+      // and only gradually gives itself to the cheek's path
+      const ease = smooth((d.s - d.s0)/(BLEND*S));
+      if(ease < 1){
+        const c = trackAt(tr, 0), sx = c[0], sy = c[1] + d.s;
+        let da = p[2] - Math.PI/2; da = Math.atan2(Math.sin(da), Math.cos(da));
+        p = [sx + (p[0]-sx)*ease, sy + (p[1]-sy)*ease, Math.PI/2 + da*ease];
+      }
+      const stOut = 0.8 + clamp(d.v/(46*S),0,1)*0.4;
+      drawDrop(p[0], p[1], d.r, stOut, p[2], false);
       if(d.s >= tr.len){
         d.mode = 'fall'; d.x = p[0]; d.y = p[1];
         d.vx = (d.eye ? 1 : -1)*rand(2,6)*S; d.vy = d.v*0.6;
