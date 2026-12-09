@@ -342,8 +342,10 @@ function newStreak(x){
 }
 const ripples = [], splashes = [];
 function ripple(x, y, k){
-  ripples.push({x, y, t:0, life:2.6+k, max:(34+46*k)*Math.max(0.8, S)});
-  ripples.push({x, y, t:-0.22, life:2.2+k, max:(18+28*k)*Math.max(0.8, S)});
+  // the water is seen from slightly above, so a ring is a flat ellipse; keep its far side on the water
+  const room = Math.max(2, (y - surf(x, clock) - 2)/0.24);
+  ripples.push({x, y, t:0, life:2.8+k, max:Math.min((34+46*k)*Math.max(0.8, S), room)});
+  ripples.push({x, y, t:-0.25, life:2.4+k, max:Math.min((18+28*k)*Math.max(0.8, S), room*0.6)});
 }
 function splash(x, y, k){
   const n = 3 + Math.round(5*k);
@@ -489,16 +491,14 @@ function audioInit(){
   snd.master = ac.createGain(); snd.master.gain.value = 0; snd.master.connect(ac.destination);
   // a little room around each drop: a soft, short tail
   if(ac.createConvolver){
-    const len = Math.floor(ac.sampleRate*1.6), ir = ac.createBuffer(2, len, ac.sampleRate);
+    const len = Math.floor(ac.sampleRate*2.4), ir = ac.createBuffer(2, len, ac.sampleRate);
     for(let c=0;c<2;c++){ const d = ir.getChannelData(c); for(let i=0;i<len;i++) d[i] = (Math.random()*2-1)*Math.pow(1-i/len, 3.2); }
     const verb = ac.createConvolver(); verb.buffer = ir;
-    const wet = ac.createGain(); wet.gain.value = 0.22;
+    const wet = ac.createGain(); wet.gain.value = 0.38;
     snd.dry = ac.createGain(); snd.dry.connect(snd.master);
-    snd.dry.connect(verb); verb.connect(wet).connect(snd.master);
+    const dark = ac.createBiquadFilter(); dark.type='lowpass'; dark.frequency.value = 1400;
+    snd.dry.connect(verb); verb.connect(dark).connect(wet).connect(snd.master);
   } else snd.dry = snd.master;
-  const cLen = Math.floor(ac.sampleRate*0.02), cBuf = ac.createBuffer(1, cLen, ac.sampleRate), cd = cBuf.getChannelData(0);
-  for(let i=0;i<cLen;i++) cd[i] = (Math.random()*2-1)*Math.pow(1-i/cLen,3);
-  snd.click = cBuf;
 }
 function soundOn(on){
   snd.on = on;
@@ -512,27 +512,36 @@ function soundOn(on){
   snd.master.gain.linearRampToValueAtTime(on ? 1 : 0, now + (on ? 0.4 : 0.4));
 }
 /* a drop into water is two sounds: the tick of the impact, then the bubble's rising plink */
-/* a drop meeting still water: a soft tap, then the 'plip' of the bubble it traps,
-   its pitch sliding up as the bubble closes. Bigger drops sound lower. */
+/* a drop meeting still water, heard close and quiet: a soft, round "plop" low
+   in pitch, a gentle lift as the bubble closes, and the room ringing after it.
+   No click, nothing bright. Bigger drops are lower. */
 function plink(x, loud, high){
   if(!snd.ac || !snd.on) return;
   const ac = snd.ac, now = ac.currentTime + 0.005;
   let out = snd.dry;
-  if(ac.createStereoPanner){ const p = ac.createStereoPanner(); p.pan.value = clamp((x/W)*1.4-0.7, -0.7, 0.7); p.connect(snd.dry); out = p; }
-  const n = ac.createBufferSource(); n.buffer = snd.click;
-  const lp = ac.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value = 1800;
-  const ng = ac.createGain(); ng.gain.value = 0.05*loud;
-  n.connect(lp).connect(ng).connect(out);
+  if(ac.createStereoPanner){ const p = ac.createStereoPanner(); p.pan.value = clamp((x/W)*1.2-0.6, -0.6, 0.6); p.connect(snd.dry); out = p; }
+  const soft = ac.createBiquadFilter(); soft.type='lowpass'; soft.frequency.value = 900; soft.Q.value = 0.4;
+  soft.connect(out);
+  // the body of the drop
   const o = ac.createOscillator(); o.type='sine';
-  const f0 = high ? rand(1100,1500) : rand(520,820) / (0.7 + loud*0.4);
+  const f0 = high ? rand(300,380) : rand(170,240) / (0.75 + loud*0.3);
   o.frequency.setValueAtTime(f0, now);
-  o.frequency.exponentialRampToValueAtTime(f0*rand(1.9,2.6), now + rand(0.035,0.06));
+  o.frequency.exponentialRampToValueAtTime(f0*rand(1.25,1.45), now + rand(0.07,0.11));
   const og = ac.createGain();
   og.gain.setValueAtTime(0.0001, now);
-  og.gain.exponentialRampToValueAtTime(0.16*loud, now + 0.004);
-  og.gain.exponentialRampToValueAtTime(0.0001, now + rand(0.09,0.14));
-  o.connect(og).connect(out);
-  n.start(now); o.start(now); o.stop(now + 0.2);
+  og.gain.exponentialRampToValueAtTime(0.22*loud, now + 0.012);
+  og.gain.exponentialRampToValueAtTime(0.0001, now + rand(0.28,0.42));
+  o.connect(og).connect(soft);
+  // a faint overtone, so it sounds like water and not a pure tone
+  const o2 = ac.createOscillator(); o2.type='sine';
+  o2.frequency.setValueAtTime(f0*2.02, now);
+  o2.frequency.exponentialRampToValueAtTime(f0*2.02*1.3, now + 0.09);
+  const g2 = ac.createGain();
+  g2.gain.setValueAtTime(0.0001, now);
+  g2.gain.exponentialRampToValueAtTime(0.035*loud, now + 0.01);
+  g2.gain.exponentialRampToValueAtTime(0.0001, now + 0.16);
+  o2.connect(g2).connect(soft);
+  o.start(now); o.stop(now + 0.5); o2.start(now); o2.stop(now + 0.2);
 }
 
 /* ---------------------------------------------------------------- the story */
@@ -575,7 +584,7 @@ window.addEventListener('pointerdown', ev => {
   if(phase !== 'live') return;
   if(ev.target.closest && ev.target.closest('button,a')) return;
   const x = ev.clientX, y = ev.clientY;
-  if(y >= surf(x, clock) - 4){ ripple(x, y, 0.8); splash(x, y, 0.4); plink(x, 0.8, false); }
+  if(y >= surf(x, clock) + 6){ ripple(x, y, 0.8); splash(x, y, 0.4); plink(x, 0.8, false); }
   else freeTear(x, y, true);
   if(hintShown && !hintGone){ hintGone = true; $('hint').classList.remove('on'); }
 });
@@ -697,13 +706,17 @@ function drawSymbols(t, dt){
 
 function drawRipples(dt){
   ctx.save(); ctx.lineWidth = 1.2;
+  // only ever on the water
+  ctx.beginPath(); ctx.moveTo(0, H);
+  for(let x=0;x<=W+8;x+=8) ctx.lineTo(x, surf(x, clock) + 1);
+  ctx.lineTo(W, H); ctx.closePath(); ctx.clip();
   for(let i=ripples.length-1;i>=0;i--){
     const r = ripples[i]; r.t += dt;
     if(r.t > r.life){ ripples.splice(i,1); continue; }
     if(r.t < 0) continue;
     const k = r.t/r.life, rad = r.max*(1 - Math.pow(1-k, 2.2));
     ctx.strokeStyle = `rgba(230,250,255,${(0.6*(1-k)).toFixed(3)})`;
-    ctx.beginPath(); ctx.ellipse(r.x, r.y + 2, Math.max(0.5,rad), Math.max(0.3,rad*0.22), 0, 0, TAU); ctx.stroke();
+    ctx.beginPath(); ctx.ellipse(r.x, r.y, Math.max(0.5,rad), Math.max(0.3,rad*0.22), 0, 0, TAU); ctx.stroke();
   }
   ctx.restore();
 }
@@ -809,7 +822,9 @@ function drawTears(t, dt){
     }
     // falling
     d.vy += G*dt; d.x += d.vx*dt; d.y += d.vy*dt;
-    const sy = surf(d.x, t);
+    // each drop meets the water a little way out from the near bank, not on its far edge
+    if(d.dep === undefined) d.dep = (H - riverY)*rand(0.2, 0.42);
+    const sy = surf(d.x, t) + d.dep;
     if(d.y >= sy){
       const k = d.word ? 0.45 : d.own ? 1 : 0.8;
       ripple(d.x, sy, k); splash(d.x, sy, k);
