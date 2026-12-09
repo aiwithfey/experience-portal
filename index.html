@@ -456,9 +456,9 @@
   #tw-art{width:100%; height:100%; display:block;}
   .tw-scene{transform-origin:150px 300px; transform:translateY(-74px) scale(.55);}
 
-  /* Cry Me a River — up close: the lower half of her face, from just under the
-     eye to the chin, set to the right, in pinks and white. One tear slides in
-     from under her eye, rests on her cheek, runs past her lips and drops into
+  /* Cry Me a River — very close: one side of her face, from just under the
+     eye to the chin, the card's edge cutting through her lips, in pinks and
+     white. One tear slides in from under her eye, rests on her cheek, and drops into
      the river, where rings spread on the water. Dark-bottomed. SMIL drives it
      on one 7s loop. With reduced motion the script holds the tear on her cheek. */
   .door-river{background:linear-gradient(180deg,#ab125e 0%,#8d0f4e 55%,#6e0e3d 100%);}
@@ -468,7 +468,7 @@
   .door-river .door-desc{color:rgba(255,255,255,.8);}
   .door-river .door-badge{background:rgba(255,255,255,.85);}
   #cr-art{width:100%; height:100%; display:block;}
-  .cr-scene{transform-origin:150px 150px; transform:translate(76px,2px) scale(.5);}
+  .cr-scene{transform-origin:300px 170px; transform:translateY(-20px) scale(.62);}
 
   /* ------------------------------------------------------ "a new door soon" */
   .door-soon{
@@ -886,7 +886,7 @@
     .care-spark.k6{display:block; left:118px; top:310px; width:5px; height:5px; animation-duration:3.5s; animation-delay:-.9s; background:var(--pink);}
 
     .tw-scene{transform:translateY(30px) scale(1.25);}
-    .cr-scene{transform:translateX(64px);}
+    .cr-scene{transform:none;}
 
     .door-soon{
       flex:none; width:300px; height:446px;
@@ -1288,7 +1288,7 @@
       <a class="door door-river" data-key="river" href="cry-me-a-river/">
         <span class="door-frame"></span>
         <div class="door-art">
-          <svg id="cr-art" viewBox="0 0 300 446" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Close up on the lower half of a pink face framed by white wavy hair: a single tear runs down her cheek, past her lips, and drops into the river below, where rings spread">
+          <svg id="cr-art" viewBox="0 0 300 446" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Very close on one side of a pink face framed by white wavy hair, half her lips at the edge: a single tear runs down her cheek and drops into the river below, where rings spread">
             <defs>
               <linearGradient id="cr-fade" gradientUnits="userSpaceOnUse" x1="0" y1="410" x2="0" y2="500"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
               <linearGradient id="cr-neckfade" gradientUnits="userSpaceOnUse" x1="0" y1="404" x2="0" y2="452"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
@@ -1297,7 +1297,7 @@
               <linearGradient id="cr-water" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c4216f"/><stop offset="1" stop-color="#6e0e3d"/></linearGradient>
             </defs>
             <g class="cr-scene">
-              <g transform="translate(-140 -370.6) scale(1.45)">
+              <g transform="translate(-40 -442.6) scale(1.7)">
                 <circle cx="200" cy="230" r="224" fill="#c4216f" opacity=".55"/>
                 <circle cx="200" cy="230" r="224" fill="none" stroke="#ffbad3" stroke-opacity=".35" stroke-width="1.6"/>
                 <g mask="url(#cr-mHair)">
@@ -1314,8 +1314,6 @@
                 <path fill="#c4216f" d="M304,188 Q262,156 214,176 Q262,166 304,188 Z"/>
                 <path fill="none" stroke="#6e0e3d" stroke-width="4.6" stroke-linecap="round" d="M102,236 Q142,266 182,236 M298,236 Q258,266 218,236"/>
                 <path fill="#6e0e3d" d="M108.6,240.9 L105.5,253.4 L111.4,241.9 Z M121.4,247.1 L119.7,258.2 L124.2,248.0 Z M134.1,250.3 L133.9,260.0 L137.1,250.9 Z M146.9,250.6 L148.1,258.7 L149.9,250.7 Z M159.7,247.8 L162.3,254.3 L162.7,247.3 Z M103.1,233.9 L89.0,229.0 L100.9,238.1 Z M288.6,241.9 L294.5,253.4 L291.4,240.9 Z M275.8,248.0 L280.3,258.2 L278.6,247.1 Z M262.9,250.9 L266.1,260.0 L265.9,250.3 Z M250.1,250.7 L251.9,258.7 L253.1,250.6 Z M237.3,247.3 L237.7,254.3 L240.3,247.8 Z M299.1,238.1 L311.0,229.0 L296.9,233.9 Z "/>
-                <path fill="#f59cbf" d="M206,250 L190,322 L206,322 Z"/>
-                <path fill="none" stroke="#c4216f" stroke-width="2.6" stroke-linejoin="miter" stroke-linecap="square" d="M206,250 L190,322 L212,322"/>
                 <path fill="#ab125e" d="M166,360 L186,348 L200,355 L214,348 L234,360 L200,363 Z"/>
                 <path fill="#e0318c" d="M168,361 L200,365 L232,361 Q218,384 200,384 Q182,384 168,361 Z"/>
                 <path fill="#fff" opacity=".55" d="M190,372 L210,372 L204,375 L196,375 Z"/>
@@ -1329,16 +1327,16 @@
                 <path d="M30,300 h26 M190,306 h34 M150,318 h20 M236,326 h28 M14,334 h30 M100,340 h22"/>
               </g>
               <!-- rings where the tear lands, on the water -->
-              <ellipse cx="80.3" cy="302" rx="2" ry=".5" fill="none" stroke="#fff" stroke-width="1.4" opacity="0">
+              <ellipse cx="218.6" cy="302" rx="2" ry=".5" fill="none" stroke="#fff" stroke-width="1.4" opacity="0">
                 <animate attributeName="rx" values="2;2;40" keyTimes="0;.78;1" dur="7s" repeatCount="indefinite"/><animate attributeName="ry" values=".5;.5;9" keyTimes="0;.78;1" dur="7s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;0;.95;0" keyTimes="0;.78;.79;1" dur="7s" repeatCount="indefinite"/>
               </ellipse>
-              <ellipse cx="80.3" cy="302" rx="2" ry=".5" fill="none" stroke="#fff" stroke-width="1.2" opacity="0">
+              <ellipse cx="218.6" cy="302" rx="2" ry=".5" fill="none" stroke="#fff" stroke-width="1.2" opacity="0">
                 <animate attributeName="rx" values="2;2;24" keyTimes="0;.83;1" dur="7s" repeatCount="indefinite"/><animate attributeName="ry" values=".5;.5;5.5" keyTimes="0;.83;1" dur="7s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;0;.8;0" keyTimes="0;.83;.84;1" dur="7s" repeatCount="indefinite"/>
               </ellipse>
               <!-- the tear: wells up round in the corner of her eye, draws out into a drop with its point still in the corner, lets go -->
               <g>
-                <animateMotion path="M122.0,-43.2 L121.9,-41.5 L121.9,-39.4 L121.8,-36.9 L121.8,-34.1 L121.7,-31.0 L121.5,-27.8 L121.3,-24.5 L121.0,-21.2 L120.7,-17.8 L120.3,-14.4 L119.9,-10.8 L119.4,-7.1 L118.9,-3.2 L118.2,0.8 L117.5,5.0 L116.6,9.3 L115.7,13.9 L114.6,18.7 L113.3,23.8 L112.0,29.0 L110.7,34.2 L109.3,39.5 L107.9,44.8 L106.5,49.9 L105.1,55.0 L103.6,60.0 L102.1,65.1 L100.6,70.2 L99.1,75.3 L97.6,80.3 L96.2,85.4 L94.9,90.5 L93.6,95.6 L92.4,100.8 L91.2,106.0 L90.1,111.2 L89.0,116.3 L88.0,121.4 L87.1,126.3 L86.2,131.1 L85.4,135.8 L84.7,140.4 L84.1,144.9 L83.5,149.3 L83.0,153.6 L82.5,157.8 L82.2,161.9 L81.8,165.9 L81.6,169.9 L81.5,173.9 L81.5,178.0 L81.6,181.8 L81.7,185.5 L81.7,188.7 L81.8,191.4 L81.8,193.4 L80.3,302.0" dur="7s" repeatCount="indefinite" calcMode="spline"
-                  keyPoints="0;0.3103;0.3403;0.6895;1;1" keyTimes="0;.3;.46;.68;.78;1"
+                <animateMotion path="M267.0,-54.9 L267.0,-53.3 L266.9,-51.3 L266.9,-48.9 L266.8,-46.1 L266.7,-43.1 L266.6,-39.9 L266.3,-36.5 L266.0,-32.9 L265.6,-29.2 L265.2,-25.2 L264.7,-21.0 L264.1,-16.7 L263.5,-12.1 L262.7,-7.3 L261.9,-2.3 L260.9,2.8 L259.7,8.2 L258.4,13.9 L257.0,19.8 L255.5,25.9 L253.9,32.0 L252.3,38.2 L250.6,44.4 L249.0,50.4 L247.4,56.3 L245.6,62.3 L243.9,68.2 L242.1,74.2 L240.3,80.2 L238.6,86.1 L236.9,92.0 L235.4,98.0 L233.9,104.0 L232.5,110.1 L231.1,116.1 L229.8,122.2 L228.5,128.2 L227.3,134.2 L226.2,140.0 L225.2,145.6 L224.3,151.1 L223.4,156.5 L222.7,161.8 L222.0,167.0 L221.4,172.0 L220.9,177.0 L220.5,181.8 L220.1,186.4 L219.9,191.1 L219.7,195.8 L219.7,200.6 L219.8,205.1 L219.9,209.3 L220.0,213.1 L220.1,216.3 L220.1,218.7 L218.6,302.0" dur="7s" repeatCount="indefinite" calcMode="spline"
+                  keyPoints="0;0.3465;0.3765;0.7699;1;1" keyTimes="0;.3;.46;.68;.78;1"
                   keySplines=".3 0 .6 1;.4 0 .6 1;.5 0 .8 .8;.5 0 1 .7;0 0 1 1"/>
                 <animate attributeName="opacity" values="1;1;0;0" keyTimes="0;.775;.78;1" dur="7s" repeatCount="indefinite"/>
                 <g transform="translate(0 -24) scale(1.15)">

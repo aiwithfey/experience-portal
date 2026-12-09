@@ -2,7 +2,7 @@
 <html lang="en">
 <meta charset="utf-8">
 <title>Cry Me a River</title>
-<meta name="claude:search" content="An interactive art piece: a woman with deep purple skin and wavy orange hair, drawn in sharp flat shapes against a teal halo, closes her big cartoon eyes and keeps crying. Glassy tears fall from the inner corners of her eyes into a river below, where the words Cry with me drip and shapes of light surface in the current. Touch to let a tear of your own fall; generated water sounds play throughout. After a minute, a button floats on the river: I released what I needed. She breathes in deeply, stops crying, opens her eyes, smiles, and says: Thank you for crying with me. The drop sounds are real CC0 recordings.">
+<meta name="claude:search" content="An interactive art piece: a woman with deep purple skin and wavy orange hair, drawn in sharp flat shapes against a teal halo, closes her big cartoon eyes and keeps crying. Glassy tears fall from the inner corners of her eyes into a river below, where the words Cry with me drip and shapes of light surface in the current. Touch to let a tear of your own fall; generated water sounds play throughout. After a minute, a button floats on the river: I released what I needed. She breathes in deeply, stops crying, opens her eyes, smiles, and says: Thank you for crying with me. The drop sound is a real CC0 recording of a single drip into still water, soft and close. Shapes that surface in the river are open and evocative: an unfinished circle, a kite, a feather, a key, an open door, an empty boat, a sprout, a bridge, a keyhole, a ladder, an open cage, an empty chair, a cup, a loosening thread, a window, stacked stones, a spiral unwinding, a branch with one leaf.">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#0f3a44">
 <style>
@@ -409,27 +409,60 @@ function splash(x, y, k){
 /* symbols that surface in the current, now and then: drawn as a stream of
    light flowing along a shape, gathering out of the water and dissolving back */
 function arc(fn, a, b, n){ const o=[]; for(let i=0;i<=n;i++) o.push(fn(a+(b-a)*i/n)); return o; }
+/* not icons and not a story: half-familiar forms the eye might catch in moving
+   water, open enough that each person reads their own meaning into them */
+const P = (...pts) => pts;                        // a polyline from points
+const ring = (cx, cy, r, a0=0, a1=TAU, n=48) => arc(t => [cx + r*Math.cos(t), cy + r*Math.sin(t)], a0, a1, n);
 const SYMS = {
-  heart: () => [arc(t => [Math.pow(Math.sin(t),3), -(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t))/16 - 0.1], 0, TAU, 90)],
-  spiral: () => [arc(t => { const r = t/(5.5*Math.PI); return [r*Math.cos(t), r*Math.sin(t)]; }, 0, 5.5*Math.PI, 160)],
-  eye: () => [
-    arc(x => [x, -0.55*(1-x*x)], -1, 1, 50).concat(arc(x => [x, 0.55*(1-x*x)], 1, -1, 50)),
-    arc(t => [0.3*Math.cos(t), 0.3*Math.sin(t)], 0, TAU, 40)
-  ],
-  moon: () => [arc(t => [Math.cos(t), Math.sin(t)], 0.94, TAU-0.94, 70).concat(arc(t => [0.45+0.82*Math.cos(t), 0.82*Math.sin(t)], TAU-1.4, 1.4, 50))],
-  star: () => { const o=[]; for(let i=0;i<=10;i++){ const a=-Math.PI/2+i*Math.PI/5, r=i%2?0.42:1; o.push([r*Math.cos(a), r*Math.sin(a)]); } return [o]; },
-  infinity: () => [arc(t => { const d=1+Math.sin(t)*Math.sin(t); return [Math.cos(t)/d, 1.3*Math.sin(t)*Math.cos(t)/d]; }, 0, TAU, 100)],
-  fish: () => [
-    arc(x => [x, -0.42*Math.sin(Math.PI*(x+0.6)/1.5)], 0.9, -0.6, 40)
-      .concat([[-1,-0.42],[-0.92,0],[-1,0.42],[-0.6,0]])
-      .concat(arc(x => [x, 0.42*Math.sin(Math.PI*(x+0.6)/1.5)], -0.6, 0.9, 40)),
-    arc(t => [0.5+0.06*Math.cos(t), -0.1+0.06*Math.sin(t)], 0, TAU, 12)
-  ],
-  bird: () => [arc(x => { const ax=Math.abs(x); return [x, -0.5*Math.sin(Math.PI*ax)*(1-ax*0.3) + 0.15*ax - 0.05]; }, -1, 1, 70)],
-  flower: () => [arc(t => { const r=Math.cos(5*t); return [r*Math.cos(t), r*Math.sin(t)]; }, 0, Math.PI, 160)],
-  sun: () => { const o=[arc(t => [0.42*Math.cos(t), 0.42*Math.sin(t)], 0, TAU, 50)]; for(let i=0;i<8;i++){ const a=i*TAU/8; o.push([[0.58*Math.cos(a),0.58*Math.sin(a)],[0.98*Math.cos(a),0.98*Math.sin(a)]]); } return o; },
-  tear: () => [arc(t => [0.8*Math.sin(t)*Math.sin(t/2), -Math.cos(t)*0.95], 0, TAU, 80)],
-  serpent: () => [arc(x => [x, 0.34*Math.sin(3*Math.PI*x)], -1, 1, 90)]
+  // an unfinished circle, the brush lifting before it closes
+  enso: () => [arc(t => { const r = 0.92 + 0.05*Math.sin(t*3); return [r*Math.cos(t), r*Math.sin(t)]; }, -1.2, TAU - 1.75, 110)],
+  // a kite, its string let go
+  kite: () => [P([-0.15,-0.95],[0.35,-0.35],[-0.05,0.15],[-0.55,-0.45],[-0.15,-0.95]), P([-0.15,-0.95],[-0.05,0.15]), P([-0.55,-0.45],[0.35,-0.35]),
+               arc(u => [-0.05 + 0.9*u, 0.15 + 0.75*u + 0.12*Math.sin(u*TAU*1.5)], 0, 1, 40)],
+  // a feather drifting
+  feather: () => [arc(u => [-0.9 + 1.8*u, 0.18*Math.sin(u*Math.PI) - 0.05], 0, 1, 40),
+                  arc(u => [-0.6 + 1.45*u, -0.05 - 0.42*Math.sin(Math.PI*u)*(0.4 + 0.6*u)], 0, 1, 40),
+                  arc(u => [-0.6 + 1.45*u,  0.05 + 0.34*Math.sin(Math.PI*u)*(0.4 + 0.6*u)], 0, 1, 40),
+                  P([0.1,-0.28],[0.0,-0.02]), P([0.42,-0.36],[0.32,-0.02])],
+  // a key with no lock in sight
+  key: () => [ring(-0.62, 0, 0.32), P([-0.3,0],[0.95,0]), P([0.55,0],[0.55,0.3]), P([0.78,0],[0.78,0.22])],
+  // a door standing open, light falling through it
+  door: () => [P([-0.55,0.95],[-0.55,-0.95],[0.45,-0.95],[0.45,0.95]), P([-0.55,-0.95],[0.05,-0.72],[0.05,1.08],[-0.55,0.95]),
+               P([0.45,0.95],[0.98,1.0]), P([-0.55,0.95],[-0.98,1.0])],
+  // a small boat, empty
+  boat: () => [P([-0.95,0.05],[0.95,0.05],[0.6,0.45],[-0.6,0.45],[-0.95,0.05]), P([0.02,0.05],[0.02,-0.95]), P([0.02,-0.9],[0.62,-0.12],[0.02,-0.12])],
+  // a seed splitting into a sprout
+  sprout: () => [ring(0, 0.62, 0.3, 0, TAU, 36), arc(u => [0.05*Math.sin(u*3), 0.32 - 1.0*u], 0, 1, 20),
+                 arc(t => [0.3 + 0.3*Math.cos(t), -0.68 + 0.13*Math.sin(t)], 0, TAU, 30), arc(t => [-0.25 + 0.25*Math.cos(t), -0.42 + 0.11*Math.sin(t)], 0, TAU, 30)],
+  // a bridge, nobody on it
+  bridge: () => [P([-1,-0.2],[1,-0.2]), arc(x => [x, 0.55 - 0.65*(1 - x*x/0.81)], -0.9, 0.9, 50), P([-0.9,-0.2],[-0.9,0.55]), P([0.9,-0.2],[0.9,0.55]),
+                 P([-1,0.55],[-0.75,0.55]), P([0.75,0.55],[1,0.55])],
+  // a keyhole: a way through, very small
+  keyhole: () => [ring(0, -0.3, 0.36, Math.PI*0.65, Math.PI*2.35, 40).concat([[0.28,0.85],[-0.28,0.85],[-0.2,-0.0]])],
+  // a ladder going up out of the water
+  ladder: () => { const o = [P([-0.35,1],[-0.22,-1]), P([0.35,1],[0.22,-1])]; for(let i=0;i<5;i++){ const y = 0.75 - i*0.4, w = 0.33 - i*0.025; o.push(P([-w,y],[w,y])); } return o; },
+  // a cage with its door open and nothing inside
+  cage: () => { const o = [arc(t => [0.7*Math.cos(t), -0.15 + 0.85*Math.sin(t)], Math.PI, TAU, 40), P([-0.7,-0.15],[-0.7,0.85],[0.7,0.85],[0.7,-0.15])];
+                [-0.35,0,0.35].forEach(x => o.push(P([x,-0.15 - 0.85*Math.sqrt(Math.max(0,1 - (x/0.7)**2))],[x,0.85])));
+                o.push(P([0.7,0.15],[1.05,0.3],[1.05,0.85])); return o; },
+  // a chair, empty, turned a little away
+  chair: () => [P([-0.45,-0.95],[-0.45,0.1],[0.5,0.1],[0.5,0.95]), P([-0.45,0.1],[-0.45,0.95]), P([-0.45,-0.4],[0.15,-0.45]), P([0.3,0.1],[0.3,0.95])],
+  // a cup, held out
+  cup: () => [P([-0.6,-0.4],[-0.45,0.55],[0.45,0.55],[0.6,-0.4]), ring(0.72, 0.02, 0.22, -Math.PI/2, Math.PI/2, 20), P([-0.75,0.75],[0.75,0.75]),
+              arc(u => [-0.12 + 0.1*Math.sin(u*TAU), -0.55 - 0.4*u], 0, 1, 16)],
+  // a thread, its knot coming loose
+  thread: () => [arc(u => { const x = -1 + 2*u, k = Math.exp(-((x+0.05)**2)/0.07); return [x + 0.5*k*Math.sin(u*TAU*3), 0.08*Math.sin(u*9) - 0.55*k*Math.sin(u*TAU*3 + 1.2)]; }, 0, 1, 140)],
+  // a window, one pane open
+  window: () => [P([-0.7,-0.75],[0.7,-0.75],[0.7,0.75],[-0.7,0.75],[-0.7,-0.75]), P([0,-0.75],[0,0.75]), P([-0.7,0],[0,0]),
+                 P([0,0],[0.7,0]), P([0.7,-0.75],[1.05,-0.55],[1.05,0.05],[0.7,0])],
+  // stones stacked into a small balance
+  stones: () => [arc(t => [0.62*Math.cos(t), 0.62 + 0.24*Math.sin(t)], 0, TAU, 40), arc(t => [0.05 + 0.44*Math.cos(t), 0.1 + 0.2*Math.sin(t)], 0, TAU, 36),
+                 arc(t => [-0.03 + 0.3*Math.cos(t), -0.3 + 0.16*Math.sin(t)], 0, TAU, 30), arc(t => [0.02 + 0.17*Math.cos(t), -0.6 + 0.1*Math.sin(t)], 0, TAU, 24)],
+  // a spiral that unwinds into a line
+  unwind: () => [arc(t => { const r = t/(4*Math.PI)*0.55; return [r*Math.cos(t) - 0.35, r*Math.sin(t)]; }, 0, 4*Math.PI, 120).concat([[0.95, -0.05]])],
+  // a branch with a single leaf
+  branch: () => [arc(u => [-0.95 + 1.9*u, 0.3 - 0.25*Math.sin(u*2.8)], 0, 1, 40), P([0.05,0.06],[0.3,-0.3]),
+                 arc(t => [0.3 + 0.28*(1 - Math.cos(t))/2*1.6, -0.3 - 0.28*(1 - Math.cos(t))/2*1.6 + 0.14*Math.sin(t)], 0, TAU, 36)]
 };
 const SYM_NAMES = Object.keys(SYMS);
 const SYM_COLS = [[255,160,80],[255,226,190],[200,150,255],[150,240,235]];
@@ -454,7 +487,7 @@ function makeSymbol(){
   });
   const depth = H - riverY;
   const sz = clamp(Math.min(W*0.15, depth*0.95), 34, 112);
-  return {lines, parts, t:0, life:reduced?10:13, sz, sq:0.4,
+  return {lines, parts, t:0, life:reduced?10:13, sz, sq:0.55,
           cx:rand(W*0.22, W*0.62), cy:riverY + depth*rand(0.42,0.58),
           drift:reduced?0:W*0.012, col:SYM_COLS[(Math.random()*SYM_COLS.length)|0], spin:rand(-0.15,0.15)};
 }
@@ -551,12 +584,12 @@ function audioInit(){
   } else snd.master.connect(ac.destination);
   // a little room around each drop: a soft, short tail
   if(ac.createConvolver){
-    const len = Math.floor(ac.sampleRate*2.4), ir = ac.createBuffer(2, len, ac.sampleRate);
-    for(let c=0;c<2;c++){ const d = ir.getChannelData(c); for(let i=0;i<len;i++) d[i] = (Math.random()*2-1)*Math.pow(1-i/len, 3.2); }
+    const len = Math.floor(ac.sampleRate*0.9), ir = ac.createBuffer(2, len, ac.sampleRate);
+    for(let c=0;c<2;c++){ const d = ir.getChannelData(c); for(let i=0;i<len;i++) d[i] = (Math.random()*2-1)*Math.pow(1-i/len, 4); }
     const verb = ac.createConvolver(); verb.buffer = ir;
-    const wet = ac.createGain(); wet.gain.value = 0.38;
+    const wet = ac.createGain(); wet.gain.value = 0.12;
     snd.dry = ac.createGain(); snd.dry.connect(snd.master);
-    const dark = ac.createBiquadFilter(); dark.type='lowpass'; dark.frequency.value = 1400;
+    const dark = ac.createBiquadFilter(); dark.type='lowpass'; dark.frequency.value = 2400;
     snd.dry.connect(verb); verb.connect(dark).connect(wet).connect(snd.master);
   } else snd.dry = snd.master;
   loadSamples();
@@ -593,19 +626,18 @@ function play(buf, at, rate, gain, out){
   const g = snd.ac.createGain(); g.gain.value = gain;
   src.connect(g).connect(out); src.start(at);
 }
-/* a drop landing: the plop of it entering the water, then the low ring of the bubble.
-   Bigger drops are slower and lower; the small drops from the words are just a quiet drip. */
+/* a drop landing: one real drip into still water, at its natural pitch, close and quiet.
+   No slowing down (that is what made it boom and ring), only a small soft room. */
 function plink(x, loud, small){
   if(!snd.ac || !snd.on) return;
   const ac = snd.ac, now = ac.currentTime + 0.01;
   let out = snd.dry;
-  if(ac.createStereoPanner){ const p = ac.createStereoPanner(); p.pan.value = clamp((x/W)*1.2-0.6, -0.6, 0.6); p.connect(snd.dry); out = p; }
-  const soft = ac.createBiquadFilter(); soft.type='lowpass'; soft.frequency.value = small ? 1800 : 2200; soft.Q.value = 0.3;
-  soft.connect(out);
+  if(ac.createStereoPanner){ const p = ac.createStereoPanner(); p.pan.value = clamp((x/W)*1.2-0.6, -0.5, 0.5); p.connect(snd.dry); out = p; }
+  const hp = ac.createBiquadFilter(); hp.type='highpass'; hp.frequency.value = 300;
+  const lp = ac.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value = 4200;
+  hp.connect(lp).connect(out);
   const drip = snd.drips && snd.drips.length ? snd.drips[Math.floor(Math.random()*snd.drips.length)] : null;
-  if(small){ play(drip, now, rand(0.6,0.72), 0.6*loud, soft); return; }
-  play(snd.plop, now, rand(0.72,0.86) / (0.85 + loud*0.15), 0.95*loud, soft);
-  play(drip, now + rand(0.02,0.05), rand(0.48,0.58), 0.75*loud, soft);
+  play(drip, now, rand(0.94,1.06), (small ? 0.5 : 0.75)*loud, hp);
 }
 
 /* ---------------------------------------------------------------- the story */
