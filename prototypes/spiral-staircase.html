@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spiral staircase of doors</title>
+<meta name="claude:search" content="A mobile prototype for an experience portal where the doors sit on a spiral staircase. Scrolling down turns the spiral and walks you down from door to door; the door facing you comes alive and shows its name. Arched doors in rose, berry and cream around a soft central column, like a carousel wound into a helix.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Libre+Baskerville:ital@0;1&display=swap" rel="stylesheet">
+<style>
+/* VOICE: tender and calm, the portal's own quiet wonder.
+   IDEA: a round stair tower; each experience is an arched door on a landing.
+   PICTURE: the helix itself, full height, one door lit and facing you.
+   COLOUR and TYPE: the portal's berry, pink, rose and cream; Libre Baskerville titles, DM Sans text.
+   LAYOUT: a phone-sized stage; on wide screens the notes sit beside it, on phones in a sheet. */
+:root{color-scheme:light dark;
+  --berry:#ab125e;--berry9:#6e0e3d;--berry8:#8d0f4e;--pink:#ffbad3;--rose:#fde6ee;--rose5:#fff2f7;--gold:#eab308;
+  --bg:light-dark(#f6f5f2,#1c0611);--ink:light-dark(#2a1520,#fde6ee);--mute:light-dark(#6b5560,#d9aec2);
+  --tower1:light-dark(#fff2f7,#3a0a22);--tower2:light-dark(#fbd9e6,#14040c);--line:light-dark(#efd3de,#4a1430);
+  --sheet:light-dark(#fff,#2a0918)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "DM Sans",system-ui,sans-serif;overflow:hidden}
+.wrap{height:100%;display:flex;align-items:center;justify-content:center;gap:56px;padding:24px}
+.stage{position:relative;width:390px;height:min(800px,calc(100svh - 48px));border-radius:40px;overflow:hidden;
+  background:radial-gradient(120% 70% at 50% 45%,var(--tower1),var(--tower2));
+  box-shadow:0 0 0 10px light-dark(#2a1520,#000),0 30px 80px -20px rgba(110,14,61,.45)}
+.notes{max-width:380px;max-height:calc(100svh - 48px);overflow:auto}
+.notes h1{font:400 34px/1.08 "Libre Baskerville",serif;margin:0 0 14px;text-wrap:balance;letter-spacing:-.02em}
+.notes h2{font-size:16px;margin:22px 0 6px;color:var(--berry)}
+:root[data-theme=dark] .notes h2{color:var(--pink)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .notes h2{color:var(--pink)}}
+.notes p,.notes li{color:var(--mute);margin:0 0 8px;font-size:15.5px}
+.notes ul{padding-left:18px;margin:0}
+.notes b{color:var(--ink);font-weight:500}
+
+/* scroll driver: a native scroller, the scene is sticky inside it */
+.scroller{position:absolute;inset:0;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none;overscroll-behavior:contain}
+.scroller::-webkit-scrollbar{display:none}
+.track{position:relative}
+.snap{position:absolute;left:0;width:1px;scroll-snap-align:start}
+.scene{position:sticky;top:0;height:100%;perspective:900px;perspective-origin:50% 42%;overflow:hidden}
+.column{position:absolute;left:50%;top:-10%;width:70px;height:120%;margin-left:-35px;border-radius:35px;
+  background:linear-gradient(90deg,light-dark(#f3c3d6,#4a0f2c),light-dark(#fff7fa,#6e0e3d) 45%,light-dark(#e9adc6,#2a0717));
+  opacity:.75;transform:translateZ(-300px)}
+.helix{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d;will-change:transform}
+.door{position:absolute;left:-105px;top:-165px;width:210px;height:300px;transform-style:preserve-3d;cursor:pointer;
+  backface-visibility:hidden;transition:opacity .25s}
+.face{position:absolute;inset:0;border-radius:105px 105px 8px 8px;overflow:hidden;background:var(--d);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.35),0 18px 40px -18px rgba(110,14,61,.55)}
+.face::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(90deg,rgba(0,0,0,.08),transparent 25% 75%,rgba(0,0,0,.12))}
+.face svg{position:absolute;inset:0;width:100%;height:100%}
+.landing{position:absolute;left:-30px;right:-30px;top:100%;height:120px;transform-origin:top;transform:rotateX(90deg);
+  border-radius:6px 6px 60px 60px;background:linear-gradient(light-dark(rgba(171,18,94,.18),rgba(255,186,211,.14)),transparent)}
+.label{position:absolute;left:0;right:0;bottom:0;padding:44px 18px 20px;color:var(--t);
+  background:linear-gradient(transparent,var(--end) 55%);opacity:0;transform:translateY(8px);transition:opacity .35s,transform .35s}
+.door.on .label{opacity:1;transform:none}
+.tag{font-size:12px;letter-spacing:.02em;opacity:.85}
+.title{font:400 23px/1.12 "Libre Baskerville",serif;letter-spacing:-.02em;text-wrap:balance}
+.door:focus-visible .face{outline:3px solid var(--gold);outline-offset:4px}
+
+/* only the door facing you moves */
+.a{transform-box:fill-box;transform-origin:center}
+.door.on .float{animation:float 4s ease-in-out infinite}
+.door.on .breathe{animation:breathe 3.6s ease-in-out infinite}
+.door.on .spin{animation:spin 24s linear infinite}
+.door.on .drift{animation:drift 5s ease-in-out infinite}
+.door.on .blink{animation:blink 2.4s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-10px)}}
+@keyframes breathe{50%{transform:scale(1.12);opacity:.55}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes drift{50%{transform:translateX(9px)}}
+@keyframes blink{50%{opacity:.25}}
+
+/* chrome on the phone */
+.top{position:absolute;inset:0 0 auto;z-index:5;display:flex;justify-content:space-between;align-items:center;
+  padding:22px 24px 30px;pointer-events:none;background:linear-gradient(var(--tower1),transparent)}
+.brand{font:400 17px "Libre Baskerville",serif}
+.count{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
+.rail{position:absolute;right:12px;top:50%;z-index:5;transform:translateY(-50%);display:flex;flex-direction:column;gap:7px}
+.rail i{width:6px;height:6px;border-radius:50%;background:var(--line);transition:transform .2s,background .2s}
+.rail i.on{background:var(--berry);transform:scale(1.6)}
+.hint{position:absolute;left:0;right:0;bottom:26px;z-index:5;text-align:center;font-size:13px;color:var(--mute);
+  pointer-events:none;transition:opacity .4s}
+.toast{position:absolute;left:24px;right:24px;bottom:22px;z-index:6;padding:12px 16px;border-radius:14px;
+  background:var(--berry9);color:#fff;font-size:14px;opacity:0;transform:translateY(10px);transition:.3s;pointer-events:none}
+.toast.show{opacity:1;transform:none}
+.about{display:none;position:absolute;top:16px;right:16px;z-index:7;height:44px;padding:0 16px;border-radius:22px;border:0;
+  background:var(--sheet);color:var(--ink);font:500 14px "DM Sans",sans-serif;box-shadow:0 4px 14px rgba(110,14,61,.2)}
+.about:focus-visible,.close:focus-visible{outline:3px solid var(--gold)}
+.close{display:none}
+
+@media (max-width:860px){
+  .wrap{padding:0;display:block}
+  .stage{width:100%;height:100svh;border-radius:0;box-shadow:none}
+  .notes{display:none;position:fixed;inset:auto 0 0;z-index:9;max-width:none;max-height:78svh;overflow:auto;
+    padding:26px 22px 30px;background:var(--sheet);border-radius:24px 24px 0 0;box-shadow:0 -20px 60px rgba(42,21,32,.35)}
+  .notes.open{display:block}
+  .notes h1{font-size:27px;padding-right:70px}
+  .about{display:block}
+  .top{padding-right:120px}
+  .close{display:block;position:absolute;top:18px;right:16px;height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);
+    background:transparent;color:var(--ink);font:500 14px "DM Sans",sans-serif}
+}
+@media (prefers-reduced-motion:reduce){.door.on .a{animation:none!important}.label{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="stage" id="stage">
+    <div class="top"><span class="brand">Portal</span><span class="count" id="count" aria-live="polite">1 / 12</span></div>
+    <button class="about" id="about" aria-controls="notes">About</button>
+    <div class="rail" id="rail" aria-hidden="true"></div>
+    <div class="scroller" id="scroller" tabindex="0" aria-label="Experiences, scroll to move along the staircase">
+      <div class="track" id="track">
+        <div class="scene"><div class="column"></div><div class="helix" id="helix"></div></div>
+      </div>
+    </div>
+    <div class="hint" id="hint">Scroll down to walk the stairs</div>
+    <div class="toast" id="toast" role="status"></div>
+  </div>
+
+  <aside class="notes" id="notes">
+    <button class="close" id="close">Close</button>
+    <h1>The spiral staircase</h1>
+    <p>All 12 portal doors sit on a stair that winds around a column. <b>Ordinary scrolling down</b> turns the spiral and walks you down to the next door. The door facing you comes alive and shows its name.</p>
+    <h2>Try this</h2>
+    <ul>
+      <li>Flick hard: the native scroll momentum carries you several doors, then snaps to one.</li>
+      <li>Tap a side door to bring it to the front. Tap the front door to "open" it.</li>
+      <li>On a keyboard, use the up and down arrows.</li>
+    </ul>
+    <h2>How it's built</h2>
+    <ul>
+      <li>A real scroller underneath drives the turn, so it feels like the phone's own scrolling.</li>
+      <li>Only the door you face animates; doors more than 3 steps away aren't drawn.</li>
+      <li>Each step turns the spiral 40°, so 12 doors make just over one full turn.</li>
+      <li>With "reduce motion" on, the spiral stops turning and becomes a straight descent.</li>
+    </ul>
+    <h2>What to watch for</h2>
+    <ul>
+      <li><b>It takes over scrolling.</b> On the real page, the hero and footer would need to sit before and after the spiral, so the page doesn't feel trapped.</li>
+      <li><b>You see about 3 doors at once</b>, a bit more than the ring, but far fewer than the current list.</li>
+      <li><b>The door art here is simplified.</b> The real doors keep their own animations.</li>
+    </ul>
+  </aside>
+</div>
+
+<script>
+{
+const D=[
+ {n:'Thought Balloons',t:'Let it go · 4 min',bg:'linear-gradient(#fff2f7,#fde6ee)',end:'#fde6ee',ink:'#2a1520',art:'balloons'},
+ {n:'Still Water',t:'Settle · 3 min',bg:'linear-gradient(#6e0e3d,#ab125e)',end:'#ab125e',ink:'#fff',art:'water'},
+ {n:'Break the Glass',t:'Break it · 1 min',bg:'linear-gradient(150deg,#fff,#efece6)',end:'#efece6',ink:'#2a1520',art:'glass'},
+ {n:'Birthday Card',t:'Make & send · 5 min',bg:'linear-gradient(160deg,#ffbad3,#fff2f7)',end:'#fff2f7',ink:'#2a1520',art:'card'},
+ {n:'The Ripple',t:'Read · 6 min',bg:'linear-gradient(160deg,#ab125e,#6e0e3d)',end:'#6e0e3d',ink:'#fff',art:'ripple'},
+ {n:'Where Is Home?',t:'Wander · 2 min',bg:'linear-gradient(#fff2f7,#fde6ee)',end:'#fde6ee',ink:'#2a1520',art:'home'},
+ {n:'Under the Palm',t:'Do nothing · 1 min',bg:'#ffe7f0',end:'#ffe7f0',ink:'#2a1520',art:'palm'},
+ {n:"Water's Edge",t:'Ask forgiveness · 2 min',bg:'linear-gradient(#fff2f7,#fde6ee)',end:'#fde6ee',ink:'#2a1520',art:'shore'},
+ {n:'Card for Care',t:'Draw a ritual · 3 min',bg:'radial-gradient(120% 80% at 50% 30%,#8d0f4e,#6e0e3d 55%,#4a0a29)',end:'#4a0a29',ink:'#fff',art:'care'},
+ {n:'Word Mandala',t:'Make by hand · 1 min',bg:'linear-gradient(#fff2f7,#fde6ee)',end:'#fde6ee',ink:'#2a1520',art:'mandala'},
+ {n:'Room to Play',t:'Make space · 5 min',bg:'linear-gradient(#fff2f7,#fde6ee)',end:'#fde6ee',ink:'#2a1520',art:'play'},
+ {n:'Cry Me a River',t:'Release · 3 min',bg:'linear-gradient(#ab125e,#8d0f4e 55%,#6e0e3d)',end:'#6e0e3d',ink:'#fff',art:'river'}
+];
+const B='#ab125e',P='#ffbad3',G='#eab308';
+const ART={
+ balloons:`<g class="a float"><ellipse cx="78" cy="92" rx="26" ry="31" fill="${P}"/><path d="M78 123q-6 30 4 60" stroke="${B}" fill="none"/></g>
+  <g class="a float" style="animation-delay:-1.4s"><ellipse cx="134" cy="72" rx="30" ry="36" fill="${B}" opacity=".85"/><path d="M134 108q8 34-4 74" stroke="${B}" fill="none"/></g>
+  <g class="a float" style="animation-delay:-2.6s"><ellipse cx="112" cy="140" rx="19" ry="23" fill="${G}" opacity=".8"/><path d="M112 163q-4 18 2 30" stroke="${B}" fill="none"/></g>`,
+ water:`<g fill="none" stroke="${P}"><circle class="a breathe" cx="105" cy="120" r="22"/><circle class="a breathe" style="animation-delay:-1.2s" cx="105" cy="120" r="44" opacity=".6"/><circle class="a breathe" style="animation-delay:-2.4s" cx="105" cy="120" r="66" opacity=".35"/></g><circle cx="105" cy="120" r="5" fill="#fff"/>`,
+ glass:`<g class="a blink" stroke="${B}" stroke-width="1.6" fill="none"><path d="M105 115 60 60M105 115l60-40M105 115l50 55M105 115l-62 48M105 115l-6 80M80 85l20-6M132 96l8 18M78 140l-4 16"/></g><circle cx="105" cy="115" r="4" fill="${B}"/>`,
+ card:`<g class="a drift"><rect x="58" y="62" width="94" height="120" rx="6" fill="#fff" transform="rotate(-6 105 122)"/><path d="M105 140c-22-14-28-30-16-38 8-5 14 0 16 6 2-6 8-11 16-6 12 8 6 24-16 38z" fill="${B}"/></g>`,
+ ripple:`<g fill="none" stroke="${G}"><circle class="a breathe" cx="105" cy="118" r="18"/><circle class="a breathe" style="animation-delay:-1.2s" cx="105" cy="118" r="38" opacity=".7"/><circle class="a breathe" style="animation-delay:-2.4s" cx="105" cy="118" r="60" opacity=".4"/></g><circle cx="105" cy="118" r="5" fill="${G}"/>`,
+ home:`<path d="M40 190q40-40 65-30t70-40" stroke="${P}" stroke-width="3" fill="none" stroke-dasharray="4 7"/><g class="a float"><path d="M84 98l21-18 21 18v28H84z" fill="${B}"/><rect x="100" y="110" width="10" height="16" fill="${P}"/></g>`,
+ palm:`<path d="M108 210q-6-60 2-110" stroke="#8d0f4e" stroke-width="5" fill="none"/><g class="a drift" fill="#e0318c" opacity=".85"><path d="M110 100q-40-22-70 4 34-6 70-4z"/><path d="M110 100q38-28 72-2-36-8-72 2z"/><path d="M110 100q-14-40 10-62-4 34-10 62z"/><path d="M110 100q-34 2-52 34 26-22 52-34z"/></g>`,
+ shore:`<g class="a drift" fill="none" stroke="${B}" stroke-width="2"><path d="M20 120q22-14 44 0t44 0 44 0 44 0"/><path d="M20 145q22-14 44 0t44 0 44 0 44 0" opacity=".6"/><path d="M20 170q22-14 44 0t44 0 44 0 44 0" opacity=".3"/></g><circle cx="150" cy="70" r="14" fill="${P}"/>`,
+ care:`<g class="a spin"><path d="M105 70l9 34 34 9-34 9-9 34-9-34-34-9 34-9z" fill="${G}"/></g><circle cx="60" cy="70" r="2" fill="#fff"/><circle cx="160" cy="160" r="2" fill="#fff"/><circle cx="150" cy="60" r="1.5" fill="#fff"/>`,
+ mandala:`<g class="a spin">${[0,45,90,135,180,225,270,315].map(r=>`<ellipse cx="105" cy="88" rx="10" ry="26" fill="${r%90?P:B}" opacity=".8" transform="rotate(${r} 105 118)"/>`).join('')}<circle cx="105" cy="118" r="9" fill="${G}"/></g>`,
+ play:`<rect class="a float" x="54" y="110" width="40" height="40" rx="8" fill="${B}"/><rect class="a float" style="animation-delay:-1.3s" x="104" y="84" width="48" height="48" rx="10" fill="${P}"/><circle class="a float" style="animation-delay:-2.2s" cx="128" cy="160" r="16" fill="${G}"/>`,
+ river:`<path d="M30 200q50-30 75-10t75-20" stroke="${P}" stroke-width="2" fill="none" opacity=".6"/><g class="a float"><path d="M105 70q26 38 26 58a26 26 0 0 1-52 0q0-20 26-58z" fill="${P}"/><ellipse cx="96" cy="128" rx="5" ry="9" fill="#fff" opacity=".7"/></g>`
+};
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const N=D.length,A=reduce?0:40,R=230,H=reduce?330:150,STEP=320;
+const helix=document.getElementById('helix'),track=document.getElementById('track'),scroller=document.getElementById('scroller');
+const scene=track.querySelector('.scene'),rail=document.getElementById('rail'),count=document.getElementById('count'),hint=document.getElementById('hint'),toast=document.getElementById('toast');
+
+helix.innerHTML=D.map((d,i)=>`<div class="door" data-i="${i}" tabindex="-1" role="button" aria-label="${d.n}, ${d.t}"
+  style="--d:${d.bg};--end:${d.end};--t:${d.ink};transform:rotateY(${i*A}deg) translateZ(${R}px) translateY(${i*H}px)">
+  <div class="face"><svg viewBox="0 0 210 300" aria-hidden="true">${ART[d.art]}</svg>
+  <div class="label"><div class="tag">${d.t}</div><div class="title">${d.n}</div></div></div><div class="landing"></div></div>`).join('');
+const doors=[...helix.children];
+rail.innerHTML=D.map(()=>'<i></i>').join('');
+const dots=[...rail.children];
+
+function layout(){
+  const h=scroller.clientHeight;
+  track.style.height=(h+(N-1)*STEP)+'px';
+  scene.style.height=h+'px';
+  track.querySelectorAll('.snap').forEach(s=>s.remove());
+  for(let i=0;i<N;i++){const s=document.createElement('div');s.className='snap';s.style.top=i*STEP+'px';s.style.height=h+'px';track.appendChild(s)}
+  render();
+}
+let cur=-1,raf=0;
+function render(){
+  raf=0;
+  const p=Math.min(N-1,Math.max(0,scroller.scrollTop/STEP));
+  helix.style.transform=`translateZ(${-R}px) translateY(${-p*H}px) rotateY(${-p*A}deg)`;
+  doors.forEach((el,i)=>{
+    const d=Math.abs(i-p);
+    el.style.visibility=d>3.2?'hidden':'visible';
+    el.style.opacity=d>3.2?0:Math.max(0,1-d*.28).toFixed(2);
+  });
+  const n=Math.round(p);
+  if(n!==cur){
+    if(cur>=0){doors[cur].classList.remove('on');doors[cur].tabIndex=-1;dots[cur].classList.remove('on')}
+    cur=n;doors[n].classList.add('on');doors[n].tabIndex=0;dots[n].classList.add('on');
+    count.textContent=`${n+1} / ${N}`;
+  }
+  if(p>.3)hint.style.opacity=0;
+}
+const go=i=>scroller.scrollTo({top:Math.max(0,Math.min(N-1,i))*STEP,behavior:reduce?'auto':'smooth'});
+scroller.addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(render)},{passive:true});
+let tt;
+function open(i){toast.textContent=`Would open ${D[i].n}`;toast.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('show'),1800)}
+helix.addEventListener('click',e=>{const el=e.target.closest('.door');if(!el)return;const i=+el.dataset.i;i===cur?open(i):go(i)});
+helix.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('door')){e.preventDefault();open(+e.target.dataset.i)}});
+scroller.addEventListener('keydown',e=>{
+  if(e.key==='ArrowDown'||e.key==='PageDown'){e.preventDefault();go(cur+1)}
+  else if(e.key==='ArrowUp'||e.key==='PageUp'){e.preventDefault();go(cur-1)}
+});
+const notes=document.getElementById('notes'),about=document.getElementById('about'),close=document.getElementById('close');
+about.addEventListener('click',()=>{notes.classList.add('open');close.focus()});
+close.addEventListener('click',()=>{notes.classList.remove('open');about.focus()});
+const ro=new ResizeObserver(layout);ro.observe(scroller);
+layout();
+}
+</script>
+</body>
+</html>
