@@ -17,7 +17,8 @@ const PORT = 8799;
 const SITE = 'feel.aigoddesses.community';
 /* Experiences whose opening screen doesn't read well as a still (or needs a
    CDN this machine can't reach): show their portal door art instead. */
-const USE_DOOR_ART = new Set(['care', 'mandala']);
+const USE_DOOR_ART = new Set(['mandala']);
+const CREDIT = 'Art you can feel · by AI with Fey';
 
 const TYPES = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.png': 'image/png',
   '.svg': 'image/svg+xml', '.webmanifest': 'application/manifest+json', '.mp3': 'audio/mpeg', '.json': 'application/json' };
@@ -52,8 +53,8 @@ function cardHtml(d, visual) {
   .tag{font-size:15px;margin-top:auto}
   h1{font-family:'Libre Baskerville',serif;font-weight:400;font-size:${d.title.length > 16 ? 46 : 54}px;line-height:1.12;color:#212121;margin:18px 0 20px;letter-spacing:-.01em}
   p{font-size:25px;line-height:1.42;color:#555}
-  .site{margin-top:auto;font-size:14px;color:#999}
-  .site b{color:#ab125e;font-weight:400}
+  .credit{margin-top:auto;font-family:'Libre Baskerville',serif;font-style:italic;font-size:21px;color:#ab125e}
+  .site{margin-top:10px;font-size:13px;color:#999}
   </style></head><body>
   <div class="vis ${visual.door ? 'door' : ''}"><img src="${visual.src}"></div>
   <div class="panel">
@@ -61,7 +62,8 @@ function cardHtml(d, visual) {
     <div class="tag mono">${esc(d.tag)}</div>
     <h1>${esc(d.title)}</h1>
     <p>${esc(d.desc)}</p>
-    <div class="site mono"><b>${SITE}</b></div>
+    <div class="credit">${CREDIT}</div>
+    <div class="site mono">${SITE}</div>
   </div></body></html>`;
 }
 
@@ -73,8 +75,8 @@ function portalHtml(doors) {
   h1{font-family:'Libre Baskerville',serif;font-weight:400;font-size:76px;line-height:1.05;color:#212121}
   h1 em{color:#ab125e}
   p{font-size:25px;line-height:1.45;color:#555;margin-top:26px;max-width:470px}
-  .site{position:absolute;left:70px;bottom:46px;font-size:14px;color:#999}
-  .site b{color:#ab125e;font-weight:400}
+  .credit{position:absolute;left:70px;bottom:72px;font-family:'Libre Baskerville',serif;font-style:italic;font-size:22px;color:#ab125e}
+  .site{position:absolute;left:70px;bottom:46px;font-size:13px;color:#999}
   .doors{position:absolute;left:600px;top:70px;width:560px;height:540px}
   .doors img{position:absolute;width:172px;border-radius:86px 86px 18px 18px;filter:drop-shadow(0 14px 24px rgba(110,14,61,.18))}
   .brand{position:absolute;left:70px;top:46px}
@@ -84,7 +86,8 @@ function portalHtml(doors) {
     <h1>Experience<br><em>Portal</em></h1>
     <p>Little interactive experiences. Open a door and play — most take a few minutes.</p></div>
   <div class="doors">${imgs}</div>
-  <div class="site mono"><b>${SITE}</b></div></body></html>`;
+  <div class="credit">${CREDIT}</div>
+  <div class="site mono">${SITE}</div></body></html>`;
 }
 
 (async () => {
