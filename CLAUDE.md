@@ -23,5 +23,9 @@ Twitter card, and schema.org JSON-LD; image = `assets/share/<folder>.jpg` (1200x
   one-liner from the portal door in `index.html`).
 - Keep any text meant for Google visible on the page; hidden text breaks Google's rules.
 
+## About note (the heart)
+Every experience ends `<body>` with `<script src="../assets/about-note.js" data-door="<folder>" defer></script>`;
+its text lives in `assets/about-note.js`, keyed by folder name. New experience: add both.
+
 ## Renamed
-`harmonia/` → `card-for-care/`. `harmonia/index.html` only forwards old links; keep it.
+`harmonia/` → `card-for-care/`. `harmonia/index.html` only forwards old links; keep it. Its about-note key is `card-for-care`.

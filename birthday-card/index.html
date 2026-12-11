@@ -104,6 +104,7 @@ h2 em{font-style:normal;color:var(--punch)}
 
 /* inline name entry: replaces the start button in place */
 #nameSlot{margin-top:30px;min-height:60px}
+#startRow{display:flex;gap:10px;flex-wrap:wrap}
 #nameForm{display:none;gap:10px;animation:enter .4s ease}
 #nameForm.on{display:flex}
 #nameIn{
@@ -200,7 +201,10 @@ footer .foot-gap{display:inline-block;width:1.6em}
       <h1>Make something <em>special</em> for their birthday.</h1>
       <p class="sub">Collect everyone's wishes. Send back a little room to explore.</p>
       <div id="nameSlot">
-        <button class="btn pink" id="start">Start building &rarr;</button>
+        <div id="startRow">
+          <button class="btn pink" id="start">Start building &rarr;</button>
+          <button class="btn ghost" id="demo">See an example</button>
+        </div>
         <div id="nameForm">
           <input type="text" id="nameIn" maxlength="18" placeholder="Their name" autocomplete="off" aria-label="Birthday name">
           <button id="nameGo" aria-label="Continue" disabled>&rarr;</button>
@@ -232,9 +236,9 @@ footer .foot-gap{display:inline-block;width:1.6em}
   <!-- ===== 3. PREVIEW ===== -->
   <section class="step" id="s3">
     <div class="wrap">
-      <div class="eyebrow">Step 3 of 3</div>
+      <div class="eyebrow" id="s3Eye">Step 3 of 3</div>
       <h2 id="doneTitle">It's ready</h2>
-      <p class="sub">Pull the cord, then tap everything.</p>
+      <p class="sub" id="s3Sub">Pull the cord, then tap everything.</p>
     </div>
     <div class="wrap" style="flex:1;display:flex;padding-bottom:0"><div id="frameHold"><iframe id="frame" title="Preview"></iframe></div></div>
     <footer><a href="../">&larr; Portal</a><span class="foot-gap"></span><a href="https://www.instagram.com/aiwithfey" target="_blank" rel="noopener">Experience by AI with Fey</a></footer>
@@ -286,7 +290,7 @@ function show(id){
 /* ---------- step 1: the name appears in place of the button ---------- */
 var nameIn = $("nameIn");
 $("start").addEventListener("click", function(){
-  $("start").style.display = "none";
+  $("startRow").style.display = "none";
   $("nameForm").classList.add("on");
   setTimeout(function(){ nameIn.focus(); }, 80);
 });
@@ -356,15 +360,41 @@ $("back2").addEventListener("click", function(){ show("s1"); });
 $("go2").addEventListener("click", function(){
   var clean = { name: data.name, wishes: data.wishes.filter(complete) };
   window.__clean = clean;
+  setMode(false);
   $("doneTitle").textContent = data.name + "'s table";
   $("frame").srcdoc = buildHTML(clean);
   $("saved").textContent = "";
   show("s3");
 });
-$("back3").addEventListener("click", function(){ show("s2"); });
+$("back3").addEventListener("click", function(){ show(demoMode ? "s1" : "s2"); });
+
+/* ---------- example table with demo wishes ---------- */
+var DEMO = { name:"Maya", wishes:[
+  { from:"Grandma Ruth", text:"Eat the cake first. Nobody ever regretted the cake. I love you more than my garden, and you know how I feel about my garden." },
+  { from:"Dad", text:"The day you were born I forgot the way home from the hospital. Still the best thing I ever made. Happy birthday, kiddo." },
+  { from:"Sam", text:"Remember when we got lost looking for the beach and found the best tacos of our lives instead? More wrong turns like that this year." },
+  { from:"Ben from work", text:"Happy birthday! I'm still waiting for my stapler back. No rush. It's been three years." },
+  { from:"Pickle the cat", text:"Meow. Breakfast at 5am as usual. Love you, I guess. Mostly the tuna." }
+]};
+var demoMode = false;
+function setMode(demo){
+  demoMode = demo;
+  $("s3Eye").textContent = demo ? "An example" : "Step 3 of 3";
+  $("s3Sub").textContent = demo ? "Demo wishes, just for fun. Add more wishes and more surprises appear. Pull the cord, then tap everything." : "Pull the cord, then tap everything.";
+  $("back3").textContent = demo ? "Back" : "Edit";
+  $("dl").innerHTML = demo ? "Make your own" : "Download &amp; send";
+}
+$("demo").addEventListener("click", function(){
+  setMode(true);
+  $("doneTitle").textContent = "A table for " + DEMO.name;
+  $("frame").srcdoc = buildHTML(DEMO);
+  $("saved").textContent = "";
+  show("s3");
+});
 
 /* ---------- download ---------- */
 $("dl").addEventListener("click", function(){
+  if(demoMode){ show("s1"); $("start").click(); return; }
   var clean = window.__clean || { name: data.name, wishes: data.wishes.filter(complete) };
   var blob = new Blob([buildHTML(clean)], { type:"text/html;charset=utf-8" });
   var url = URL.createObjectURL(blob);
@@ -646,5 +676,6 @@ var EXP_JS = [
 ].join("\n");
 
 </script>
+<script src="../assets/about-note.js" data-door="birthday-card" defer></script>
 </body>
 </html>
