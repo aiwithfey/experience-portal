@@ -2,7 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<!-- Security: the only places this page may load from. Adding something from another site (a font, script, image, sound)? Add its address here too, or it will be blocked. See CLAUDE.md. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self'; frame-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Word Mandala</title>
 <!-- search & share previews (WhatsApp, Facebook, LinkedIn, X, iMessage) -->
 <meta name="description" content="Move your hand and the words arrive, blooming into a mandala of your own. A 1-minute creative experience.">
@@ -133,8 +135,8 @@
   .pill:hover{color:var(--ink);border-color:rgba(178,58,126,0.4);}
   .pill.on{background:rgba(178,58,126,0.11);color:var(--accent);border-color:rgba(178,58,126,0.45);font-weight:600;}
 
-  .wordinput{display:flex;gap:8px;flex:1;}
-  .wordinput input[type=text]{flex:1;border:1px solid var(--line);background:rgba(255,255,255,0.75);border-radius:9px;padding:9px 12px;font-size:13px;color:var(--ink);outline:none;font-family:inherit;}
+  .wordinput{display:flex;gap:8px;flex:1;min-width:0;}
+  .wordinput input[type=text]{flex:1;min-width:0;border:1px solid var(--line);background:rgba(255,255,255,0.75);border-radius:9px;padding:7px 12px;font-size:16px;color:var(--ink);outline:none;font-family:inherit;} /* 16px: smaller text makes iPhones zoom the page in when the box is tapped */
   .wordinput input[type=text]:focus{border-color:rgba(178,58,126,0.5);}
   .wordinput button{border:1px solid var(--line);background:rgba(178,58,126,0.1);color:var(--accent);border-radius:9px;padding:0 14px;font-size:12px;letter-spacing:0.08em;text-transform:uppercase;cursor:pointer;font-weight:600;}
   .wordinput button:hover{background:rgba(178,58,126,0.18);}

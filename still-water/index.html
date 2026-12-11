@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <meta charset="utf-8">
+<!-- Security: the only places this page may load from. Adding something from another site (a font, script, image, sound)? Add its address here too, or it will be blocked. See CLAUDE.md. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self'; frame-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <title>Still Water — an exploration of quiet</title>
 <!-- search & share previews (WhatsApp, Facebook, LinkedIn, X, iMessage) -->
 <meta name="description" content="When everything is whirling, watch it go quiet. A 3-minute interactive experience about stepping out of the mental loop and letting the water settle.">
