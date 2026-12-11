@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Security: the only places this page may load from. Adding something from another site (a font, script, image, sound)? Add its address here too, or it will be blocked. See CLAUDE.md. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self'; frame-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#080c16">
+<title>Rootnote</title>
+<!-- search & share previews (WhatsApp, Facebook, LinkedIn, X, iMessage) -->
+<meta name="description" content="Grow a small garden for someone having a hard time. Write a few messages, and each one comes up as a flower they find after drawing roots through the storm. Takes about 3 minutes to make.">
+<meta name="author" content="AI with Fey">
+<link rel="canonical" href="https://feel.aigoddesses.community/rootnote/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Experience Portal — AI Goddesses">
+<meta property="og:title" content="Rootnote · Experience Portal">
+<meta property="og:description" content="Grow a small garden for someone having a hard time. Write a few messages, and each one comes up as a flower they find after drawing roots through the storm. Takes about 3 minutes to make.">
+<meta property="og:url" content="https://feel.aigoddesses.community/rootnote/">
+<meta property="og:image" content="https://feel.aigoddesses.community/assets/share/rootnote.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Rootnote: every flower is something they needed to hear">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Rootnote · Experience Portal">
+<meta name="twitter:description" content="Grow a small garden for someone having a hard time. Write a few messages, and each one comes up as a flower they find after drawing roots through the storm. Takes about 3 minutes to make.">
+<meta name="twitter:image" content="https://feel.aigoddesses.community/assets/share/rootnote.jpg">
+<meta name="twitter:image:alt" content="Rootnote: every flower is something they needed to hear">
+<link rel="icon" href="../assets/logo-mark.png">
+<link rel="apple-touch-icon" href="../assets/app/apple-touch-icon.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CreativeWork", "name": "Rootnote", "description": "Grow a small garden for someone having a hard time. Write a few messages, and each one comes up as a flower they find after drawing roots through the storm. Takes about 3 minutes to make.", "url": "https://feel.aigoddesses.community/rootnote/", "image": "https://feel.aigoddesses.community/assets/share/rootnote.jpg", "inLanguage": "en", "timeRequired": "PT3M", "isAccessibleForFree": true, "author": {"@type": "Person", "name": "AI with Fey", "url": "https://www.instagram.com/aiwithfey"}, "isPartOf": {"@type": "WebSite", "name": "Experience Portal — AI Goddesses", "url": "https://feel.aigoddesses.community/"}}</script>
+<meta name="claude:search" content="An interactive art piece you make for somebody else. You type their name and a few messages, one per flower, and save the whole thing as a single HTML file you send them directly: no account, no server, nothing stored anywhere. When they open it they find one flower bent low in a dark blue storm, rain falling, a line of soil across the screen. They cannot stop the rain, so instead they draw with a finger below the ground, and pale ink roots spread through the dark soil as they draw. When the roots are deep enough, lightning turns the scene, the rain thins, warm dawn light comes up, and flowers rise out of the ground exactly where the roots went. Tapping each flower opens a card holding one of the messages that was written for them, signed with a name. When every flower has been opened the sky fills with stars and drifting motes of light, and the last line reads: the whole garden is here for you. English and Hebrew narration.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,200;0,9..144,300;1,9..144,200&family=Frank+Ruhl+Libre:wght@300;400&family=Karla:wght@300;400;500&family=Heebo:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#efe3cc; --gold:#f3c67f; --night:#080c16;
+    --display:"Fraunces",Georgia,serif;
+    --body:"Karla",system-ui,-apple-system,sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    background:var(--night);color:var(--ink);font-family:var(--body);
+    -webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;
+  }
+  body.playing{position:fixed;inset:0;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+
+  /* ---------- the composer ---------- */
+  #composer{
+    position:relative;z-index:5;min-height:100%;
+    animation:rise 1.1s cubic-bezier(.2,.85,.3,1) both;
+    padding:clamp(34px,7vw,58px) clamp(22px,6vw,40px) 34vh;
+    max-width:620px;margin:0 auto;
+  }
+  #composer.hidden{display:none}
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+  .brand{
+    font-family:var(--display);font-weight:200;font-size:clamp(38px,11vw,60px);
+    letter-spacing:-.015em;line-height:1;
+  }
+  .brand span{color:var(--gold)}
+  .tag{
+    font-family:var(--display);font-style:italic;font-weight:200;
+    font-size:clamp(17px,4.6vw,21px);opacity:.68;margin-top:16px;line-height:1.55;max-width:26ch;
+  }
+  .about{
+    font-size:14.5px;line-height:1.75;opacity:.62;margin-top:26px;max-width:44ch;font-weight:300;
+  }
+
+  .rule{height:1px;background:rgba(239,227,204,.16);margin:38px 0 30px}
+
+  label{
+    display:block;font-size:11px;letter-spacing:.22em;text-transform:uppercase;
+    opacity:.5;margin-bottom:11px;font-weight:500;
+  }
+  input,textarea,select{
+    width:100%;background:transparent;color:var(--ink);
+    border:0;border-bottom:1px solid rgba(239,227,204,.24);
+    font-family:var(--display);font-weight:300;font-size:19px;line-height:1.6;
+    padding:9px 2px 12px;outline:none;border-radius:0;transition:border-color .3s;
+  }
+  input::placeholder,textarea::placeholder{color:rgba(239,227,204,.26)}
+  input:focus,textarea:focus,select:focus{border-bottom-color:var(--gold)}
+  textarea{resize:none;overflow:hidden;min-height:34px}
+  select{font-family:var(--body);font-size:15px;padding-bottom:10px}
+  select option{background:#141c2c;color:var(--ink)}
+
+  .field{margin-bottom:32px}
+
+  .wish{
+    position:relative;border:1px solid rgba(239,227,204,.13);border-radius:3px;
+    padding:20px 18px 10px;margin-bottom:14px;
+    background:rgba(239,227,204,.022);
+    animation:rise .55s cubic-bezier(.2,.85,.3,1) both;
+  }
+  .wish .num{
+    font-size:10px;letter-spacing:.3em;opacity:.34;margin-bottom:14px;font-weight:500;
+  }
+  .wish .drop{
+    position:absolute;top:12px;right:12px;width:30px;height:30px;line-height:28px;
+    text-align:center;font-size:17px;color:rgba(239,227,204,.3);cursor:pointer;
+    border:0;background:none;padding:0;letter-spacing:0;
+  }
+  .wish .drop:hover{color:var(--gold)}
+  #addWish{
+    width:100%;margin-top:4px;border-style:dashed;
+    border-color:rgba(239,227,204,.26);color:rgba(239,227,204,.7);
+  }
+  #addWish.maxed{display:none}
+  button.link{
+    border:0;background:none;padding:0;color:rgba(239,227,204,.55);
+    font-size:13.5px;letter-spacing:.02em;font-weight:400;
+  }
+  button.link:hover{color:var(--gold)}
+  .hidden{display:none}
+  .wish .from{margin-top:14px}
+  .wish .from input{font-family:var(--body);font-size:15px}
+
+  .hint{font-size:13px;line-height:1.6;opacity:.45;margin-top:12px;font-weight:300}
+
+  .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+  button{
+    font-family:var(--body);font-weight:500;font-size:13.5px;letter-spacing:.1em;
+    padding:15px 24px;border-radius:2px;cursor:pointer;border:1px solid var(--gold);
+    background:transparent;color:var(--gold);transition:background .25s,color .25s;
+  }
+  button.primary{background:var(--gold);color:#12151f;border-color:var(--gold)}
+  button.ghost{border-color:rgba(239,227,204,.28);color:rgba(239,227,204,.75)}
+  button:active{transform:translateY(1px)}
+
+  #note{
+    margin-top:22px;font-size:13.5px;line-height:1.7;opacity:0;
+    transition:opacity .4s;color:var(--gold);min-height:44px;
+  }
+  #note.on{opacity:.9}
+
+  .foot{margin-top:52px;font-size:12.5px;line-height:1.8;opacity:.34;font-weight:300;max-width:46ch}
+
+  /* ---------- the experience ---------- */
+  canvas{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0}
+  #scrim{
+    position:fixed;inset:0;z-index:1;pointer-events:none;transition:opacity 1.4s ease;
+    background:linear-gradient(to bottom,
+      rgba(8,12,22,.80) 0%, rgba(8,12,22,.72) 34%,
+      rgba(8,12,22,.52) 62%, rgba(8,12,22,.18) 88%, rgba(8,12,22,.05) 100%);
+  }
+  body.playing #scrim{opacity:0}
+
+  .layer{
+    position:fixed;inset:0;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;text-align:center;z-index:2;
+    padding:calc(env(safe-area-inset-top) + 34px) 34px calc(env(safe-area-inset-bottom) + 34px);
+    pointer-events:none;opacity:0;transition:opacity 1.8s ease;
+  }
+  .layer.on{opacity:1}
+  .layer.tappable{pointer-events:auto}
+  .line{
+    font-family:var(--display);font-weight:200;font-size:clamp(21px,5.8vw,31px);
+    line-height:1.5;letter-spacing:.01em;max-width:17ch;text-shadow:0 1px 30px rgba(0,0,0,.7);
+  }
+  .line em{font-style:italic;font-weight:200}
+  .whisper{
+    font-family:var(--body);font-weight:300;font-size:11px;letter-spacing:.28em;
+    text-transform:uppercase;opacity:.5;margin-top:26px;
+  }
+  .pulse{animation:breathe 4.2s ease-in-out infinite}
+  @keyframes breathe{0%,100%{opacity:.3}50%{opacity:.72}}
+  .top{justify-content:flex-start;padding-top:calc(env(safe-area-inset-top) + 56px)}
+  .sky{justify-content:flex-start;padding-top:calc(env(safe-area-inset-top) + 15vh)}
+
+  /* Hebrew narration: no italics, no small caps */
+  body.he .line{font-family:"Frank Ruhl Libre",Georgia,serif;font-weight:300;line-height:1.62;max-width:19ch}
+  body.he .line em{font-style:normal;font-weight:400;color:var(--gold)}
+  body.he .whisper{font-family:"Heebo",sans-serif;font-size:13px;letter-spacing:.05em;text-transform:none}
+
+  #back{
+    position:fixed;z-index:4;top:calc(env(safe-area-inset-top) + 14px);left:14px;
+    border:0;background:rgba(8,12,22,.42);color:rgba(239,227,204,.62);
+    font-family:var(--body);font-size:12px;letter-spacing:.12em;text-transform:uppercase;
+    padding:10px 15px;border-radius:2px;display:none;backdrop-filter:blur(6px);
+  }
+  body.previewing #back{display:block}
+  #back:hover{color:var(--gold)}
+
+  #tally{
+    position:fixed;left:0;right:0;top:calc(env(safe-area-inset-top) + 26px);z-index:2;
+    font-size:10px;letter-spacing:.3em;text-transform:uppercase;text-align:center;
+    opacity:0;transition:opacity 1.2s ease;color:var(--ink);
+  }
+  #tally.on{opacity:.38}
+
+  #card{
+    position:fixed;left:0;right:0;bottom:0;z-index:3;
+    padding:38px 32px calc(env(safe-area-inset-bottom) + 36px);
+    background:#f4ecdd;color:#232a36;box-shadow:0 -24px 70px rgba(0,0,0,.5);
+    transform:translateY(102%);transition:transform .8s cubic-bezier(.16,.84,.24,1);
+    pointer-events:none;
+  }
+  #card.on{transform:translateY(0);pointer-events:auto}
+  #card .mk{width:34px;height:1px;background:#b9a184;margin-bottom:22px}
+  #card .msg{
+    font-family:var(--display);font-weight:300;font-size:clamp(18px,4.7vw,23px);line-height:1.62;
+    max-height:52vh;overflow-y:auto;-webkit-overflow-scrolling:touch;
+  }
+  #card .msg[dir="rtl"]{font-family:"Frank Ruhl Libre",Georgia,serif;line-height:1.72}
+  #card .who{margin-top:22px;font-size:11px;letter-spacing:.24em;text-transform:uppercase;font-weight:500;color:#8d8171}
+  #card .close{margin-top:26px;font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:#bcb0a0}
+
+  @media (prefers-reduced-motion: reduce){ .pulse{animation:none;opacity:.6} #card{transition:none} }
+</style>
+</head>
+<body>
+
+<canvas id="c"></canvas>
+<div id="scrim"></div>
+
+<div class="layer tappable" id="intro">
+  <div class="line" id="introLine"></div>
+  <div class="whisper pulse" id="introHint"></div>
+</div>
+<div class="layer" id="nameLayer"><div class="line" id="nameLine"></div></div>
+<div class="layer top" id="rootPrompt"><div class="line" id="rootLine1"></div></div>
+<div class="layer top" id="rootPrompt2">
+  <div class="line" id="rootLine2"></div><div class="whisper" id="rootHint"></div>
+</div>
+<div class="layer top" id="turnLine"><div class="line" id="turnLineTxt"></div></div>
+<div class="layer top" id="gardenPrompt">
+  <div class="line" id="gardenLine"></div><div class="whisper" id="gardenHint"></div>
+</div>
+<div class="layer sky" id="endLayer"><div class="line" id="endLine"></div></div>
+<div class="layer sky" id="finalLayer"><div class="line" id="finalLine"></div></div>
+
+<button id="back">Back to editing</button>
+<div id="tally"></div>
+
+<div id="card">
+  <div class="mk"></div>
+  <div class="msg" id="cardMsg"></div>
+  <div class="who" id="cardWho"></div>
+  <div class="close" id="cardClose"></div>
+</div>
+
+<div id="composer">
+  <div class="brand">Root<span>note</span></div>
+  <div class="tag">A small garden you can grow for someone who is having a hard time.</div>
+  <div class="about">
+    They open it and find one flower in a storm. They can't stop the rain, so instead they
+    draw roots down into the dark. When the rain thins, flowers come up exactly where they drew,
+    and each one holds something you wrote. Nothing to install. It takes about three minutes to make.
+  </div>
+
+  <div class="rule"></div>
+
+  <div class="field">
+    <label for="who">Who is it for</label>
+    <input id="who" type="text" placeholder="Their name" autocomplete="off">
+  </div>
+
+  <div class="field">
+    <button class="link" id="openerToggle">+ &nbsp;Write your own opening line</button>
+    <div id="openerWrap" class="hidden">
+      <label for="opener">The first thing they see</label>
+      <input id="opener" type="text" placeholder="We love you, [name]" autocomplete="off">
+      <div class="hint">Otherwise it opens with "We love you" and their name.</div>
+    </div>
+  </div>
+
+  <div class="rule"></div>
+
+  <label style="margin-bottom:18px">The messages</label>
+  <div class="hint" style="margin:-8px 0 22px">
+    One flower grows for each message you write. Start with one and add more as they come to you,
+    up to sixteen. Ask for a specific memory rather than a wish. "Remember the night we..." does more
+    than "sending love".
+  </div>
+  <div id="wishes"></div>
+  <button id="addWish">+ &nbsp;Add another message</button>
+
+  <div class="actions">
+    <button class="primary" id="play">See it</button>
+    <button class="ghost" id="save">Save as file</button>
+  </div>
+  <div id="note"></div>
+
+  <div class="foot">
+    Nothing you write is stored anywhere. Save as file bakes your words into one page
+    you send directly, no account, no server. See it just previews it here, on this device,
+    before you send anything.
+  </div>
+</div>
+
+<script>
+/* =============== copy, per language =============== */
+const COPY = {
+  en: {
+    intro:"Hold still a moment.", introHint:"tap to begin",
+    opener: n => "We love you, " + n,
+    root1:"You can't stop the rain.<br><em>But it will pass.</em>",
+    root2:"What you can do<br>is go deeper.<br><em>Grow your roots.</em>",
+    rootHint:"draw below the ground",
+    turn:"<em>Look what the roots did.</em>",
+    garden:"Every one of these<br>came up from your roots.",
+    gardenHint:"tap each flower",
+    end:"You grew this.<br><em>All of it.</em>",
+    final:"The whole garden<br>is here for you.",
+    close:"tap anywhere to close",
+    of:" of "
+  },
+  he: {
+    intro:"רק רגע אחד.", introHint:"הקישי כדי להתחיל",
+    opener: n => "אנחנו אוהבים אותך, " + n,
+    root1:"את לא יכולה לעצור את הגשם.<br><em>אבל הוא יעבור.</em>",
+    root2:"מה שאת כן יכולה<br>זה להעמיק.<br><em>לגדל שורשים.</em>",
+    rootHint:"ציירי מתחת לאדמה",
+    turn:"<em>תראי מה השורשים עשו.</em>",
+    garden:"כל אחד מאלה<br>צמח מהשורשים שלך.",
+    gardenHint:"הקישי על כל פרח",
+    end:"את גידלת את זה.<br><em>את הכול.</em>",
+    final:"כל הגינה הזאת<br>כאן בשבילך.",
+    close:"הקישי במסך כדי לסגור",
+    of:" מתוך "
+  }
+};
+
+/* =============== plumbing =============== */
+const PRISTINE = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+const el = id => document.getElementById(id);
+const show = (id,on) => el(id).classList.toggle('on', on);
+const lerp = (a,b,t) => a+(b-a)*t;
+const clamp = (v,a,b) => Math.min(b, Math.max(a,v));
+const TAU = Math.PI*2;
+const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function enc(o){
+  const u = new TextEncoder().encode(JSON.stringify(o));
+  let s=''; for(const b of u) s += String.fromCharCode(b);
+  return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+}
+function dec(str){
+  const b = atob(str.replace(/-/g,'+').replace(/_/g,'/'));
+  const u = new Uint8Array(b.length);
+  for(let i=0;i<b.length;i++) u[i]=b.charCodeAt(i);
+  return JSON.parse(new TextDecoder().decode(u));
+}
+
+/* =============== composer =============== */
+const MAX = 16;
+const wishesBox = el('wishes');
+
+function renumber(){
+  const cards = wishesBox.querySelectorAll('.wish');
+  cards.forEach((c,i)=>{
+    c.querySelector('.num').textContent = String(i+1).padStart(2,'0');
+    const drop = c.querySelector('.drop');
+    drop.style.display = cards.length > 1 ? 'block' : 'none';
+  });
+  el('addWish').classList.toggle('maxed', cards.length >= MAX);
+}
+
+function addWish(focus){
+  if(wishesBox.querySelectorAll('.wish').length >= MAX) return;
+  const d = document.createElement('div');
+  d.className = 'wish';
+  d.innerHTML =
+    '<div class="num"></div>' +
+    '<button class="drop" title="remove">&times;</button>' +
+    '<textarea rows="2" class="t" placeholder="What do you want them to know?"></textarea>' +
+    '<div class="from"><input type="text" class="f" placeholder="From (a name)" autocomplete="off"></div>';
+  wishesBox.appendChild(d);
+  d.querySelector('.drop').addEventListener('click', ()=>{ d.remove(); renumber(); });
+  renumber();
+  if(focus) d.querySelector('.t').focus();
+}
+addWish(false);                                  // one to start. add more as you go.
+el('addWish').addEventListener('click', ()=>addWish(true));
+
+wishesBox.addEventListener('input', e=>{
+  if(!e.target.classList.contains('t')) return;
+  e.target.style.height='auto'; e.target.style.height = e.target.scrollHeight+'px';
+});
+
+function collect(){
+  const name = el('who').value.trim();
+  const opener = el('opener').value.trim();
+  const msgs = [];
+  for(const c of wishesBox.querySelectorAll('.wish')){
+    const t = c.querySelector('.t').value.trim();
+    const f = c.querySelector('.f').value.trim();
+    if(t) msgs.push({t, f});
+  }
+  return {n:name, l:'en', o:opener, m:msgs};
+}
+function problem(d){
+  if(!d.n) return "Add their name first.";
+  if(!d.m.length) return "Write at least one message.";
+  return null;
+}
+function say(txt){ el('note').textContent = txt; el('note').classList.add('on'); }
+
+el('openerToggle').addEventListener('click', ()=>{
+  el('openerWrap').classList.remove('hidden');
+  el('openerToggle').classList.add('hidden');
+  el('opener').focus();
+});
+
+el('play').addEventListener('click', ()=>{
+  const d = collect(), p = problem(d);
+  if(p) return say(p);
+  try{ history.replaceState(null, '', '#g=' + enc(d)); }catch(e){}
+  document.body.classList.add('previewing');
+  try{
+    startExperience(d);
+  }catch(err){
+    document.body.classList.remove('playing','previewing');
+    say('Something went wrong starting the preview. Try Save as file instead, and open the download directly.');
+  }
+});
+
+el('save').addEventListener('click', ()=>{
+  const d = collect(), p = problem(d);
+  if(p) return say(p);
+  const inject = '<script>window.__ROOTNOTE__=' + JSON.stringify(d) + ';<\/script>\n</head>';
+  const html = PRISTINE.replace('</head>', inject);
+  const blob = new Blob([html], {type:'text/html'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'for-' + (d.n.replace(/[^\p{L}\p{N}]+/gu,'-').toLowerCase() || 'you') + '.html';
+  a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href), 4000);
+  say("Saved. Send them that file. They can open it on any phone.");
+});
+
+/* =============== the experience =============== */
+let MESSAGES = [], T = COPY.en;
+
+function startExperience(d){
+  T = COPY[d.l] || COPY.en;
+  MESSAGES = d.m.map(x => ({ who: x.f || '', text: x.t }));
+
+  el('introLine').textContent = T.intro;
+  el('introHint').textContent = T.introHint;
+  el('nameLine').textContent = d.o || T.opener(d.n);
+  el('rootLine1').innerHTML = T.root1;
+  el('rootLine2').innerHTML = T.root2;
+  el('rootHint').textContent = T.rootHint;
+  el('turnLineTxt').innerHTML = T.turn;
+  el('gardenLine').innerHTML = T.garden;
+  el('gardenHint').textContent = T.gardenHint;
+  el('endLine').innerHTML = T.end;
+  el('finalLine').innerHTML = T.final;
+  el('cardClose').textContent = T.close;
+
+  ambient = false;
+  storm = 1; dawn = 0; dim = .55; bloomAll = 0;
+  document.body.classList.add('playing');
+  if(d.l === 'he'){ document.body.classList.add('he'); document.documentElement.dir = 'rtl'; }
+  el('composer').classList.add('hidden');
+  show('intro', true); el('intro').classList.add('tappable');
+
+  resize();
+  bindInput();
+  last = performance.now();
+  requestAnimationFrame(frame);
+}
+
+const cv = el('c'), ctx = cv.getContext('2d');
+let W=0,H=0,DPR=1,soilY=0,scale=1,rootCv,rctx,grain,stars=[];
+
+function resize(){
+  DPR = Math.min(devicePixelRatio||1, 2);
+  W = innerWidth; H = innerHeight;
+  cv.width = W*DPR; cv.height = H*DPR;
+  ctx.setTransform(DPR,0,0,DPR,0,0);
+  soilY = Math.round(H*0.615);
+  scale = clamp(Math.min(W,H)/430, .7, 1.6);
+
+  rootCv = document.createElement('canvas');
+  rootCv.width = W*DPR; rootCv.height = H*DPR;
+  rctx = rootCv.getContext('2d');
+  rctx.setTransform(DPR,0,0,DPR,0,0);
+  rctx.lineCap='round'; rctx.lineJoin='round';
+  redrawRoots(); makeGrain();
+
+  ambientBuds = [];
+  const n = W < 520 ? 6 : 9;
+  for(let i=0;i<n;i++){
+    ambientBuds.push({
+      x: W*(.06 + .88*(i/(n-1))) + (i%2?7:-7),
+      s: (.30 + ((i*37)%11)/11*.34)*scale,
+      petals: 5 + (i%3), tone: i%3, sway: (i*1.7)%TAU
+    });
+  }
+  stars = [];
+  for(let i=0;i<110;i++) stars.push({
+    x:Math.random()*W, y:Math.random()*soilY*.92, r:.5+Math.random()*1.5,
+    tw:Math.random()*TAU, sp:.5+Math.random()*1.4, d:Math.random()
+  });
+}
+addEventListener('resize', ()=>{ if(document.body.classList.contains('playing') || ambient) resize(); });
+
+function makeGrain(){
+  grain = document.createElement('canvas'); grain.width = grain.height = 140;
+  const g = grain.getContext('2d'), d = g.createImageData(140,140);
+  for(let i=0;i<d.data.length;i+=4){
+    const v = 128 + (Math.random()-.5)*40;
+    d.data[i]=d.data[i+1]=d.data[i+2]=v; d.data[i+3]=13;
+  }
+  g.putImageData(d,0,0);
+}
+
+const S = { INTRO:0, OPEN:1, GATHER:2, ROOTS:3, TURN:4, GARDEN:5 };
+let phase = S.INTRO, pt = 0, clock = 0;
+let ambient = true, ambientBuds = [];
+let storm = 1, bend = 0, dim = .55, dawn = 0, bloomAll = 0, flash = 0;
+let rootLen = 0, rootProgress = 0, ROOT_TARGET = 2400;
+let strokes = [], cur = null, pressing = false;
+let buds = [], opened = 0, ended = false, finished = false, cardOpen = false;
+let pending = [];
+function later(fn, ms){ const id = setTimeout(fn, ms); pending.push(id); return id; }
+let rain = [], finale = 0, motes = [];
+
+const pos = e => { const p = e.touches ? e.touches[0] : e; return {x:p.clientX, y:p.clientY}; };
+
+function down(e){
+  if(ambient) return;
+  const {x,y} = pos(e);
+  pressing = true;
+  if(phase === S.INTRO){ begin(); return; }
+  if(phase === S.GARDEN){ tapGarden(x,y); return; }
+  if(phase === S.ROOTS && y > soilY + 4){ cur = {pts:[{x,y}]}; strokes.push(cur); }
+}
+function move(e){
+  if(ambient || !pressing || phase !== S.ROOTS || !cur) return;
+  const {x,y} = pos(e);
+  if(y < soilY + 2) return;
+  const last = cur.pts[cur.pts.length-1];
+  const d = Math.hypot(x-last.x, y-last.y);
+  if(d < 3) return;
+  cur.pts.push({x,y}); rootLen += d;
+  rootProgress = clamp(rootLen/ROOT_TARGET, 0, 1);
+  inkSegment(last, {x,y}, cur.pts.length);
+}
+const up = () => { pressing = false; cur = null; };
+
+let bound = false, lastTap = 0, lastMove = 0;
+function bindInput(){
+  if(bound) return; bound = true;
+  const press = e => {
+    const now = performance.now();
+    if(now - lastTap < 150) return; lastTap = now;
+    if(e.target && e.target.closest && e.target.closest('#card')) return;
+    down(e);
+  };
+  const mv = e => {
+    const now = performance.now();
+    if(now - lastMove < 8) return; lastMove = now;
+    move(e);
+  };
+  for(const t of ['pointerdown','touchstart','mousedown']) addEventListener(t, press, {passive:true});
+  for(const t of ['pointermove','touchmove','mousemove']) addEventListener(t, mv, {passive:true});
+  for(const t of ['pointerup','pointercancel','touchend','mouseup']) addEventListener(t, up, {passive:true});
+  el('card').addEventListener('pointerdown', e => { e.stopPropagation(); closeCard(); });
+  addEventListener('keydown', e=>{
+    if(e.code!=='Enter') return;
+    if(phase===S.INTRO) begin();
+    else if(phase===S.GARDEN){ const b = buds.find(b=>b.msg!==null && !b.opened); if(b) openBud(b); }
+  });
+}
+
+function backToComposer(){
+  pending.forEach(clearTimeout); pending = [];
+  ambient = true; phase = S.INTRO; pt = 0;
+  storm = 1; bend = 0; dim = .55; dawn = 0; bloomAll = 0; flash = 0; finale = 0;
+  rootLen = 0; rootProgress = 0;
+  strokes = []; cur = null; pressing = false;
+  buds = []; motes = []; rain = []; opened = 0;
+  ended = false; finished = false; cardOpen = false;
+  for(const id of ['intro','nameLayer','rootPrompt','rootPrompt2','turnLine',
+                   'gardenPrompt','endLayer','finalLayer']) show(id, false);
+  el('card').classList.remove('on');
+  el('tally').classList.remove('on');
+  el('intro').classList.remove('tappable');
+  document.body.classList.remove('playing','previewing','he');
+  document.documentElement.dir = 'ltr';
+  el('composer').classList.remove('hidden');
+  try{ history.replaceState(null, '', location.pathname + location.search); }catch(e){}
+  resize();
+  scrollTo(0,0);
+}
+el('back').addEventListener('click', backToComposer);
+
+function begin(){
+  if(phase !== S.INTRO) return;
+  phase = S.OPEN; pt = 0;
+  show('intro', false); el('intro').classList.remove('tappable');
+}
+
+function inkSegment(a, b, i){
+  const depth = clamp((b.y - soilY)/(H - soilY), 0, 1);
+  const w = lerp(3.4, 1.1, depth) * scale * clamp(1 - i*.004, .45, 1);
+  rctx.strokeStyle = 'rgba(239,227,204,.82)'; rctx.lineWidth = w;
+  rctx.beginPath(); rctx.moveTo(a.x,a.y); rctx.lineTo(b.x,b.y); rctx.stroke();
+  if(Math.random() < .11){
+    const ang = Math.atan2(b.y-a.y, b.x-a.x) + (Math.random()<.5?-1:1)*(.7+Math.random()*.6);
+    const L = (7+Math.random()*16)*scale;
+    rctx.strokeStyle = 'rgba(239,227,204,.34)'; rctx.lineWidth = Math.max(.6, w*.4);
+    rctx.beginPath(); rctx.moveTo(b.x,b.y);
+    rctx.quadraticCurveTo(b.x+Math.cos(ang)*L*.6, b.y+Math.sin(ang)*L*.6,
+                          b.x+Math.cos(ang)*L,    b.y+Math.sin(ang)*L + L*.3);
+    rctx.stroke();
+  }
+}
+function redrawRoots(){
+  if(!rctx) return;
+  rctx.clearRect(0,0,W,H);
+  for(const s of strokes) for(let i=1;i<s.pts.length;i++) inkSegment(s.pts[i-1], s.pts[i], i);
+}
+
+function sowFromRoots(){
+  const pts = [];
+  for(const s of strokes) for(let i=0;i<s.pts.length;i+=5) pts.push(s.pts[i]);
+  const need = MESSAGES.length;
+  const reach = Math.max(46, 58*scale);
+
+  // pack in 2D: x apart AND far enough along the rolling ground, so more flowers
+  // fit than a single flat line could ever hold without crowding each other's taps
+  const chosen = [];
+  const clear = (x,y,gap) => {
+    if(Math.abs(x - W/2) < 30*scale) return false;
+    return chosen.every(c => Math.hypot(c.x-x, c.gy-y) >= gap);
+  };
+  const fill = gap => {
+    const pool = pts.slice().sort(()=>Math.random()-.5);
+    for(const p of pool){
+      if(chosen.length >= need) return;
+      const gy = groundY(p.x);
+      if(clear(p.x, gy, gap)) chosen.push({x:p.x, depthSrc:p.y, gy});
+    }
+  };
+  fill(reach*.95); fill(reach*.8); fill(reach*.62); fill(reach*.5); fill(reach*.4);
+  let guard = 0;
+  while(chosen.length < need && guard++ < 900){
+    const base = pts.length ? pts[Math.floor(Math.random()*pts.length)]
+      : {x: W*(.08+Math.random()*.84), y: soilY + (H-soilY)*(.2+Math.random()*.7)};
+    const x = clamp(base.x + (Math.random()-.5)*70, 20, W-20);
+    const gy = groundY(x);
+    if(!clear(x, gy, reach*.32)) continue;
+    chosen.push({x, depthSrc: base.y, gy});
+  }
+  while(chosen.length < need){                     // absolute floor, evenly spread
+    const i = chosen.length;
+    const x = clamp(W*(.06 + .88*(i+.5)/need), 20, W-20);
+    chosen.push({x, depthSrc: soilY + (H-soilY)*(.3+.5*Math.random()), gy: groundY(x)});
+  }
+  chosen.length = need;
+  chosen.sort((a,b)=>a.x-b.x);
+  chosen.forEach((p,i)=>{
+    const depth = clamp((p.depthSrc - soilY)/(H - soilY), 0, 1);
+    buds.push({
+      x:p.x, y:p.gy, s: lerp(.5,.94,depth)*scale,
+      petals: 5 + (i%3), tone: i%3, msg: i,
+      grow:0, open:0, opened:false, sway:Math.random()*TAU, delay:.3+Math.random()*2.6
+    });
+  });
+}
+
+function openBud(b){
+  if(!b.opened){ b.opened = true; opened++; }
+  const m = MESSAGES[b.msg];
+  const msgEl = el('cardMsg');
+  msgEl.textContent = m.text;
+  const latin = /^[\s\w.,;:'"!?()\[\]&%$#@*+=\/\\-]+$/.test(m.text);
+  msgEl.setAttribute('dir', latin ? 'ltr' : 'rtl');
+  msgEl.style.textAlign = latin ? 'left' : 'right';
+  el('cardWho').textContent = m.who;
+  el('cardWho').style.textAlign = latin ? 'left' : 'right';
+  el('card').classList.add('on'); cardOpen = true;
+  show('gardenPrompt', false); show('endLayer', false); show('finalLayer', false);
+  el('tally').textContent = opened + T.of + MESSAGES.length;
+  el('tally').classList.add('on');
+  if(opened === MESSAGES.length && !ended) ended = true;
+}
+function closeCard(){
+  el('card').classList.remove('on'); cardOpen = false;
+  if(!ended){ later(()=>show('gardenPrompt', true), 500); return; }
+  if(finished){ later(()=>show('finalLayer', true), 1200); return; }
+  finished = true;
+  el('tally').classList.remove('on');
+  later(()=>show('endLayer', true),   1400);
+  later(()=>show('endLayer', false),  7400);
+  later(()=>show('finalLayer', true), 9600);
+}
+function tapGarden(x,y){
+  if(cardOpen){ closeCard(); return; }
+  const reach = Math.max(46, 58*scale);
+  let best=null, bd=1e9;
+  for(const b of buds){
+    if(b.msg===null || b.grow < .9) continue;
+    const d = Math.min(Math.hypot(b.x-x, (b.y-96*b.s)-y), Math.hypot(b.x-x, (b.y-40*b.s)-y));
+    if(d<bd){ bd=d; best=b; }
+  }
+  if(best && bd <= reach) openBud(best);
+}
+
+/* ---- painting ---- */
+const mix = (t,a,b) => `rgb(${Math.round(lerp(a[0],b[0],t))},${Math.round(lerp(a[1],b[1],t))},${Math.round(lerp(a[2],b[2],t))})`;
+const TONES = ['#efe3cc','#f3c67f','#e8b8a6'];
+
+function paintSky(){
+  const g = ctx.createLinearGradient(0,0,0,soilY);
+  g.addColorStop(0,   mix(storm,[36,48,79],  [8,11,20]));
+  g.addColorStop(.62, mix(storm,[92,88,112], [20,27,44]));
+  g.addColorStop(1,   mix(storm,[201,144,118],[33,42,62]));
+  ctx.fillStyle = g; ctx.fillRect(0,0,W,soilY);
+}
+function paintStars(t){
+  if(finale <= .01) return;
+  for(const s of stars){
+    const a = clamp((finale - s.d*.55)/.45, 0, 1);
+    if(a<=0) continue;
+    const tw = .55 + .45*Math.sin(t*s.sp + s.tw);
+    ctx.fillStyle = 'rgba(245,236,214,'+(a*tw*.85)+')';
+    ctx.beginPath(); ctx.arc(s.x,s.y,s.r,0,TAU); ctx.fill();
+    if(s.r>1.2){
+      ctx.fillStyle = 'rgba(243,198,127,'+(a*tw*.16)+')';
+      ctx.beginPath(); ctx.arc(s.x,s.y,s.r*4.5,0,TAU); ctx.fill();
+    }
+  }
+}
+function paintLight(){
+  if(dawn <= .01) return;
+  const cx = W*.68, cy = soilY*.34;
+  const g = ctx.createRadialGradient(cx,cy,0,cx,cy,Math.max(W,H)*.62);
+  g.addColorStop(0,'rgba(243,198,127,'+(.30*dawn)+')');
+  g.addColorStop(.3,'rgba(232,158,120,'+(.11*dawn)+')');
+  g.addColorStop(1,'rgba(232,158,120,0)');
+  ctx.fillStyle=g; ctx.fillRect(0,0,W,soilY+2);
+}
+function paintClouds(t){
+  if(storm <= .03) return;
+  ctx.save(); ctx.globalAlpha = storm*.5;
+  for(let i=0;i<7;i++){
+    const x = ((t*(5+i*2.6)) % (W+520)) - 260, y = soilY*(.06+i*.062), r = (62+i*15)*scale;
+    const g = ctx.createRadialGradient(x,y,0,x,y,r*2.3);
+    g.addColorStop(0,'rgba(10,14,24,.92)'); g.addColorStop(1,'rgba(10,14,24,0)');
+    ctx.fillStyle=g; ctx.beginPath(); ctx.arc(x,y,r*2.3,0,TAU); ctx.fill();
+  }
+  ctx.restore();
+}
+function paintRidge(){
+  // a second slope, far behind, gives the ground real depth without adding a second
+  // planting surface. purely visual: nothing ever grows here.
+  const ry = soilY - 20*scale;
+  const g = ctx.createLinearGradient(0, ry-40*scale, 0, soilY);
+  g.addColorStop(0, 'rgba(20,27,40,0)');
+  g.addColorStop(1, mix(storm, [58,66,88], [14,18,28]));
+  ctx.save();
+  ctx.beginPath(); ctx.moveTo(0, soilY);
+  for(let x=0;x<=W;x+=W/18){
+    const y = ry - Math.sin(x*.0037 + 1.4)*14*scale - Math.sin(x*.0091)*7*scale;
+    ctx.lineTo(x, y);
+  }
+  ctx.lineTo(W, soilY); ctx.closePath();
+  ctx.globalAlpha = .5 + dawn*.2;
+  ctx.fillStyle = g; ctx.fill();
+  ctx.restore();
+}
+
+function groundY(x){
+  // the ground itself rolls gently, so flowers planted at different points along it
+  // sit at slightly different heights, not all pinned to one flat line
+  return soilY - 15*scale
+    + Math.sin(x*.0065 + 1.1)*13*scale
+    + Math.sin(x*.0187)*5*scale;
+}
+function paintSoil(){
+  const g = ctx.createLinearGradient(0,soilY,0,H);
+  g.addColorStop(0,'#0c1019'); g.addColorStop(1,'#04060c');
+  ctx.fillStyle=g; ctx.fillRect(0,soilY,W,H-soilY);
+  ctx.strokeStyle = 'rgba(239,227,204,'+(.30+dawn*.28)+')'; ctx.lineWidth=1;
+  ctx.beginPath();
+  for(let x=0;x<=W;x+=6){
+    const y = groundY(x);
+    x===0 ? ctx.moveTo(x,y) : ctx.lineTo(x,y);
+  }
+  ctx.stroke();
+}
+function petal(len,wide,p){
+  ctx.beginPath(); ctx.moveTo(0,0);
+  ctx.bezierCurveTo(-wide,-len*.38,-wide*.72,-len*.86,0,-len);
+  ctx.bezierCurveTo(wide*.72,-len*.86,wide,-len*.38,0,0);
+  const dash = len*3.4;
+  ctx.setLineDash([dash,dash]); ctx.lineDashOffset = dash*(1-p);
+  ctx.stroke(); ctx.setLineDash([]);
+  if(p>.98){ const a=ctx.globalAlpha; ctx.globalAlpha=a*.13; ctx.fill(); ctx.globalAlpha=a; }
+}
+function inkFlower(x,y,s,bow,petals,bloom,t,sway,tone,glow){
+  const len = 108*s;
+  const hx = x + Math.sin(t*.85+sway)*3.2*s*(1-bow*.7);
+  const hy = y - len*(1-bow*.5);
+  const cx = x + bow*26*s, cy = y - len*.56;
+  ctx.save(); ctx.lineCap='round'; ctx.lineJoin='round';
+  ctx.strokeStyle = 'rgba(239,227,204,'+(.42+dawn*.4)+')';
+  ctx.lineWidth = Math.max(1.1, 2.1*s);
+  ctx.beginPath(); ctx.moveTo(x,y); ctx.quadraticCurveTo(cx,cy,hx,hy); ctx.stroke();
+  for(const side of [-1,1]){
+    ctx.beginPath();
+    ctx.moveTo(x, y - len*(side<0?.34:.52));
+    ctx.quadraticCurveTo(x+side*22*s, y-len*(side<0?.44:.60), x+side*4*s, y-len*(side<0?.56:.72));
+    ctx.stroke();
+  }
+  if(bloom > .01){
+    const head = Math.atan2(hx-cx, cy-hy)*.55 + bow*.45;
+    ctx.translate(hx,hy); ctx.rotate(head);
+    const c = TONES[tone % TONES.length];
+    ctx.strokeStyle=c; ctx.fillStyle=c; ctx.lineWidth=Math.max(1,1.5*s);
+    if(glow){ ctx.shadowColor=c; ctx.shadowBlur=16*s; }
+    for(let i=0;i<petals;i++){
+      const p = clamp(bloom*petals - i, 0, 1);
+      if(p<=0) break;
+      ctx.save(); ctx.rotate((i/petals)*TAU + Math.sin(t*.3+sway)*.03);
+      petal(26*s, 11*s, p); ctx.restore();
+    }
+    ctx.shadowBlur=0;
+    if(bloom>.9){
+      ctx.fillStyle='rgba(243,198,127,'+(.5*bloom)+')';
+      ctx.beginPath(); ctx.arc(0,0,3.4*s,0,TAU); ctx.fill();
+    }
+  }
+  ctx.restore();
+}
+function paintMotes(dt,t){
+  if(finale <= .02) return;
+  const want = Math.floor(finale * (REDUCED ? 14 : 46));
+  while(motes.length < want){
+    const b = buds.length ? buds[Math.floor(Math.random()*buds.length)] : null;
+    motes.push({ x: b ? b.x+(Math.random()-.5)*40 : Math.random()*W, y: soilY-Math.random()*40,
+      v:9+Math.random()*22, r:.9+Math.random()*2.1, ph:Math.random()*TAU,
+      dr:(Math.random()-.5)*14, life:0, max:5+Math.random()*7 });
+  }
+  for(const m of motes){
+    m.life += dt; m.y -= m.v*dt; m.x += Math.sin(t*.7+m.ph)*m.dr*dt;
+    if(m.life>m.max || m.y<-20){
+      const b = buds.length ? buds[Math.floor(Math.random()*buds.length)] : null;
+      m.x = b ? b.x+(Math.random()-.5)*40 : Math.random()*W;
+      m.y = soilY-Math.random()*30; m.life = 0;
+    }
+    const fade = Math.sin(clamp(m.life/m.max,0,1)*Math.PI);
+    const tw = .5 + .5*Math.sin(t*2.1+m.ph);
+    const a = finale*fade*tw;
+    if(a<=.01) continue;
+    ctx.fillStyle='rgba(243,198,127,'+(a*.14)+')';
+    ctx.beginPath(); ctx.arc(m.x,m.y,m.r*5.5,0,TAU); ctx.fill();
+    ctx.fillStyle='rgba(255,238,200,'+(a*.9)+')';
+    ctx.beginPath(); ctx.arc(m.x,m.y,m.r,0,TAU); ctx.fill();
+  }
+}
+function paintRain(dt){
+  const want = Math.floor(storm * (REDUCED ? 60 : 190));
+  while(rain.length<want) rain.push({x:Math.random()*W,y:Math.random()*H,v:600+Math.random()*460,l:10+Math.random()*18});
+  while(rain.length>want) rain.pop();
+  ctx.strokeStyle='rgba(210,222,238,'+(.22*storm)+')'; ctx.lineWidth=.9;
+  ctx.beginPath();
+  for(const d of rain){
+    d.y += d.v*dt; d.x += 52*dt;
+    if(d.y>soilY){ d.y=-20; d.x=Math.random()*W; }
+    ctx.moveTo(d.x,d.y); ctx.lineTo(d.x-3.4,d.y+d.l);
+  }
+  ctx.stroke();
+}
+function paintGrain(){
+  if(!grain) return;
+  ctx.fillStyle = ctx.createPattern(grain,'repeat'); ctx.fillRect(0,0,W,H);
+}
+function paintVignette(){
+  const g = ctx.createRadialGradient(W/2,H*.5,Math.min(W,H)*.26,W/2,H*.5,Math.max(W,H)*.8);
+  g.addColorStop(0,'rgba(0,0,0,0)'); g.addColorStop(1,'rgba(0,0,0,'+(.34+dim*.3)+')');
+  ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
+}
+
+/* ---- loop ---- */
+let last = performance.now();
+function frame(now){
+  const dt = Math.min((now-last)/1000, .05); last = now;
+  clock += dt; pt += dt;
+  const t = clock;
+
+  if(ambient){
+    storm = lerp(storm, .22, dt*.35);          // weather, but gentle
+    dawn  = lerp(dawn,  .95, dt*.35);
+    dim   = lerp(dim,   .10, dt*.35);
+    bloomAll = Math.min(1, bloomAll + dt*.26);
+    ctx.clearRect(0,0,W,H);
+    paintSky(); paintLight(); paintClouds(t); paintSoil();
+    for(const b of ambientBuds)
+      inkFlower(b.x, soilY, b.s, .06, b.petals, bloomAll, t, b.sway, b.tone, false);
+    // the one flower, low in the corner, waiting
+    inkFlower(W*(W<520 ? .22 : .17), soilY, scale*.95, .09, 7, bloomAll, t, 1.4, 2, false);
+    paintVignette(); paintGrain();
+    requestAnimationFrame(frame);
+    return;
+  }
+
+  switch(phase){
+    case S.INTRO:
+      storm=1; dim=.55; bloomAll = Math.min(1, bloomAll + dt*.34); break;
+    case S.OPEN:
+      bloomAll=1;
+      storm=Math.max(.12, storm-dt*.5); dawn=Math.min(1,dawn+dt*.5); dim=Math.max(.1,dim-dt*.5);
+      if(pt>1) show('nameLayer', true);
+      if(pt>5.2){ show('nameLayer', false); phase=S.GATHER; pt=0; }
+      break;
+    case S.GATHER:
+      storm=Math.min(1,storm+dt*.26); dawn=Math.max(0,dawn-dt*.34);
+      bend=lerp(bend,.34,dt*.5); dim=Math.min(.5,dim+dt*.2);
+      if(pt>4.6){ phase=S.ROOTS; pt=0; show('rootPrompt', true); }
+      break;
+    case S.ROOTS:
+      storm=Math.min(1,storm+dt*.2);
+      bend=lerp(bend,.62-rootProgress*.34,dt*.5);
+      dim =lerp(dim,.58-rootProgress*.30,dt*.5);
+      if(pt>4.4) show('rootPrompt', false);
+      if(pt>5.6 && pt<13) show('rootPrompt2', true);
+      if(pt>=13) show('rootPrompt2', false);
+      if(rootProgress>=1){ phase=S.TURN; pt=0; sowFromRoots(); }
+      break;
+    case S.TURN:
+      if(pt<.09) flash=1; else if(pt<.3) flash=.05; else if(pt<.4) flash=.6;
+      else flash=Math.max(0,flash-dt*1.6);
+      storm=Math.max(.2,storm-dt*.19); dawn=Math.min(1,dawn+dt*.24);
+      dim=Math.max(.06,dim-dt*.24); bend=lerp(bend,.12,dt*.6);
+      if(pt>1.4 && pt<5.2) show('turnLine', true);
+      if(pt>=5.2) show('turnLine', false);
+      if(pt>6.8){ phase=S.GARDEN; pt=0; show('gardenPrompt', true); }
+      break;
+    case S.GARDEN:
+      storm=Math.max(.17,storm-dt*.02); dawn=Math.min(1,dawn+dt*.05); break;
+  }
+
+  if(ended){
+    finale = Math.min(1, finale + dt*.16);
+    storm = Math.max(0, storm - dt*.09);
+    dim = Math.max(0, dim - dt*.05);
+  }
+  if(phase >= S.TURN){
+    const local = pt + (phase > S.TURN ? 6 : 0);
+    for(const b of buds){
+      if(local > b.delay) b.grow = Math.min(1, b.grow + dt*.5);
+      if(b.opened) b.open = Math.min(1, b.open + dt*.85);
+    }
+  }
+
+  ctx.clearRect(0,0,W,H);
+  paintSky(); paintStars(t); paintLight(); paintClouds(t); paintRidge(); paintSoil();
+
+  ctx.save();
+  ctx.globalAlpha = .55 + dawn*.45;
+  if(dawn>.4){ ctx.shadowColor='rgba(243,198,127,.5)'; ctx.shadowBlur=10*dawn; }
+  ctx.drawImage(rootCv,0,0,W,H);
+  ctx.restore();
+
+  for(const b of buds){
+    if(b.grow<=0) continue;
+    inkFlower(b.x,b.y,b.s*b.grow,.05,b.petals, b.opened ? b.open : b.grow*.34, t,b.sway,b.tone,b.opened);
+  }
+  inkFlower(W/2, soilY, scale, bend, 7, bloomAll, t, 0, 2, phase>=S.TURN);
+
+  paintRain(dt); paintMotes(dt,t);
+
+  if(flash>.01){ ctx.fillStyle='rgba(222,232,250,'+(flash*.72)+')'; ctx.fillRect(0,0,W,H); }
+  paintVignette(); paintGrain();
+
+  requestAnimationFrame(frame);
+}
+
+/* =============== which mode are we in =============== */
+(function boot(){
+  if(window.__ROOTNOTE__){ startExperience(window.__ROOTNOTE__); return; }   // saved file
+  const m = location.hash.match(/g=([A-Za-z0-9\-_]+)/);
+  if(m){
+    try{ const d = dec(m[1]); if(d && d.m && d.m.length){ startExperience(d); return; } }
+    catch(e){ /* fall through to the composer */ }
+  }
+  resize();                                   // the composer sits on a living field
+  last = performance.now();
+  requestAnimationFrame(frame);
+})();
+</script>
+
+<!-- The about note goes AFTER the script above on purpose. That script captures
+     PRISTINE (the page's own HTML) while the parser is still here, so anything
+     below this point is not baked into the file someone saves and sends on —
+     the gift file stays self-contained, with no dead ../assets/ reference. -->
+<script src="../assets/about-note.js" data-door="rootnote" defer></script>
+</body>
+</html>
