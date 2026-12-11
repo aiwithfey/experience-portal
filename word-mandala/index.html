@@ -4,6 +4,28 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>Word Mandala</title>
+<!-- search & share previews (WhatsApp, Facebook, LinkedIn, X, iMessage) -->
+<meta name="description" content="Move your hand and the words arrive, blooming into a mandala of your own. A 1-minute creative experience.">
+<link rel="canonical" href="https://feel.aigoddesses.community/word-mandala/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Experience Portal — AI Goddesses">
+<meta property="og:title" content="Word Mandala · Experience Portal">
+<meta property="og:description" content="Move your hand and the words arrive, blooming into a mandala of your own. A 1-minute creative experience.">
+<meta property="og:url" content="https://feel.aigoddesses.community/word-mandala/">
+<meta property="og:image" content="https://feel.aigoddesses.community/assets/share/word-mandala.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Word Mandala: Move your hand and the words arrive, blooming into a mandala of your own">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Word Mandala · Experience Portal">
+<meta name="twitter:description" content="Move your hand and the words arrive, blooming into a mandala of your own. A 1-minute creative experience.">
+<meta name="twitter:image" content="https://feel.aigoddesses.community/assets/share/word-mandala.jpg">
+<meta name="twitter:image:alt" content="Word Mandala: Move your hand and the words arrive, blooming into a mandala of your own">
+<link rel="icon" href="../assets/logo-mark.png">
+<link rel="apple-touch-icon" href="../assets/app/apple-touch-icon.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CreativeWork", "name": "Word Mandala", "description": "Move your hand and the words arrive, blooming into a mandala of your own. A 1-minute creative experience.", "url": "https://feel.aigoddesses.community/word-mandala/", "image": "https://feel.aigoddesses.community/assets/share/word-mandala.jpg", "inLanguage": "en", "timeRequired": "PT1M", "isAccessibleForFree": true, "author": {"@type": "Person", "name": "AI with Fey", "url": "https://www.instagram.com/aiwithfey"}, "isPartOf": {"@type": "WebSite", "name": "Experience Portal — AI Goddesses", "url": "https://feel.aigoddesses.community/"}}</script>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet">
 <style>
   :root{
@@ -611,7 +633,8 @@
     mwWrap.innerHTML='';
     state.myWords.forEach((w,i)=>{
       const c=document.createElement('span'); c.className='chip';
-      c.innerHTML=`${w} <button title="Remove">&times;</button>`;
+      c.textContent=w+' '; // the person's own word: text only, never parsed as HTML
+      const rm=document.createElement('button'); rm.title='Remove'; rm.textContent='\u00d7'; c.appendChild(rm);
       c.querySelector('button').addEventListener('click',()=>{
         state.myWords.splice(i,1); renderMine(); buildPool();});
       mwWrap.appendChild(c);
