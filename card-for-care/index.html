@@ -193,7 +193,7 @@
         <div id="ritual-screen" class="screen flex flex-col items-center justify-center space-y-8 min-h-[80vh]">
             <div class="space-y-2">
                 <h3 class="font-title text-xs md:text-sm tracking-widest text-yellow-200/80 uppercase">44-Card Oracle Deck</h3>
-                <h1 class="font-title text-4xl md:text-5xl tracking-widest text-white drop-shadow-md">HARMONIA</h1>
+                <h1 class="font-title text-4xl md:text-5xl tracking-widest text-white drop-shadow-md" style="font-size:clamp(1.45rem,7.2vw,2.2rem);white-space:nowrap">CARD FOR CARE</h1>
                 <h2 class="font-title text-xl md:text-2xl tracking-wider text-brand-cream opacity-85">SELF-CARE RITUAL</h2>
             </div>
 
@@ -255,7 +255,7 @@
                 <div id="oracle-flip-card" role="button" tabindex="0" aria-label="Flip ritual card" class="oracle-flip-card cursor-pointer focus:outline-none focus:ring-2 focus:ring-yellow-300/60 rounded-2xl">
                     <!-- Front Face (Ritual Card) -->
                     <div id="card-container" class="oracle-face bg-gradient-to-b from-[#4a2c6b] to-[#321b4d] p-6 rounded-2xl shadow-2xl w-full border border-yellow-300/25">
-                        <div id="card-header-title" class="text-xs font-title tracking-widest text-yellow-300/80 mb-3 uppercase">Harmonia Ritual</div>
+                        <div id="card-header-title" class="text-xs font-title tracking-widest text-yellow-300/80 mb-3 uppercase">Card for Care Ritual</div>
                         <div id="svg-artwork-frame" class="aspect-square bg-black/30 rounded-xl overflow-hidden flex items-center justify-center border border-yellow-300/30 shadow-inner">
                             <!-- Animated SVG injected here -->
                         </div>
@@ -432,7 +432,7 @@
         `;
 
         /**
-         * Complete 44-Card Offline Harmonia Ritual Deck
+         * Complete 44-Card Offline Card for Care Ritual Deck
          */
         const rituals = [
             {
@@ -1516,7 +1516,7 @@
                 clearInterval(messageInterval);
                 currentCardIndex = index;
                 const card = rituals[index];
-                cardHeaderTitle.textContent = `Harmonia · ${card.title}`;
+                cardHeaderTitle.textContent = `Card for Care · ${card.title}`;
                 svgArtworkFrame.innerHTML = createSvgWrapper(index, card.renderArt(index));
                 tipText.textContent = `"${card.tip}"`;
                 affirmationText.textContent = card.affirmation;
@@ -1615,7 +1615,7 @@
                 const dataUrl = canvas.toDataURL('image/png');
                 const link = document.createElement('a');
                 link.href = dataUrl;
-                link.download = `Harmonia-${rituals[currentCardIndex].title.replace(/[^a-zA-Z0-9]+/g, '-')}.png`;
+                link.download = `Card-for-Care-${rituals[currentCardIndex].title.replace(/[^a-zA-Z0-9]+/g, '-')}.png`;
                 document.body.appendChild(link);
                 link.click();
                 document.body.removeChild(link);
