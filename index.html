@@ -26,7 +26,7 @@
 <meta name="twitter:description" content="Every little interactive experience I build, gathered in one place for the AI Goddesses community. Open a door and play — most take a few minutes.">
 <meta name="twitter:image" content="https://feel.aigoddesses.community/assets/share/portal.jpg">
 <meta name="twitter:image:alt" content="Experience Portal: arched doors, each opening into a small interactive experience">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://feel.aigoddesses.community/#site", "url": "https://feel.aigoddesses.community/", "name": "Experience Portal — AI Goddesses", "inLanguage": "en", "publisher": {"@type": "Organization", "name": "AI Goddesses", "url": "https://aigoddesses.community"}}, {"@type": "CollectionPage", "url": "https://feel.aigoddesses.community/", "name": "Experience Portal", "isPartOf": {"@id": "https://feel.aigoddesses.community/#site"}, "author": {"@type": "Person", "name": "AI with Fey", "url": "https://www.instagram.com/aiwithfey"}, "mainEntity": {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": 1, "url": "https://feel.aigoddesses.community/thought-balloons/", "name": "Thought Balloons"}, {"@type": "ListItem", "position": 2, "url": "https://feel.aigoddesses.community/still-water/", "name": "Still Water"}, {"@type": "ListItem", "position": 3, "url": "https://feel.aigoddesses.community/break-the-glass/", "name": "Break the Glass"}, {"@type": "ListItem", "position": 4, "url": "https://feel.aigoddesses.community/birthday-card/", "name": "Birthday Card"}, {"@type": "ListItem", "position": 5, "url": "https://feel.aigoddesses.community/the-ripple/", "name": "The Ripple"}, {"@type": "ListItem", "position": 6, "url": "https://feel.aigoddesses.community/where-is-home/", "name": "Where Is Home?"}, {"@type": "ListItem", "position": 7, "url": "https://feel.aigoddesses.community/under-the-palm/", "name": "Under the Palm"}, {"@type": "ListItem", "position": 8, "url": "https://feel.aigoddesses.community/waters-edge/", "name": "Water's Edge"}, {"@type": "ListItem", "position": 9, "url": "https://feel.aigoddesses.community/card-for-care/", "name": "Card for Care"}, {"@type": "ListItem", "position": 10, "url": "https://feel.aigoddesses.community/word-mandala/", "name": "Word Mandala"}, {"@type": "ListItem", "position": 11, "url": "https://feel.aigoddesses.community/room-to-play/", "name": "Room to Play"}, {"@type": "ListItem", "position": 12, "url": "https://feel.aigoddesses.community/cry-me-a-river/", "name": "Cry Me a River"}]}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://feel.aigoddesses.community/#site", "url": "https://feel.aigoddesses.community/", "name": "Experience Portal — AI Goddesses", "inLanguage": "en", "publisher": {"@type": "Organization", "name": "AI Goddesses", "url": "https://aigoddesses.community"}}, {"@type": "CollectionPage", "url": "https://feel.aigoddesses.community/", "name": "Experience Portal", "isPartOf": {"@id": "https://feel.aigoddesses.community/#site"}, "author": {"@type": "Person", "name": "AI with Fey", "url": "https://www.instagram.com/aiwithfey"}, "mainEntity": {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": 1, "url": "https://feel.aigoddesses.community/thought-balloons/", "name": "Thought Balloons"}, {"@type": "ListItem", "position": 2, "url": "https://feel.aigoddesses.community/still-water/", "name": "Still Water"}, {"@type": "ListItem", "position": 3, "url": "https://feel.aigoddesses.community/break-the-glass/", "name": "Break the Glass"}, {"@type": "ListItem", "position": 4, "url": "https://feel.aigoddesses.community/birthday-card/", "name": "Birthday Card"}, {"@type": "ListItem", "position": 5, "url": "https://feel.aigoddesses.community/the-ripple/", "name": "The Ripple"}, {"@type": "ListItem", "position": 6, "url": "https://feel.aigoddesses.community/where-is-home/", "name": "Where Is Home?"}, {"@type": "ListItem", "position": 7, "url": "https://feel.aigoddesses.community/under-the-palm/", "name": "Under the Palm"}, {"@type": "ListItem", "position": 8, "url": "https://feel.aigoddesses.community/waters-edge/", "name": "Water's Edge"}, {"@type": "ListItem", "position": 9, "url": "https://feel.aigoddesses.community/card-for-care/", "name": "Card for Care"}, {"@type": "ListItem", "position": 10, "url": "https://feel.aigoddesses.community/word-mandala/", "name": "Word Mandala"}, {"@type": "ListItem", "position": 11, "url": "https://feel.aigoddesses.community/room-to-play/", "name": "Room to Play"}, {"@type": "ListItem", "position": 12, "url": "https://feel.aigoddesses.community/cry-me-a-river/", "name": "Cry Me a River"}, {"@type": "ListItem", "position": 13, "url": "https://feel.aigoddesses.community/rootnote/", "name": "Rootnote"}]}}]}</script>
 <meta name="description" content="Every little interactive experience I build, gathered in one place for the AI Goddesses community. Open a door and play — most take a few minutes.">
 <link rel="icon" href="assets/logo-mark.png">
 <!-- installable as a phone app: Android installs from the manifest, iPhone uses the touch icon -->
@@ -493,6 +493,102 @@
   #cr-art{width:100%; height:100%; display:block;}
   .cr-scene{transform-origin:300px 170px; transform:translateY(-30px) scale(.62);}
 
+  /* Rootnote: storm at the top, light at the horizon, berry earth below.
+     Roots draw themselves down (and two of them up from the deep); a flower
+     rises above the soil line as each one lands. Nothing darker than
+     --berry-900, so it still reads as a light card on a light site. */
+  .door-roots{background:linear-gradient(180deg,#ffbad3 0%,#fdcedf 38%,#fde6ee 70%,#fff2f7 100%);}
+  .door-roots .door-body{background:linear-gradient(180deg, rgba(110,14,61,0) 0%, rgba(110,14,61,.32) 24%, rgba(110,14,61,.88) 48%, #6e0e3d 74%);}
+  .door-roots .door-tag{color:var(--pink);}
+  .door-roots .door-title{color:var(--white);}
+  .door-roots .door-desc{color:rgba(255,255,255,.8);}
+  .door-roots .door-badge{background:rgba(255,255,255,.85);}
+
+  .rn-haze{
+    position:absolute; left:0; right:0; bottom:106px; height:200px;
+    background:radial-gradient(130% 100% at 50% 100%, rgba(255,255,255,.9) 0%, rgba(255,247,251,.55) 34%, rgba(255,242,247,0) 72%);
+  }
+  .rn-rain{position:absolute; inset:0; --rn-d:190px;}
+  .rn-drop{
+    position:absolute; top:-34px; width:1px; height:26px; border-radius:1px;
+    background:linear-gradient(180deg, rgba(171,18,94,0), rgba(171,18,94,.26));
+    animation-name:rnFall; animation-timing-function:linear; animation-iteration-count:infinite;
+  }
+  .rn-d1{left:6%;  animation-duration:3.1s; animation-delay:-.2s;}
+  .rn-d2{left:13%; animation-duration:3.9s; animation-delay:-2.4s;}
+  .rn-d3{left:21%; animation-duration:2.7s; animation-delay:-1.1s;}
+  .rn-d4{left:29%; animation-duration:4.3s; animation-delay:-3.3s;}
+  .rn-d5{left:36%; animation-duration:3.4s; animation-delay:-.8s;}
+  .rn-d6{left:44%; animation-duration:2.9s; animation-delay:-2s;}
+  .rn-d7{left:52%; animation-duration:4.1s; animation-delay:-1.6s;}
+  .rn-d8{left:59%; animation-duration:3.2s; animation-delay:-2.9s;}
+  .rn-d9{left:67%; animation-duration:3.7s; animation-delay:-.5s;}
+  .rn-d10{left:75%; animation-duration:2.6s; animation-delay:-1.9s;}
+  .rn-d11{left:84%; animation-duration:3.5s; animation-delay:-3s;}
+  .rn-d12{left:93%; animation-duration:3s;   animation-delay:-1.3s;}
+
+  /* sprouts that never bloom, so the horizon is never bare */
+  .rn-sprout{
+    position:absolute; width:18px; height:24px; bottom:138px; margin-left:-9px;
+    opacity:.62; transform-origin:50% 100%;
+    animation-name:rnSway; animation-timing-function:ease-in-out; animation-iteration-count:infinite;
+  }
+  .rn-sp1{left:26%; animation-duration:6.6s; animation-delay:-1.2s;}
+  .rn-sp2{left:49%; animation-duration:8.1s; animation-delay:-3.4s;}
+  .rn-sp3{left:72%; animation-duration:7.2s; animation-delay:-5.1s;}
+
+  /* flowers are their own elements so the petals never distort */
+  .rn-fl{
+    position:absolute; width:42px; height:46px; bottom:138px; margin-left:-21px;
+    transform-origin:50% 100%; opacity:0;
+    animation-name:rnBloom; animation-timing-function:var(--ease-soft); animation-iteration-count:infinite;
+  }
+  .rn-fl1{left:15.5%; animation-duration:9.2s;  animation-delay:-.4s;}
+  .rn-fl2{left:37.5%; animation-duration:10.8s; animation-delay:-4.2s;}
+  .rn-fl3{left:61.5%; animation-duration:8.4s;  animation-delay:-6.4s; width:36px; height:39px; margin-left:-18px;}
+  .rn-fl4{left:82.5%; animation-duration:11.6s; animation-delay:-2.6s; width:39px; height:43px; margin-left:-19.5px;}
+
+  .rn-earth{position:absolute; left:0; bottom:0; width:100%; height:172px;}
+  .rn-roots{
+    fill:none; stroke:#ffcbdd; stroke-width:1.4; stroke-linecap:round; stroke-linejoin:round;
+    filter:drop-shadow(0 0 3px rgba(255,186,211,.4));
+  }
+  .rn-root{
+    stroke-dasharray:200; stroke-dashoffset:200; opacity:0;
+    animation-name:rnGrow; animation-timing-function:cubic-bezier(.36,.55,.3,1); animation-iteration-count:infinite;
+  }
+  .rn-hair{stroke-width:.9;}
+  .rn-r1{animation-duration:9.2s;  animation-delay:-.4s;}
+  .rn-r2{animation-duration:10.8s; animation-delay:-4.2s;}
+  .rn-r3{animation-duration:8.4s;  animation-delay:-6.4s;}
+  .rn-r4{animation-duration:11.6s; animation-delay:-2.6s;}
+
+  @keyframes rnGrow{
+    0%{stroke-dashoffset:200; opacity:0;}
+    8%{opacity:.9;}
+    46%{stroke-dashoffset:0; opacity:.9;}
+    90%{stroke-dashoffset:0; opacity:.9;}
+    100%{stroke-dashoffset:0; opacity:0;}
+  }
+  @keyframes rnBloom{
+    0%,42%{transform:scale(0) rotate(0deg); opacity:0;}
+    58%{transform:scale(1.06) rotate(0deg); opacity:1;}
+    65%{transform:scale(1) rotate(-1.5deg); opacity:1;}
+    78%{transform:scale(1) rotate(1.5deg); opacity:1;}
+    90%{transform:scale(1) rotate(0deg); opacity:1;}
+    100%{transform:scale(1) rotate(0deg); opacity:0;}
+  }
+  @keyframes rnSway{
+    0%,100%{transform:rotate(-2.4deg);}
+    50%{transform:rotate(2.4deg);}
+  }
+  @keyframes rnFall{
+    0%{transform:translateY(0); opacity:0;}
+    14%{opacity:.9;}
+    84%{opacity:.9;}
+    100%{transform:translateY(var(--rn-d,190px)); opacity:0;}
+  }
+
   /* ------------------------------------------------------ "a new door soon" */
   .door-soon{
     position:relative; height:210px; background:var(--rose-50);
@@ -748,6 +844,12 @@
     .mm-mark{stroke-dashoffset:0;}
     /* Room to Play: the script draws one still frame, the last ball at the top of its rise. */
     /* Cry Me a River: the script pauses the drops mid-fall. */
+    /* Rootnote rests on the moment after: roots fully drawn, garden up, rain away. */
+    .rn-root,.rn-fl,.rn-sprout{animation:none !important;}
+    .rn-root{stroke-dashoffset:0; opacity:.9;}
+    .rn-fl{opacity:1; transform:none;}
+    .rn-sprout{transform:none;}
+    .rn-rain{display:none;}
   }
 
   /* ==================================================== opening a door
@@ -839,7 +941,8 @@
     .door-water:hover::after,
     .door-ripple:hover::after,
     .door-care:hover::after,
-    .door-river:hover::after{box-shadow:inset 0 0 0 2px rgba(255,186,211,.6), inset 0 46px 52px -26px rgba(35,3,18,.9);}
+    .door-river:hover::after,
+    .door-roots:hover::after{box-shadow:inset 0 0 0 2px rgba(255,186,211,.6), inset 0 46px 52px -26px rgba(35,3,18,.9);}
 
     .door-frame{
       display:block; position:absolute; top:18px; left:18px; right:18px; bottom:96px;
@@ -848,7 +951,8 @@
     .door-water .door-frame,
     .door-ripple .door-frame,
     .door-care .door-frame,
-    .door-river .door-frame{border-color:rgba(255,186,211,.22);}
+    .door-river .door-frame,
+    .door-roots .door-frame{border-color:rgba(255,186,211,.22);}
     .door-card .door-frame{border-color:rgba(171,18,94,.16);}
     .door-palm .door-frame{border-color:rgba(255,255,255,.34);}
 
@@ -911,6 +1015,16 @@
     .tw-scene{transform:translateY(30px) scale(1.25);}
     .cr-scene{transform:none;}
 
+    /* Rootnote, retuned for the tall arch: deeper earth, taller garden, longer fall */
+    .rn-earth{height:240px;}
+    .rn-haze{bottom:160px; height:270px;}
+    .rn-fl{width:58px; height:63px; margin-left:-29px; bottom:192px;}
+    .rn-fl3{width:50px; height:55px; margin-left:-25px;}
+    .rn-fl4{width:54px; height:59px; margin-left:-27px;}
+    .rn-sprout{width:24px; height:32px; margin-left:-12px; bottom:192px;}
+    .rn-rain{--rn-d:300px;}
+    .rn-drop{height:32px;}
+
     .door-soon{
       flex:none; width:300px; height:446px;
       border-radius:150px 150px 24px 24px;
@@ -958,7 +1072,7 @@
     <span>Experience Portal</span>
   </a>
   <div class="topbar-meta">
-    <span class="found js-found desktop-only">0 of 12 opened</span>
+    <span class="found js-found desktop-only">0 of 13 opened</span>
     <button class="get-app" id="getApp" type="button" hidden>
       <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="1.5" width="8" height="13" rx="2"/><path d="M8 5v5M5.8 7.8 8 10l2.2-2.2"/></svg>
       <span class="get-app-long">Get the </span>app
@@ -992,7 +1106,7 @@
       <h1>Experience<br> <em>Portal</em></h1>
       <p>Every little interactive experience I build, gathered in one place for the <a href="https://aigoddesses.community" target="_blank" rel="noopener noreferrer">AI Goddesses</a> community. Open a door and play — most take a few minutes.</p>
       <div class="hero-progress mobile-only">
-        <span class="found js-found">0 of 12 opened</span>
+        <span class="found js-found">0 of 13 opened</span>
         <span class="rule"></span>
         <span class="more">More arriving</span>
       </div>
@@ -1390,6 +1504,112 @@
         </div>
       </a>
 
+      <a class="door door-roots" data-key="roots" href="rootnote/">
+        <span class="door-frame"></span>
+        <div class="door-art">
+
+          <div class="rn-haze"></div>
+
+          <div class="rn-rain">
+            <span class="rn-drop rn-d1"></span><span class="rn-drop rn-d2"></span><span class="rn-drop rn-d3"></span>
+            <span class="rn-drop rn-d4"></span><span class="rn-drop rn-d5"></span><span class="rn-drop rn-d6"></span>
+            <span class="rn-drop rn-d7"></span><span class="rn-drop rn-d8"></span><span class="rn-drop rn-d9"></span>
+            <span class="rn-drop rn-d10"></span><span class="rn-drop rn-d11"></span><span class="rn-drop rn-d12"></span>
+          </div>
+
+          <svg class="rn-sprout rn-sp1" viewBox="0 0 20 26" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M10 26 L10 9" stroke="#c4216f" stroke-width="1.1"/>
+            <path d="M10 17 C4.4 15.2 2.4 11.4 3.4 7.6 C7.2 8.2 10 12.4 10 17 Z" stroke="#c4216f" stroke-width="1"/>
+            <path d="M10 20.4 C15.6 18.8 17.6 15.4 16.6 11.8 C12.8 12.4 10 16.2 10 20.4 Z" stroke="#e0318c" stroke-width="1"/>
+          </svg>
+          <svg class="rn-sprout rn-sp2" viewBox="0 0 20 26" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M10 26 L10 8" stroke="#c4216f" stroke-width="1.1"/>
+            <path d="M10 18 C15.6 16.2 17.6 12.4 16.6 8.6 C12.8 9.2 10 13.4 10 18 Z" stroke="#c4216f" stroke-width="1"/>
+            <path d="M10 21.4 C4.4 19.8 2.4 16.4 3.4 12.8 C7.2 13.4 10 17.2 10 21.4 Z" stroke="#e0318c" stroke-width="1"/>
+          </svg>
+          <svg class="rn-sprout rn-sp3" viewBox="0 0 20 26" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M10 26 L10 10" stroke="#c4216f" stroke-width="1.1"/>
+            <path d="M10 18 C4.4 16.2 2.4 12.8 3.4 9 C7.2 9.6 10 13.8 10 18 Z" stroke="#c4216f" stroke-width="1"/>
+            <path d="M10 21.6 C15.6 20 17.6 16.8 16.6 13.2 C12.8 13.8 10 17.2 10 21.6 Z" stroke="#e0318c" stroke-width="1"/>
+          </svg>
+
+          <svg class="rn-fl rn-fl1" viewBox="0 0 44 48" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 48 C22 40 22 34 22 27" stroke="#c4216f" stroke-width="1.2"/>
+            <path d="M22 40 C14.6 38 10.8 33.2 11.8 28.4 C17.4 29 22 34.4 22 40 Z" stroke="rgba(196,33,111,.75)" stroke-width="1.1"/>
+            <ellipse cx="22" cy="10.6" rx="5" ry="8" stroke="#e0318c" stroke-width="1.4" transform="rotate(0 22 19)"/>
+            <ellipse cx="22" cy="10.6" rx="5" ry="8" stroke="#e0318c" stroke-width="1.4" transform="rotate(72 22 19)"/>
+            <ellipse cx="22" cy="10.6" rx="5" ry="8" stroke="#e0318c" stroke-width="1.4" transform="rotate(144 22 19)"/>
+            <ellipse cx="22" cy="10.6" rx="5" ry="8" stroke="#e0318c" stroke-width="1.4" transform="rotate(216 22 19)"/>
+            <ellipse cx="22" cy="10.6" rx="5" ry="8" stroke="#e0318c" stroke-width="1.4" transform="rotate(288 22 19)"/>
+            <circle cx="22" cy="19" r="2.6" fill="#eab308"/>
+          </svg>
+
+          <svg class="rn-fl rn-fl2" viewBox="0 0 44 48" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 48 C22 40 22.8 34 22 27" stroke="#c4216f" stroke-width="1.2"/>
+            <path d="M22 41 C29.4 39 33.2 34.2 32.2 29.4 C26.6 30 22 35.4 22 41 Z" stroke="rgba(196,33,111,.75)" stroke-width="1.1"/>
+            <ellipse cx="22" cy="10.6" rx="4.8" ry="8.2" stroke="#c4216f" stroke-width="1.4" transform="rotate(18 22 19)"/>
+            <ellipse cx="22" cy="10.6" rx="4.8" ry="8.2" stroke="#c4216f" stroke-width="1.4" transform="rotate(90 22 19)"/>
+            <ellipse cx="22" cy="10.6" rx="4.8" ry="8.2" stroke="#c4216f" stroke-width="1.4" transform="rotate(162 22 19)"/>
+            <ellipse cx="22" cy="10.6" rx="4.8" ry="8.2" stroke="#c4216f" stroke-width="1.4" transform="rotate(234 22 19)"/>
+            <ellipse cx="22" cy="10.6" rx="4.8" ry="8.2" stroke="#c4216f" stroke-width="1.4" transform="rotate(306 22 19)"/>
+            <circle cx="22" cy="19" r="2.5" fill="#eab308"/>
+          </svg>
+
+          <svg class="rn-fl rn-fl3" viewBox="0 0 44 48" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 48 C22 40 21.2 34 22 27" stroke="#c4216f" stroke-width="1.3"/>
+            <path d="M22 40 C14.6 38 10.8 33.2 11.8 28.4 C17.4 29 22 34.4 22 40 Z" stroke="rgba(196,33,111,.75)" stroke-width="1.2"/>
+            <ellipse cx="22" cy="10.6" rx="5.2" ry="7.8" stroke="#e0318c" stroke-width="1.5" transform="rotate(36 22 19)"/>
+            <ellipse cx="22" cy="10.6" rx="5.2" ry="7.8" stroke="#e0318c" stroke-width="1.5" transform="rotate(108 22 19)"/>
+            <ellipse cx="22" cy="10.6" rx="5.2" ry="7.8" stroke="#e0318c" stroke-width="1.5" transform="rotate(180 22 19)"/>
+            <ellipse cx="22" cy="10.6" rx="5.2" ry="7.8" stroke="#e0318c" stroke-width="1.5" transform="rotate(252 22 19)"/>
+            <ellipse cx="22" cy="10.6" rx="5.2" ry="7.8" stroke="#e0318c" stroke-width="1.5" transform="rotate(324 22 19)"/>
+            <circle cx="22" cy="19" r="2.7" fill="#eab308"/>
+          </svg>
+
+          <svg class="rn-fl rn-fl4" viewBox="0 0 44 48" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 48 C22 40 22.8 34 22 27" stroke="#c4216f" stroke-width="1.2"/>
+            <path d="M22 41 C29.4 39 33.2 34.2 32.2 29.4 C26.6 30 22 35.4 22 41 Z" stroke="rgba(196,33,111,.75)" stroke-width="1.1"/>
+            <ellipse cx="22" cy="10.6" rx="4.9" ry="8.1" stroke="#c4216f" stroke-width="1.4" transform="rotate(9 22 19)"/>
+            <ellipse cx="22" cy="10.6" rx="4.9" ry="8.1" stroke="#c4216f" stroke-width="1.4" transform="rotate(81 22 19)"/>
+            <ellipse cx="22" cy="10.6" rx="4.9" ry="8.1" stroke="#c4216f" stroke-width="1.4" transform="rotate(153 22 19)"/>
+            <ellipse cx="22" cy="10.6" rx="4.9" ry="8.1" stroke="#c4216f" stroke-width="1.4" transform="rotate(225 22 19)"/>
+            <ellipse cx="22" cy="10.6" rx="4.9" ry="8.1" stroke="#c4216f" stroke-width="1.4" transform="rotate(297 22 19)"/>
+            <circle cx="22" cy="19" r="2.5" fill="#eab308"/>
+          </svg>
+
+          <svg class="rn-earth" viewBox="0 0 400 160" preserveAspectRatio="none" role="img" aria-label="A horizon of dark berry earth under a rainy pink sky: pale roots reach down into the soil and line-drawn flowers rise above the ground where each one lands">
+            <defs>
+              <linearGradient id="rn-soil" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#8d0f4e"/>
+                <stop offset="1" stop-color="#6e0e3d"/>
+              </linearGradient>
+            </defs>
+            <path d="M0 32 C52 20 96 44 156 32 C212 21 268 42 332 30 C358 25 380 30 400 34 L400 160 L0 160 Z" fill="url(#rn-soil)"/>
+            <path d="M0 32 C52 20 96 44 156 32 C212 21 268 42 332 30 C358 25 380 30 400 34"
+                  fill="none" stroke="rgba(255,186,211,.34)" stroke-width="1.1" vector-effect="non-scaling-stroke"/>
+            <g class="rn-roots">
+              <path class="rn-root rn-r1" vector-effect="non-scaling-stroke" d="M62 24 C61 56 65 88 58 118 C55 132 54 142 54 154"/>
+              <path class="rn-root rn-r1 rn-hair" vector-effect="non-scaling-stroke" d="M61 78 C52 88 45 98 38 112"/>
+              <path class="rn-root rn-r2" vector-effect="non-scaling-stroke" d="M155 154 C152 130 148 102 152 74 C154 52 152 38 151 26"/>
+              <path class="rn-root rn-r2 rn-hair" vector-effect="non-scaling-stroke" d="M151 94 C161 104 169 113 177 126"/>
+              <path class="rn-root rn-r3" vector-effect="non-scaling-stroke" d="M246 26 C248 58 243 88 249 116 C251 132 250 142 250 154"/>
+              <path class="rn-root rn-r3 rn-hair" vector-effect="non-scaling-stroke" d="M246 70 C257 80 265 91 272 104"/>
+              <path class="rn-root rn-r4" vector-effect="non-scaling-stroke" d="M327 154 C330 128 334 100 330 70 C328 50 330 38 331 26"/>
+              <path class="rn-root rn-r4 rn-hair" vector-effect="non-scaling-stroke" d="M330 86 C321 96 314 105 308 117"/>
+            </g>
+          </svg>
+
+        </div>
+        <div class="door-body">
+          <div class="door-tag-row">
+            <span class="door-tag">Hold someone up · 3 min</span>
+            <span class="door-badge">Opened</span>
+          </div>
+          <span class="door-title">Rootnote</span>
+          <span class="door-desc">Every flower is something they needed to hear.</span>
+        </div>
+      </a>
+
       <div class="door-soon">
         <span class="soon-oval"></span>
         <span class="twinkle-a"><svg viewBox="0 0 24 24" fill="var(--pink)"><path d="M12 0c.6 5.7 3.9 9 9.6 9.6C15.9 10.2 12.6 13.5 12 19.2 11.4 13.5 8.1 10.2 2.4 9.6 8.1 9 11.4 5.7 12 0Z"/></svg></span>
@@ -1721,7 +1941,7 @@ document.getElementById('mm-art').innerHTML=`
 <script>
 (function () {
   var STORAGE_KEY = 'aig-portal-seen';
-  var KEYS = ['balloons', 'water', 'glass', 'card', 'ripple', 'home', 'palm', 'shore', 'care', 'mandala', 'play', 'river'];
+  var KEYS = ['balloons', 'water', 'glass', 'card', 'ripple', 'home', 'palm', 'shore', 'care', 'mandala', 'play', 'river', 'roots'];
   var doorsEl = document.getElementById('doors');
   var foundEls = document.querySelectorAll('.js-found');
 
@@ -1776,7 +1996,8 @@ document.getElementById('mm-art').innerHTML=`
   var DEST_BG = {
     balloons:'#E8EFF2', water:'#050d14', glass:'#03040A', card:'#07302F',
     ripple:'#FBF4EC',   home:'#1a1410',  palm:'#2f7fae', shore:'#1B3A42',
-    care:'#2b1642', mandala:'#E5DCD0', play:'#BFD9F3', river:'#0f3a44'
+    care:'#2b1642', mandala:'#E5DCD0', play:'#BFD9F3', river:'#0f3a44',
+    roots:'#080c16'
   };
   var DUR = 560;
   var fx = null, timer = null;
